@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<!-- Entscheidungen:
+  Einsatztyp: Lernmaterial Informatik, Schüler:innen, Selbststudium (ausführlichere Erklärtexte), Desktop und Handy
+  Inhalt: Aufbau einer Funktion, Schritt-Simulation (mit/ohne return umschaltbar, inkl. None und TypeError),
+          Vergleich print/return, was return genau tut, typische Fehler, 6 Übungen «Was gibt der Code aus?»
+  Konventionen wie Aufgabenseiten: range mit einem Argument, Schleifenvariable im Körper nicht verwendet, Sie-Form
+  Rückmeldung: Übungen mit eigener Vorhersage, Lösung mit Begründung einblendbar
+  Datenhaltung: keine
+  Design: nur Variante «Terminal» (Polar Night für Kopf und Code, Mono-Labels), auf Wunsch, kein Umschalter
+  Alle Ausgaben mit Python 3 überprüft
+-->
+<html lang="de-CH" data-variant="b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funktionen: def und return</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,400;0,600;1,400&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* VOICE: geduldiges Lehrbuch, klar und ermutigend
+   IDEA: ein Debugger, der den Weg eines Werts in die Funktion und wieder hinaus zeigt
+   PICTURE: die Schritt-Simulation mit Code, Variablen, Rückgabewert und Ausgabe
+   COLOUR and TYPE: Nord, Open Sans / Google Sans Code
+   LAYOUT: Kopf, Abschnittslinks, Abschnitte untereinander, max. 1100px */
+:root{
+  --nord0:#2E3440;--nord1:#3B4252;--nord2:#434C5E;--nord3:#4C566A;--nord4:#D8DEE9;--nord5:#E5E9F0;--nord6:#ECEFF4;
+  --nord7:#8FBCBB;--nord8:#88C0D0;--nord9:#81A1C1;--nord10:#5E81AC;--nord11:#BF616A;--nord12:#D08770;--nord13:#EBCB8B;--nord14:#A3BE8C;--nord15:#B48EAD;
+  color-scheme:light dark;
+  --bg:light-dark(var(--nord6),var(--nord0));--surface:light-dark(var(--nord5),var(--nord1));--line:light-dark(var(--nord4),var(--nord2));
+  --text:light-dark(var(--nord0),var(--nord6));--muted:light-dark(var(--nord3),var(--nord4));--accent:light-dark(var(--nord10),var(--nord8));
+  --code-bg:light-dark(#fff,var(--nord0));--code-ink:var(--text);--hl:light-dark(color-mix(in srgb,var(--nord13) 40%,#fff),color-mix(in srgb,var(--nord13) 25%,var(--nord0)));
+  --kw:light-dark(var(--nord10),var(--nord9));--str:light-dark(var(--nord3),var(--nord14));--num:light-dark(var(--nord0),var(--nord15));--fn:light-dark(var(--nord10),var(--nord8));--cm:light-dark(var(--nord3),var(--nord4));
+  --head-bg:var(--bg);--head-ink:var(--text);--head-muted:var(--muted);
+  --font:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Google Sans Code",ui-monospace,"Cascadia Code",Consolas,"SF Mono",monospace;
+  --label:var(--font);--r:10px;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-variant=b]{--code-bg:var(--nord1);--code-ink:var(--nord6);--hl:color-mix(in srgb,var(--nord13) 28%,var(--nord1));--kw:var(--nord9);--str:var(--nord14);--num:var(--nord15);--fn:var(--nord8);--cm:var(--nord4);
+  --head-bg:var(--nord0);--head-ink:var(--nord6);--head-muted:var(--nord4);--label:var(--mono);--r:4px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 var(--font);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+code,pre,kbd{font-family:var(--mono)}
+p code,li code,td code,h3 code{font-size:.9em;background:var(--surface);border:1px solid var(--line);padding:0 5px;border-radius:4px}
+header{background:var(--head-bg);color:var(--head-ink);padding:32px max(5vw,16px) 18px;border-bottom:1px solid var(--line)}
+.wrap{max-width:1100px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end}
+h1{font-size:clamp(30px,4.5vw,44px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+.lead{margin:0;max-width:62ch;color:var(--head-muted)}
+.var{display:flex;border:1px solid var(--nord3);border-radius:var(--r);overflow:hidden}
+.var button{border:0;background:transparent;padding:8px 14px;min-height:40px;font-size:14px;font-family:var(--label);color:var(--head-ink)}
+.var button[aria-pressed=true]{background:var(--nord10);color:var(--nord6);font-weight:600}
+.toc{display:flex;gap:8px;overflow-x:auto;margin-top:20px;padding-bottom:4px}
+.toc a{flex:none;color:var(--head-ink);text-decoration:none;font-family:var(--label);font-size:14px;border:1px solid var(--nord3);border-radius:20px;padding:6px 14px}
+.toc a:hover{background:color-mix(in srgb,var(--nord9) 25%,transparent)}
+main{padding:0 max(5vw,16px) 60px}
+section{max-width:1100px;margin:0 auto;padding-top:44px}
+h2{font-size:30px;line-height:1.15;margin:0 0 10px}
+h2 .no{font-family:var(--label);font-size:15px;font-weight:600;color:var(--muted);display:block;margin-bottom:2px}
+h3{font-size:19px;margin:22px 0 6px}
+p{margin:8px 0;max-width:70ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.code{position:relative;background:var(--code-bg);color:var(--code-ink);border:1px solid var(--line);border-radius:var(--r);margin:12px 0}
+.code pre{margin:0;padding:14px 16px;overflow-x:auto;font-size:15px;line-height:1.55}
+.code .cap{font-family:var(--label);font-size:13px;font-weight:600;padding:8px 16px 0;opacity:.85}
+.copy{position:absolute;top:6px;right:6px;border:1px solid color-mix(in srgb,var(--nord4) 40%,transparent);background:transparent;color:inherit;border-radius:6px;font-size:12px;padding:4px 10px;min-height:30px;opacity:.85}
+.out{font-family:var(--mono);font-size:14px;background:var(--nord0);color:var(--nord6);border-radius:var(--r);padding:10px 14px;margin:8px 0;white-space:pre-wrap}
+.out b{font-family:var(--label);font-size:12px;color:var(--nord4);display:block;font-weight:600}
+.kw{color:var(--kw);font-weight:600}.st{color:var(--str)}.nu{color:var(--num)}.fn{color:var(--fn)}.cm{color:var(--cm);font-style:italic}
+.out .kw,.out .st,.out .nu{color:inherit;font-weight:400}
+/* Anatomie */
+.anat{background:var(--code-bg);color:var(--code-ink);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:14px 0}
+.arow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-top:1px solid color-mix(in srgb,var(--nord3) 50%,transparent)}
+.arow:first-child{border-top:0}
+.arow pre{margin:0;padding:10px 16px;font-size:15px;overflow-x:auto;white-space:pre}
+.arow div{padding:10px 16px;font-size:15px;line-height:1.5;border-left:4px solid var(--c,transparent)}
+.arow div b{font-family:var(--label);display:block;font-size:13px}
+/* Kästen */
+.box{border:1px solid var(--line);border-left:6px solid var(--c,var(--nord9));background:var(--surface);border-radius:var(--r);padding:12px 16px;margin:14px 0}
+.box strong{display:block}
+.merke{--c:var(--nord15)}.warn{--c:var(--nord13)}.ok{--c:var(--nord14)}.err{--c:var(--nord11)}
+/* Simulation */
+.sim{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);font-weight:600}
+.tabs button[aria-selected=true]{background:var(--nord10);border-color:var(--nord10);color:var(--nord6)}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+.lines{background:var(--code-bg);color:var(--code-ink);border:1px solid var(--line);border-radius:var(--r);padding:8px 0;font-family:var(--mono);font-size:15px;line-height:1.5;overflow-x:auto}
+.lines div{display:flex;padding:2px 12px 2px 0;white-space:pre;border-left:4px solid transparent}
+.lines div span.n{width:2.6em;flex:none;text-align:right;padding-right:12px;opacity:.55;user-select:none}
+.lines div.cur{background:var(--hl);border-left-color:var(--nord13)}
+.panels{display:grid;gap:10px;align-content:start}
+.pan{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:8px 12px}
+.pan h4{margin:0 0 4px;font-family:var(--label);font-size:13px;font-weight:600;color:var(--muted)}
+.vars{font-family:var(--mono);font-size:15px;min-height:24px}
+.vars .v{display:inline-block;margin:2px 10px 2px 0}
+.vars .v i{font-style:normal;color:var(--muted)}
+.vars .new{background:color-mix(in srgb,var(--nord13) 45%,transparent);border-radius:4px;padding:0 4px}
+.vars .none{color:var(--muted);font-family:var(--font);font-size:14px}
+.ret{font-family:var(--mono);font-size:18px;font-weight:600}
+.pan.fn{border-color:var(--nord9)}
+.pan.term{background:var(--nord0);color:var(--nord6);border-color:var(--nord0)}
+.pan.term h4{color:var(--nord4)}
+.pan.term .vars{white-space:pre-wrap}
+.pan.term .e{color:var(--nord12)}
+.note{margin-top:14px;padding:12px 16px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line);border-left:6px solid var(--nord8);min-height:76px}
+.note.bad{border-left-color:var(--nord11)}
+.ctrl{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.btn{min-height:44px;padding:8px 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--bg);font-weight:600}
+.btn.pri{background:var(--nord10);border-color:var(--nord10);color:var(--nord6)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.stepno{font-family:var(--label);font-size:14px;color:var(--muted)}
+/* Vergleich */
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:14px 0}
+.vs>div{padding:14px 16px}
+.vs>div+div{border-left:1px solid var(--line)}
+.vs h3{margin:0 0 6px}
+.vs .t1{background:color-mix(in srgb,var(--nord12) 14%,var(--bg))}
+.vs .t2{background:color-mix(in srgb,var(--nord14) 16%,var(--bg))}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:16px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:var(--surface)}
+/* Fehler & Übungen */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px;margin-top:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.card h3{margin:0 0 4px}
+.card .code{margin:8px 0}
+.pred label{display:block;font-size:14px;font-weight:600;margin:6px 0 4px}
+.pred textarea{width:100%;min-height:64px;font:15px/1.5 var(--mono);padding:8px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--text);resize:vertical}
+.sol{margin-top:10px}
+.sol[hidden]{display:none}
+@media(max-width:760px){.grid2,.simgrid,.vs{grid-template-columns:minmax(0,1fr)}.vs>div+div{border-left:0;border-top:1px solid var(--line)}
+  .arow{grid-template-columns:minmax(0,1fr)}.arow div{border-left:0;border-top:3px solid var(--c,transparent)}h2{font-size:26px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:600}}
+@media(prefers-reduced-motion:no-preference){.lines div.cur{transition:background .2s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Funktionen: def und return</h1>
+        <p class="lead">Wie man eigene Funktionen schreibt, wie Werte hinein- und wieder herauskommen und warum es einen grossen Unterschied macht, ob eine Funktion etwas ausgibt oder zurückgibt.</p>
+      </div>
+    </div>
+    <nav class="toc" aria-label="Abschnitte">
+      <a href="#aufbau">Aufbau</a><a href="#simulation">Schritt für Schritt</a><a href="#print-return">print oder return</a><a href="#return-genau">Was return tut</a><a href="#fehler">Typische Fehler</a><a href="#uebungen">Übungen</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section id="aufbau">
+  <h2><span class="no">1</span>Aufbau einer Funktion</h2>
+  <p>Eine Funktion ist ein benanntes Stück Code, das Sie beliebig oft aufrufen können. Sie bekommt Werte hinein (Parameter), arbeitet damit und kann ein Ergebnis zurückgeben (<code>return</code>). Das folgende Beispiel berechnet die Fläche eines Rechtecks.</p>
+  <div class="anat" id="anat"></div>
+  <div class="out"><b>Ausgabe</b>12</div>
+  <div class="grid2">
+    <div class="box"><strong>Parameter</strong>Die Namen in der Klammer bei <code>def</code>, hier <code>breite</code> und <code>hoehe</code>. Sie sind Platzhalter: Welchen Wert sie haben, steht erst beim Aufruf fest.</div>
+    <div class="box"><strong>Argumente</strong>Die konkreten Werte beim Aufruf, hier <code>3</code> und <code>4</code>. Sie werden der Reihe nach zugeordnet: 3 landet in <code>breite</code>, 4 in <code>hoehe</code>.</div>
+  </div>
+  <div class="box merke"><strong>Merke</strong>Die Zeilen mit <code>def</code> definieren die Funktion nur. Ausgeführt wird der Körper erst, wenn die Funktion aufgerufen wird. Ohne Aufruf passiert gar nichts.</div>
+</section>
+
+<section id="simulation">
+  <h2><span class="no">2</span>Schritt für Schritt: mit und ohne return</h2>
+  <p>Die beiden Programme unterscheiden sich nur in einer Zeile: Das erste gibt das Ergebnis mit <code>return</code> zurück, das zweite gibt es mit <code>print</code> aus. Gehen Sie beide Varianten Schritt für Schritt durch und beobachten Sie, welchen Wert <code>zahl</code> am Ende hat.</p>
+  <div class="sim">
+    <div class="tabs" role="tablist" aria-label="Programmvariante">
+      <button type="button" role="tab" data-m="0" aria-selected="true">mit return</button>
+      <button type="button" role="tab" data-m="1" aria-selected="false">ohne return (mit print)</button>
+    </div>
+    <div class="simgrid">
+      <div class="lines" id="simCode" aria-label="Programmcode"></div>
+      <div class="panels">
+        <div class="pan"><h4>Variablen im Hauptprogramm</h4><div class="vars" id="vG"></div></div>
+        <div class="pan fn"><h4>Variablen in der Funktion verdoppeln</h4><div class="vars" id="vL"></div></div>
+        <div class="pan"><h4>Rückgabewert der Funktion</h4><div class="vars ret" id="vR"></div></div>
+        <div class="pan term"><h4>Bildschirmausgabe</h4><div class="vars" id="vO"></div></div>
+      </div>
+    </div>
+    <div class="note" id="simNote" aria-live="polite"></div>
+    <div class="ctrl">
+      <button class="btn" id="sPrev" type="button">← Zurück</button>
+      <button class="btn pri" id="sNext" type="button">Weiter →</button>
+      <span class="stepno" id="sNo"></span>
+      <span class="stepno">Tipp: Pfeiltasten ← → funktionieren auch.</span>
+    </div>
+  </div>
+</section>
+
+<section id="print-return">
+  <h2><span class="no">3</span>print oder return?</h2>
+  <p>Beide Funktionen unten «machen» etwas mit 3 · 3. Der Unterschied: <code>print</code> zeigt den Wert auf dem Bildschirm an, <code>return</code> gibt ihn an das Programm zurück.</p>
+  <div class="vs">
+    <div class="t1">
+      <h3>Ohne return: Ausgeben</h3>
+      <div class="code"><pre><code>def quadrat_print(x):
+    print(x * x)
+
+a = quadrat_print(3)
+print(a)</code></pre></div>
+      <div class="out"><b>Ausgabe</b>9
+None</div>
+      <p>Die 9 erscheint auf dem Bildschirm, aber <code>a</code> erhält <code>None</code>. Mit dem Ergebnis kann das Programm nicht weiterarbeiten.</p>
+    </div>
+    <div class="t2">
+      <h3>Mit return: Zurückgeben</h3>
+      <div class="code"><pre><code>def quadrat(x):
+    return x * x
+
+b = quadrat(3)
+print(b)</code></pre></div>
+      <div class="out"><b>Ausgabe</b>9</div>
+      <p>Die Funktion selbst zeigt nichts an. Sie liefert 9 zurück, <code>b</code> speichert den Wert. Ausgegeben wird erst mit <code>print(b)</code>.</p>
+    </div>
+  </div>
+  <div class="box merke"><strong>Ein Bild dazu</strong>Mit <code>print</code> ruft die Köchin «Die Pizza ist fertig!» durch die Küche. Alle hören es, aber niemand hat die Pizza in der Hand. Mit <code>return</code> reicht sie Ihnen die Pizza über die Theke: Jetzt können Sie damit machen, was Sie wollen, sie essen, einpacken oder weitergeben.</div>
+  <table class="stack">
+    <thead><tr><th></th><th>print(...)</th><th>return ...</th></tr></thead>
+    <tbody>
+      <tr><td>Wirkung</td><td>Zeigt einen Wert auf dem Bildschirm an</td><td>Gibt einen Wert an die Aufrufstelle zurück</td></tr>
+      <tr><td>Für wen?</td><td>Für den Menschen vor dem Bildschirm</td><td>Für das Programm, das weiterrechnet</td></tr>
+      <tr><td>Weiterrechnen</td><td>Nicht möglich, der Aufruf liefert <code>None</code></td><td>Möglich: speichern, rechnen, vergleichen, weitergeben</td></tr>
+      <tr><td>Funktion endet?</td><td>Nein, es geht mit der nächsten Zeile weiter</td><td>Ja, sofort</td></tr>
+    </tbody>
+  </table>
+  <div class="box ok"><strong>Faustregel</strong>Eine Funktion, die etwas berechnet, sollte das Ergebnis mit <code>return</code> zurückgeben. Ausgegeben wird im Hauptprogramm. So lässt sich die Funktion überall wiederverwenden.</div>
+</section>
+
+<section id="return-genau">
+  <h2><span class="no">4</span>Was return genau tut</h2>
+  <div class="grid2">
+    <div>
+      <h3>1. Wert zurückgeben</h3>
+      <p>An der Stelle des Aufrufs steht danach der Rückgabewert. Deshalb kann man einen Aufruf überall einsetzen, wo ein Wert erlaubt ist, sogar in einem anderen Aufruf:</p>
+      <div class="code"><pre><code>def doppelt(x):
+    return x * 2
+
+print(doppelt(5) + 1)
+print(doppelt(doppelt(5)))</code></pre></div>
+      <div class="out"><b>Ausgabe</b>11
+20</div>
+    </div>
+    <div>
+      <h3>2. Funktion sofort beenden</h3>
+      <p>Sobald <code>return</code> ausgeführt wird, ist die Funktion fertig. Zeilen danach laufen nicht mehr. Das nutzt man bei Bedingungen:</p>
+      <div class="code"><pre><code>def betrag(x):
+    if x &lt; 0:
+        return -x
+    return x
+
+print(betrag(-7))
+print(betrag(3))</code></pre></div>
+      <div class="out"><b>Ausgabe</b>7
+3</div>
+    </div>
+  </div>
+  <h3>3. Ohne return gibt es None</h3>
+  <p>Eine Funktion ohne <code>return</code> gibt trotzdem etwas zurück: den besonderen Wert <code>None</code>, das heisst «nichts». Das ist nicht falsch, wenn die Funktion nur etwas anzeigen soll, zum Beispiel eine Begrüssung. Problematisch wird es erst, wenn man mit dem Ergebnis weiterrechnen will.</p>
+</section>
+
+<section id="fehler">
+  <h2><span class="no">5</span>Typische Fehler</h2>
+  <p>Diese Fehler kommen beim Lernen sehr häufig vor. Schauen Sie sich jeweils an, was passiert und wie es richtig wäre.</p>
+  <div class="cards" id="errCards"></div>
+</section>
+
+<section id="uebungen">
+  <h2><span class="no">6</span>Übungen: Was gibt der Code aus?</h2>
+  <p>Schreiben Sie zuerst Ihre Vorhersage auf, ohne den Code auszuführen. Blenden Sie erst dann die Lösung ein.</p>
+  <div class="cards" id="exCards"></div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RX=/(#.*$)|("[^"]*"|'[^']*')|\b(def|return|for|in|while|if|elif|else|and|or|not|True|False|None)\b|\b([A-Za-z_]\w*)(?=\()|\b(\d+(?:\.\d+)?)\b/gm;
+function hl(s){let o="",last=0,m;RX.lastIndex=0;
+  while((m=RX.exec(s))){o+=esc(s.slice(last,m.index));const c=m[1]?"cm":m[2]?"st":m[3]?"kw":m[4]?"fn":"nu";o+=`<span class="${c}">${esc(m[0])}</span>`;last=RX.lastIndex}
+  return o+esc(s.slice(last))}
+
+/* Anatomie */
+const AN=[
+ ["def flaeche(breite, hoehe):","Kopf","def, dann der Name der Funktion, in Klammern die Parameter, am Schluss ein Doppelpunkt.","var(--nord10)"],
+ ["    resultat = breite * hoehe","Körper","Eingerückt. Läuft erst, wenn die Funktion aufgerufen wird.","var(--nord9)"],
+ ["    return resultat","Rückgabe","Gibt den Wert von resultat zurück und beendet die Funktion.","var(--nord14)"],
+ ["","","",""],
+ ["f = flaeche(3, 4)","Aufruf","Die Argumente 3 und 4 gehen in die Funktion. Der Rückgabewert 12 wird in f gespeichert.","var(--nord15)"],
+ ["print(f)","Ausgabe","Erst hier erscheint etwas auf dem Bildschirm.","var(--nord13)"]];
+$("anat").innerHTML=AN.map(([c,t,d,col])=>`<div class="arow"><pre>${hl(c)||" "}</pre><div style="--c:${col||"transparent"}">${t?`<b>${t}</b>${esc(d)}`:""}</div></div>`).join("");
+
+/* Simulation */
+const SRC=[
+ ["def verdoppeln(x):","    ergebnis = x * 2","    return ergebnis","","zahl = verdoppeln(5)","print(zahl + 1)"],
+ ["def verdoppeln(x):","    ergebnis = x * 2","    print(ergebnis)","","zahl = verdoppeln(5)","print(zahl + 1)"]];
+const F={verdoppeln:"Funktion"};
+const ST=[
+ [{l:1,g:F,n:"Python liest die Definition und merkt sich die Funktion unter dem Namen verdoppeln. Der Körper wird jetzt noch nicht ausgeführt."},
+  {l:5,g:F,L:{x:5},nw:"x",n:"Der Aufruf verdoppeln(5) startet die Funktion. Der Parameter x erhält das Argument 5. Das Hauptprogramm wartet hier."},
+  {l:2,g:F,L:{x:5,ergebnis:10},nw:"ergebnis",n:"ergebnis = x * 2 wird berechnet: 5 · 2 = 10. Diese Variable existiert nur innerhalb der Funktion."},
+  {l:3,g:F,L:{x:5,ergebnis:10},r:"10",n:"return ergebnis gibt den Wert 10 an die Aufrufstelle zurück und beendet die Funktion sofort."},
+  {l:5,g:{...F,zahl:10},nw:"zahl",r:"10",n:"Der Aufruf verdoppeln(5) wird durch den Rückgabewert ersetzt: zahl = 10. Die Variablen x und ergebnis der Funktion gibt es jetzt nicht mehr."},
+  {l:6,g:{...F,zahl:10},r:"10",o:["11"],n:"print(zahl + 1) rechnet 10 + 1 und zeigt 11 an. Weil die Funktion ihr Ergebnis zurückgegeben hat, kann das Programm damit weiterrechnen. ✓"}],
+ [{l:1,g:F,n:"Python liest die Definition und merkt sich die Funktion unter dem Namen verdoppeln. Der Körper wird jetzt noch nicht ausgeführt."},
+  {l:5,g:F,L:{x:5},nw:"x",n:"Der Aufruf verdoppeln(5) startet die Funktion. Der Parameter x erhält das Argument 5."},
+  {l:2,g:F,L:{x:5,ergebnis:10},nw:"ergebnis",n:"ergebnis = x * 2 wird berechnet: 5 · 2 = 10."},
+  {l:3,g:F,L:{x:5,ergebnis:10},o:["10"],n:"print(ergebnis) zeigt 10 auf dem Bildschirm an. Der Wert wird damit aber nur angezeigt, nicht zurückgegeben."},
+  {l:3,g:F,L:{x:5,ergebnis:10},o:["10"],r:"None",n:"Die Funktion ist zu Ende, ohne dass ein return vorkam. Python gibt dann automatisch den besonderen Wert None zurück, das heisst «nichts»."},
+  {l:5,g:{...F,zahl:"None"},nw:"zahl",r:"None",o:["10"],n:"zahl erhält den Wert None. Die 10 ist verloren: Sie wurde nur angezeigt und nirgends gespeichert."},
+  {l:6,g:{...F,zahl:"None"},r:"None",o:["10","TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"],bad:1,n:"✗ zahl + 1 bedeutet hier None + 1. Mit «nichts» kann man nicht rechnen, Python bricht mit einem TypeError ab."}]];
+let mode=0,step=0;
+function vars(o,nw){const k=Object.keys(o||{});if(!k.length)return`<span class="none">nicht aktiv</span>`;
+  return k.map(n=>`<span class="v${n===nw?" new":""}">${esc(n)} <i>=</i> ${esc(o[n]==="Funktion"?"‹Funktion›":o[n])}</span>`).join("")}
+function sim(){const s=ST[mode][step];
+  $("simCode").innerHTML=SRC[mode].map((c,i)=>`<div class="${s.l===i+1?"cur":""}"${s.l===i+1?' aria-current="step"':""}><span class="n">${i+1}</span><span>${hl(c)||" "}</span></div>`).join("");
+  $("vG").innerHTML=vars(s.g,s.nw);$("vL").innerHTML=s.L?vars(s.L,s.nw):`<span class="none">${step===0?"noch nicht aufgerufen":"Funktion ist beendet"}</span>`;
+  $("vR").innerHTML=s.r?esc(s.r):`<span class="none">noch keiner</span>`;
+  $("vO").innerHTML=(s.o||[]).map(x=>x.startsWith("TypeError")?`<span class="e">${esc(x)}</span>`:esc(x)).join("\n")||`<span class="none" style="color:var(--nord4)">leer</span>`;
+  $("simNote").textContent=s.n;$("simNote").className="note"+(s.bad?" bad":"");
+  $("sNo").textContent=`Schritt ${step+1} von ${ST[mode].length}`;$("sPrev").disabled=step===0;$("sNext").disabled=step===ST[mode].length-1}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{mode=+b.dataset.m;step=0;
+  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));sim()}));
+$("sPrev").addEventListener("click",()=>{if(step>0){step--;sim()}});
+$("sNext").addEventListener("click",()=>{if(step<ST[mode].length-1){step++;sim()}});
+$("simulation").addEventListener("keydown",e=>{if(e.target.closest("textarea"))return;if(e.key==="ArrowRight")$("sNext").click();if(e.key==="ArrowLeft")$("sPrev").click()});
+
+/* Fehler */
+const ER=[
+ {t:"print statt return",bad:"def quadrat(x):\n    print(x * x)\n\nflaeche = quadrat(4)\nprint(flaeche * 2)",what:"Die Funktion zeigt 16 an, gibt aber None zurück. flaeche * 2 führt zu einem TypeError.",
+  good:"def quadrat(x):\n    return x * x\n\nflaeche = quadrat(4)\nprint(flaeche * 2)",gout:"32"},
+ {t:"Rückgabewert nicht verwendet",bad:"def quadrat(x):\n    return x * x\n\nquadrat(4)",what:"Die Funktion rechnet 16 aus und gibt den Wert zurück. Weil niemand ihn speichert oder ausgibt, geht er verloren: Es erscheint nichts.",
+  good:"def quadrat(x):\n    return x * x\n\nprint(quadrat(4))",gout:"16"},
+ {t:"Code nach return",bad:"def quadrat(x):\n    return x * x\n    print(\"Berechnet!\")\n\nprint(quadrat(4))",what:"«Berechnet!» erscheint nie. return beendet die Funktion sofort, die Zeile danach wird nicht mehr erreicht.",
+  good:"def quadrat(x):\n    print(\"Berechnet!\")\n    return x * x\n\nprint(quadrat(4))",gout:"Berechnet!\n16"},
+ {t:"return in der Schleife",bad:"def summe_bis(n):\n    summe = 0\n    zahl = 1\n    for i in range(n):\n        summe = summe + zahl\n        zahl = zahl + 1\n        return summe\n\nprint(summe_bis(10))",what:"Ausgabe: 1. Das return ist zu weit eingerückt und steht in der Schleife. Die Funktion endet schon nach dem ersten Durchlauf.",
+  good:"def summe_bis(n):\n    summe = 0\n    zahl = 1\n    for i in range(n):\n        summe = summe + zahl\n        zahl = zahl + 1\n    return summe\n\nprint(summe_bis(10))",gout:"55"}];
+const codeBox=(c,cap)=>`<div class="code">${cap?`<div class="cap">${cap}</div>`:""}<button class="copy" type="button">Kopieren</button><pre><code>${hl(c)}</code></pre></div>`;
+$("errCards").innerHTML=ER.map(e=>`<article class="card"><h3>${esc(e.t)}</h3>${codeBox(e.bad,"✗ Fehlerhaft")}<div class="box err" style="margin:8px 0"><strong>Was passiert?</strong>${esc(e.what)}</div>${codeBox(e.good,"✓ Richtig")}<div class="out"><b>Ausgabe</b>${esc(e.gout)}</div></article>`).join("");
+
+/* Übungen */
+const EX=[
+ {c:"def plus_eins(x):\n    return x + 1\n\nprint(plus_eins(4))",o:"5",w:"plus_eins(4) gibt 5 zurück, print zeigt diesen Wert an."},
+ {c:"def plus_eins(x):\n    print(x + 1)\n\nergebnis = plus_eins(4)\nprint(ergebnis)",o:"5\nNone",w:"Die 5 erscheint durch das print in der Funktion. Weil es kein return gibt, erhält ergebnis den Wert None, der dann ebenfalls ausgegeben wird."},
+ {c:"def test():\n    print(\"A\")\n    return 1\n    print(\"B\")\n\nwert = test()\nprint(wert)",o:"A\n1",w:"«A» wird ausgegeben, dann beendet return 1 die Funktion. «B» wird nie erreicht. wert erhält 1."},
+ {c:"def doppelt(x):\n    return x * 2\n\nprint(doppelt(doppelt(3)))",o:"12",w:"Von innen nach aussen: doppelt(3) gibt 6 zurück, doppelt(6) gibt 12 zurück."},
+ {c:"def gruss(name):\n    return \"Hallo \" + name\n\ngruss(\"Mia\")\nprint(\"Fertig\")",o:"Fertig",w:"gruss(\"Mia\") gibt «Hallo Mia» zurück, aber der Wert wird weder gespeichert noch ausgegeben. Es erscheint nur «Fertig»."},
+ {c:"def zaehlen(n):\n    anzahl = 0\n    for i in range(n):\n        anzahl = anzahl + 1\n    return anzahl\n\nprint(zaehlen(3) + zaehlen(2))",o:"5",w:"zaehlen(3) gibt 3 zurück, zaehlen(2) gibt 2 zurück. Die beiden Rückgabewerte werden addiert: 3 + 2 = 5."}];
+$("exCards").innerHTML=EX.map((e,i)=>`<article class="card"><h3>Übung ${i+1}</h3>${codeBox(e.c)}<div class="pred"><label for="p${i}">Ihre Vorhersage</label><textarea id="p${i}" spellcheck="false"></textarea></div>
+ <div class="ctrl"><button class="btn pri" type="button" data-sol="${i}" aria-expanded="false" aria-controls="s${i}">Lösung zeigen</button></div>
+ <div class="sol" id="s${i}" hidden><div class="out"><b>Ausgabe</b>${esc(e.o)}</div><div class="box ok" style="margin:8px 0 0"><strong>Begründung</strong>${esc(e.w)}</div></div></article>`).join("");
+$("exCards").addEventListener("click",e=>{const b=e.target.closest("[data-sol]");if(!b)return;const s=$("s"+b.dataset.sol);s.hidden=!s.hidden;
+  b.setAttribute("aria-expanded",!s.hidden);b.textContent=s.hidden?"Lösung zeigen":"Lösung ausblenden"});
+
+/* statische Codeblöcke einfärben, Kopierknöpfe */
+document.querySelectorAll("#print-return pre code,#return-genau pre code").forEach(c=>{c.innerHTML=hl(c.textContent);
+  const b=document.createElement("button");b.className="copy";b.type="button";b.textContent="Kopieren";c.closest(".code").prepend(b)});
+document.addEventListener("click",async e=>{const b=e.target.closest(".copy");if(!b)return;
+  try{await navigator.clipboard.writeText(b.parentElement.querySelector("pre").textContent);b.textContent="Kopiert ✓"}catch(err){b.textContent="Nicht möglich"}
+  setTimeout(()=>b.textContent="Kopieren",1500)});
+
+document.querySelectorAll('.stack').forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]))});
+
+sim();
+}
+</script>
+</body>
+</html>

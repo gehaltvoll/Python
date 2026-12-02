@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<!-- Entscheidungen:
+  Einsatztyp: Lernmaterial Informatik, für Schüler:innen, Desktop und Handy
+  Inhalt: 30 Aufgaben zu Funktionen (def, Parameter, return), Niveau steigend; Python 3
+  Konventionen wie Seite while/range: for i in range(x) nur mit einem Argument, Schleifenvariable im Körper nie verwendet, Zählen mit x = x + 1; keine Listen
+  Einrückung selbst, Ablenker ab Puzzle 5, Rückmeldung sofort mit Markierung, Hinweis, Lösung nach 3 Versuchen
+  Mehrere gültige Reihenfolgen: S (vertauschbare Zeilen) und A (explizite Alternativen, z. B. Funktionsdefinitionen in anderer Reihenfolge)
+  Design: Variante «Terminal», kein Umschalter
+-->
+<html lang="de-CH" data-variant="b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aufgaben Funktionen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,400;0,600;1,400&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* VOICE: ruhiges Übungsheft, klar und ermutigend
+   IDEA: Code-Zeilen als Kärtchen, die man wie Streifen auf dem Pult ordnet
+   PICTURE: das Puzzle selbst, Zeilenvorrat links, eigenes Programm rechts
+   COLOUR and TYPE: Nord, Open Sans / Google Sans Code
+   LAYOUT: Kopf, Aufgabenleiste, zwei Spalten, darunter Rückmeldung */
+:root{
+  --nord0:#2E3440;--nord1:#3B4252;--nord2:#434C5E;--nord3:#4C566A;--nord4:#D8DEE9;--nord5:#E5E9F0;--nord6:#ECEFF4;
+  --nord7:#8FBCBB;--nord8:#88C0D0;--nord9:#81A1C1;--nord10:#5E81AC;--nord11:#BF616A;--nord12:#D08770;--nord13:#EBCB8B;--nord14:#A3BE8C;--nord15:#B48EAD;
+  color-scheme:light dark;
+  --bg:light-dark(var(--nord6),var(--nord0));--surface:light-dark(var(--nord5),var(--nord1));--line:light-dark(var(--nord4),var(--nord2));
+  --text:light-dark(var(--nord0),var(--nord6));--muted:light-dark(var(--nord3),var(--nord4));--accent:light-dark(var(--nord10),var(--nord8));
+  --tile:light-dark(#fff0,var(--nord0));--tile-bg:light-dark(var(--nord6),var(--nord0));--tile-ink:var(--text);
+  --kw:light-dark(var(--nord10),var(--nord9));--str:light-dark(var(--nord3),var(--nord14));--num:light-dark(var(--nord0),var(--nord15));
+  --fn:light-dark(var(--nord10),var(--nord8));--cm:light-dark(var(--nord3),var(--nord4));
+  --head-bg:var(--bg);--head-ink:var(--text);--head-muted:var(--muted);
+  --font:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Google Sans Code",ui-monospace,"Cascadia Code",Consolas,"SF Mono",monospace;
+  --label:var(--font);--r:10px;--step:28px;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-variant=b]{
+  --tile-bg:var(--nord1);--tile-ink:var(--nord6);--kw:var(--nord9);--str:var(--nord14);--num:var(--nord15);--fn:var(--nord8);--cm:var(--nord4);
+  --head-bg:var(--nord0);--head-ink:var(--nord6);--head-muted:var(--nord4);--label:var(--mono);--r:4px;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 var(--font);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+code,pre{font-family:var(--mono)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:var(--head-bg);color:var(--head-ink);padding:28px max(5vw,16px) 20px;border-bottom:1px solid var(--line)}
+.top{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 6px;font-weight:700;text-wrap:balance}
+.lead{margin:0;color:var(--head-muted);max-width:62ch}
+.var{display:flex;border:1px solid var(--nord3);border-radius:var(--r);overflow:hidden}
+.var button{border:0;background:transparent;padding:8px 14px;min-height:40px;font-size:14px;font-family:var(--label);color:var(--head-ink)}
+.var button[aria-pressed=true]{background:var(--nord10);color:var(--nord6);font-weight:600}
+.prog{max-width:1180px;margin:18px auto 0;display:flex;gap:12px;align-items:center;font-size:14px;color:var(--head-muted);font-family:var(--label)}
+.bar{flex:1;height:8px;border-radius:8px;background:color-mix(in srgb,var(--nord4) 50%,transparent);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--nord14);transition:width .4s}
+nav{max-width:1180px;margin:20px auto 0;padding:0 max(5vw,16px);display:flex;gap:8px;flex-wrap:wrap}
+nav button{min-width:48px;min-height:44px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);font-family:var(--label);font-size:15px}
+nav button[aria-current=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
+nav button.ok{background:color-mix(in srgb,var(--nord14) 35%,var(--surface))}
+nav button.seen{background:color-mix(in srgb,var(--nord13) 35%,var(--surface))}
+main{max-width:1180px;margin:0 auto;padding:20px max(5vw,16px) 48px}
+.task{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+h2{font-size:26px;line-height:1.2;margin:0 0 6px}
+.kicker{font-family:var(--label);font-size:14px;color:var(--muted);margin:0}
+.task p{margin:6px 0 0;max-width:62ch}
+.out{background:var(--tile-bg);color:var(--tile-ink);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.out b{display:block;font-family:var(--label);font-size:13px;font-weight:600;color:inherit;opacity:.8;margin-bottom:4px}
+.out pre{margin:0;font-size:15px;line-height:1.5;overflow-x:auto}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px;margin-top:22px}
+.col{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.col h3{margin:0 0 10px;font-size:16px;font-weight:600;font-family:var(--label);display:flex;justify-content:space-between;gap:8px}
+.col h3 span{font-weight:400;color:var(--muted);font-size:14px}
+ul.lines{list-style:none;margin:0;padding:0;min-height:120px;display:flex;flex-direction:column;gap:6px}
+#sol{background-image:repeating-linear-gradient(to right,color-mix(in srgb,var(--nord9) 30%,transparent) 0 1px,transparent 1px var(--step));background-size:calc(var(--step)*4) 100%;background-repeat:no-repeat;border-radius:6px;min-height:220px;padding-bottom:30px}
+#sol:empty::before{content:"Ziehen oder tippen Sie Zeilen aus dem Vorrat hierher.";display:block;padding:18px;color:var(--muted);font-size:15px;border:2px dashed var(--line);border-radius:var(--r)}
+.ln{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:44px;padding:4px 6px 4px 12px;background:var(--tile-bg);color:var(--tile-ink);border:1px solid var(--line);border-radius:var(--r);cursor:grab;touch-action:manipulation;margin-left:calc(var(--i,0)*var(--step));position:relative;user-select:none}
+.ln code{flex:1 1 55%;font-size:15px;white-space:pre;overflow-x:auto;padding:4px 0}
+.ln .ctl{display:flex;gap:2px;margin-left:auto}
+.ln .ctl button{width:36px;height:36px;border:1px solid transparent;background:transparent;border-radius:6px;font-size:16px;color:inherit}
+.ln .ctl button:hover{border-color:var(--line)}
+.ln.ghost{opacity:.4}
+.ln.m-pos{box-shadow:inset 4px 0 0 var(--nord12)}
+.ln.m-ind{box-shadow:inset 4px 0 0 var(--nord13)}
+.ln.m-x{box-shadow:inset 4px 0 0 var(--nord11)}.ln.m-x code{text-decoration:line-through}
+.ln.m-ok{box-shadow:inset 4px 0 0 var(--nord14)}
+.tag{font-family:var(--font);font-size:12px;font-weight:600;padding:2px 8px;border-radius:20px;color:var(--nord0);white-space:nowrap;text-decoration:none;display:inline-block}
+.m-pos .tag{background:var(--nord12)}.m-ind .tag{background:var(--nord13)}.m-x .tag{background:var(--nord11);color:var(--nord6)}
+.kw{color:var(--kw);font-weight:600}.st{color:var(--str)}.nu{color:var(--num)}.fn{color:var(--fn)}.cm{color:var(--cm);font-style:italic}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{min-height:44px;padding:8px 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:600}
+.btn.pri{background:var(--nord10);border-color:var(--nord10);color:var(--nord6)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.sp{flex:1}
+.fb{margin-top:16px;padding:14px 16px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--nord9)}
+.fb[hidden]{display:none}
+.fb.good{border-left-color:var(--nord14)}.fb.bad{border-left-color:var(--nord12)}.fb.hint{border-left-color:var(--nord15)}
+.fb strong{display:block;margin-bottom:2px}
+.fb ul{margin:4px 0 0;padding-left:20px}
+details{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 16px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+details ul{margin:8px 0;padding-left:20px}
+kbd{font-family:var(--mono);font-size:.85em;border:1px solid var(--line);border-radius:4px;padding:0 5px;background:var(--bg)}
+@media(max-width:760px){:root{--step:20px}.task,.board{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div>
+      <h1>Aufgaben: Funktionen mit def und return</h1>
+      <p class="lead">Bringen Sie die Code-Zeilen in die richtige Reihenfolge und rücken Sie sie korrekt ein. Die Puzzles üben Funktionen mit def, Parametern und return. Ab Puzzle 5 sind auch falsche Zeilen dabei, die Sie im Vorrat lassen müssen.</p>
+    </div>
+  </div>
+  <div class="prog"><span id="progTxt">0 von 10 gelöst</span><div class="bar" aria-hidden="true"><i id="progBar" style="width:0"></i></div></div>
+</header>
+<nav id="nav" aria-label="Puzzles"></nav>
+<main>
+  <section class="task">
+    <div>
+      <p class="kicker" id="kicker">Puzzle 1 von 10</p>
+      <h2 id="title">Puzzle</h2>
+      <p id="desc"></p>
+    </div>
+    <div class="out"><b>Erwartete Ausgabe</b><pre id="out"></pre></div>
+  </section>
+  <section class="board">
+    <div class="col">
+      <h3>Zeilenvorrat <span>antippen oder ziehen</span></h3>
+      <ul class="lines" id="pool" aria-label="Zeilenvorrat"></ul>
+    </div>
+    <div class="col">
+      <h3>Ihr Programm <span>⇤ ⇥ rückt ein und aus</span></h3>
+      <ul class="lines" id="sol" aria-label="Ihr Programm"></ul>
+    </div>
+  </section>
+  <div class="act">
+    <button class="btn pri" id="check" type="button">Prüfen</button>
+    <button class="btn" id="hintBtn" type="button">Hinweis</button>
+    <button class="btn" id="showBtn" type="button" disabled>Lösung zeigen</button>
+    <button class="btn" id="resetBtn" type="button">Neu mischen</button>
+    <span class="sp"></span>
+    <button class="btn" id="prev" type="button">← Zurück</button>
+    <button class="btn" id="next" type="button">Weiter →</button>
+  </div>
+  <div class="fb" id="fb" role="status" aria-live="polite" hidden></div>
+  <details>
+    <summary>Bedienung</summary>
+    <ul>
+      <li>Zeile im Vorrat antippen: Sie wird unten an Ihr Programm angehängt. Sie können Zeilen auch mit der Maus oder dem Finger ziehen.</li>
+      <li>Im Programm: <b>⇥</b> rückt ein, <b>⇤</b> rückt aus, <b>✕</b> legt die Zeile zurück in den Vorrat.</li>
+      <li>Tastatur: Zeile mit <kbd>Tab</kbd> wählen. Im Vorrat <kbd>Enter</kbd> zum Anhängen. Im Programm <kbd>→</kbd>/<kbd>←</kbd> zum Ein- und Ausrücken, <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> zum Verschieben, <kbd>Entf</kbd> zum Zurücklegen.</li>
+      <li>Nach drei Versuchen können Sie sich die Lösung anzeigen lassen.</li>
+    </ul>
+  </details>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script>
+{
+const P=[
+ {t:"Erste Funktion",d:"Definieren Sie eine Funktion begruessen() ohne Parameter, die zwei Zeilen ausgibt, und rufen Sie sie auf.",o:"Hallo!\nWillkommen im Kurs",
+  L:[["def begruessen():", 0], ["print(\"Hallo!\")", 1], ["print(\"Willkommen im Kurs\")", 1], ["begruessen()", 0]],X:[],
+  h:"Der Funktionskörper ist eingerückt. Der Aufruf steht nicht eingerückt nach der Definition, sonst passiert gar nichts."},
+ {t:"Ein Parameter",d:"Die Funktion gruss(name) begrüsst eine Person. Rufen Sie sie zuerst für Ana, dann für Ben auf.",o:"Hallo Ana\nHallo Ben",
+  L:[["def gruss(name):", 0], ["print(\"Hallo\", name)", 1], ["gruss(\"Ana\")", 0], ["gruss(\"Ben\")", 0]],X:[],
+  h:"Der Parameter name erhält beim Aufruf den Wert in den Klammern. Jeder Aufruf führt den Körper einmal aus."},
+ {t:"Zwei Parameter",d:"Die Funktion flaeche(breite, hoehe) gibt die Fläche eines Rechtecks aus. Berechnen Sie die Fläche für 3 mal 4.",o:"Fläche: 12",
+  L:[["def flaeche(breite, hoehe):", 0], ["print(\"Fläche:\", breite * hoehe)", 1], ["flaeche(3, 4)", 0]],X:[],
+  h:"Die Werte werden der Reihe nach übergeben: 3 landet in breite, 4 in hoehe."},
+ {t:"Erstes return",d:"Die Funktion verdoppeln(x) gibt das Doppelte zurück. Speichern Sie das Ergebnis in einer Variablen und geben Sie es aus.",o:"42",
+  L:[["def verdoppeln(x):", 0], ["return x * 2", 1], ["ergebnis = verdoppeln(21)", 0], ["print(ergebnis)", 0]],X:[],
+  h:"return gibt den Wert an die Stelle des Aufrufs zurück. Dort wird er in ergebnis gespeichert."},
+ {t:"Quadrat zurückgeben",d:"Die Funktion quadrat(zahl) gibt das Quadrat zurück. Geben Sie quadrat(5) und quadrat(3) aus. Achtung: Ab jetzt ist eine falsche Zeile dabei.",o:"25\n9",
+  L:[["def quadrat(zahl):", 0], ["return zahl * zahl", 1], ["print(quadrat(5))", 0], ["print(quadrat(3))", 0]],X:["print(zahl * zahl)"],
+  h:"Die Funktion soll nichts ausgeben, sondern das Ergebnis mit return zurückgeben. Ausgegeben wird beim Aufruf."},
+ {t:"Begrüssungstext",d:"Die Funktion gruss_text(name, tageszeit) setzt einen Begrüssungstext zusammen und gibt ihn zurück.",o:"Guten Morgen, Lea\nGuten Abend, Tim",
+  L:[["def gruss_text(name, tageszeit):", 0], ["return \"Guten \" + tageszeit + \", \" + name", 1], ["print(gruss_text(\"Lea\", \"Morgen\"))", 0], ["print(gruss_text(\"Tim\", \"Abend\"))", 0]],X:["print(\"Guten \" + tageszeit + \", \" + name)"],
+  h:"Mit + werden Texte aneinandergehängt. Die Funktion gibt den Text zurück, ausgegeben wird beim Aufruf."},
+ {t:"Celsius in Fahrenheit",d:"Die Funktion fahrenheit(celsius) rechnet eine Temperatur um: mal 9, geteilt durch 5, plus 32.",o:"32.0\n212.0",
+  L:[["def fahrenheit(celsius):", 0], ["return celsius * 9 / 5 + 32", 1], ["print(fahrenheit(0))", 0], ["print(fahrenheit(100))", 0]],X:["return celsius * 9 / 5"],
+  h:"Die ganze Rechnung steht nach return. Ergebnisse von / sind Kommazahlen, deshalb erscheint 32.0."},
+ {t:"Mittelwert",d:"Die Funktion mittelwert(a, b) berechnet den Durchschnitt zweier Zahlen in zwei Schritten.",o:"5.0",
+  L:[["def mittelwert(a, b):", 0], ["summe = a + b", 1], ["return summe / 2", 1], ["print(mittelwert(4, 6))", 0]],X:["return a + b / 2", "return summe"],
+  h:"Zuerst wird die Summe berechnet, dann durch 2 geteilt. Achtung: Punkt vor Strich, a + b / 2 rechnet etwas anderes."},
+ {t:"Preis mit Rabatt",d:"Die Funktion preis_mit_rabatt(preis, prozent) berechnet zuerst den Rabatt und gibt dann den neuen Preis zurück.",o:"60.0",
+  L:[["def preis_mit_rabatt(preis, prozent):", 0], ["rabatt = preis * prozent / 100", 1], ["return preis - rabatt", 1], ["print(preis_mit_rabatt(80, 25))", 0]],X:["return rabatt"],
+  h:"Zurückgegeben wird der Preis nach Abzug des Rabatts, nicht der Rabatt selbst."},
+ {t:"Gerade oder nicht",d:"Die Funktion ist_gerade(zahl) gibt True oder False zurück.",o:"True\nFalse",
+  L:[["def ist_gerade(zahl):", 0], ["return zahl % 2 == 0", 1], ["print(ist_gerade(4))", 0], ["print(ist_gerade(7))", 0]],X:["return zahl % 2", "return zahl == 0"],
+  h:"Ein Vergleich mit == liefert bereits True oder False. Diesen Wert kann man direkt zurückgeben."},
+ {t:"Die grössere Zahl",d:"Die Funktion groesser(a, b) gibt die grössere der beiden Zahlen zurück.",o:"7\n9",
+  L:[["def groesser(a, b):", 0], ["if a > b:", 1], ["return a", 2], ["else:", 1], ["return b", 2], ["print(groesser(7, 3))", 0], ["print(groesser(2, 9))", 0]],X:["if a < b:"],
+  h:"Jeder Zweig hat sein eigenes return. Sobald return ausgeführt wird, ist die Funktion beendet."},
+ {t:"Betrag einer Zahl",d:"Die Funktion betrag(x) macht negative Zahlen positiv. Sie kommt mit einem if und zwei return aus.",o:"7\n3",
+  L:[["def betrag(x):", 0], ["if x < 0:", 1], ["return -x", 2], ["return x", 1], ["print(betrag(-7))", 0], ["print(betrag(3))", 0]],X:["if x > 0:"],
+  h:"Ist x negativ, wird die Funktion mit return -x sofort beendet. Sonst geht es nach dem if weiter mit return x."},
+ {t:"Bestanden?",d:"Die Funktion bestanden(note) gibt «bestanden» zurück, wenn die Note mindestens 4 ist, sonst «nicht bestanden».",o:"bestanden\nbestanden\nnicht bestanden",
+  L:[["def bestanden(note):", 0], ["if note >= 4:", 1], ["return \"bestanden\"", 2], ["else:", 1], ["return \"nicht bestanden\"", 2], ["print(bestanden(4.5))", 0], ["print(bestanden(4))", 0], ["print(bestanden(3.5))", 0]],X:["if note > 4:"],
+  h:"Eine 4 ist genügend, deshalb braucht es >=. else steht auf der Höhe des if."},
+ {t:"Sterne zurückgeben",d:"Die Funktion sterne(anzahl) baut einen Text aus Sternen zusammen und gibt ihn zurück.",o:"***\n*****",
+  L:[["def sterne(anzahl):", 0], ["zeile = \"\"", 1], ["for i in range(anzahl):", 1], ["zeile = zeile + \"*\"", 2], ["return zeile", 1], ["print(sterne(3))", 0], ["print(sterne(5))", 0]],X:["print(zeile)"],
+  h:"return steht nach der Schleife, aber noch in der Funktion. Stünde es in der Schleife, wäre die Funktion nach dem ersten Stern fertig."},
+ {t:"Linie zeichnen",d:"Die Funktion linie(zeichen, laenge) baut einen Text aus einem Zeichen zusammen und gibt ihn zurück.",o:"--------\n====",
+  L:[["def linie(zeichen, laenge):", 0], ["text = \"\"", 1], ["for i in range(laenge):", 1], ["text = text + zeichen", 2], ["return text", 1], ["print(linie(\"-\", 8))", 0], ["print(linie(\"=\", 4))", 0]],X:["return zeichen"],
+  h:"Der Parameter laenge bestimmt, wie oft die Schleife läuft, zeichen wird jedes Mal angehängt."},
+ {t:"Potenz berechnen",d:"Die Funktion potenz(basis, exponent) multipliziert die Basis so oft mit sich selbst, wie der Exponent angibt.",o:"1024",
+  L:[["def potenz(basis, exponent):", 0], ["ergebnis = 1", 1], ["for i in range(exponent):", 1], ["ergebnis = ergebnis * basis", 2], ["return ergebnis", 1], ["print(potenz(2, 10))", 0]],X:["ergebnis = 0"],
+  h:"Ein Produkt startet bei 1. Die Schleife läuft exponent Mal."},
+ {t:"Countdown-Funktion",d:"Die Funktion countdown(start) zählt mit einer while-Schleife rückwärts und gibt am Schluss «Los!» aus.",o:"3\n2\n1\nLos!",
+  L:[["def countdown(start):", 0], ["while start > 0:", 1], ["print(start)", 2], ["start = start - 1", 2], ["print(\"Los!\")", 1], ["countdown(3)", 0]],X:["start = start + 1"],
+  h:"«Los!» gehört noch zur Funktion, aber nicht mehr in die Schleife. Es ist deshalb einfach eingerückt."},
+ {t:"Summe bis n",d:"Die Funktion summe_bis(n) addiert die Zahlen von 1 bis n und gibt die Summe zurück.",o:"55",
+  L:[["def summe_bis(n):", 0], ["summe = 0", 1], ["zahl = 1", 1], ["for i in range(n):", 1], ["summe = summe + zahl", 2], ["zahl = zahl + 1", 2], ["return summe", 1], ["print(summe_bis(10))", 0]],X:["return zahl"],S:[[1, 2]],
+  h:"Der Parameter n bestimmt, wie oft die Schleife läuft. Zurückgegeben wird erst nach der Schleife."},
+ {t:"Ziffern zählen",d:"Die Funktion anzahl_ziffern(zahl) zählt mit einer while-Schleife, wie viele Ziffern eine Zahl hat.",o:"4",
+  L:[["def anzahl_ziffern(zahl):", 0], ["anzahl = 0", 1], ["while zahl > 0:", 1], ["zahl = zahl // 10", 2], ["anzahl = anzahl + 1", 2], ["return anzahl", 1], ["print(anzahl_ziffern(2026))", 0]],X:["return zahl"],S:[[3, 4]],
+  h:"Mit // 10 wird jeweils die letzte Ziffer abgeschnitten. Gezählt wird, wie oft das möglich ist."},
+ {t:"Verdopplungszeit",d:"Die Funktion jahre_bis_verdopplung(zins) berechnet, nach wie vielen Jahren sich 1000 Franken bei diesem Zinssatz verdoppelt haben.",o:"8\n15",
+  L:[["def jahre_bis_verdopplung(zins):", 0], ["kapital = 1000", 1], ["jahre = 0", 1], ["while kapital < 2000:", 1], ["kapital = kapital * (1 + zins / 100)", 2], ["jahre = jahre + 1", 2], ["return jahre", 1], ["print(jahre_bis_verdopplung(10))", 0], ["print(jahre_bis_verdopplung(5))", 0]],X:["kapital = kapital + zins"],S:[[1, 2], [4, 5]],
+  h:"Bei 10 % Zins wird mit 1.1 multipliziert, allgemein mit 1 + zins / 100. Zurückgegeben wird die Anzahl Jahre."},
+ {t:"Quersumme-Funktion",d:"Die Funktion quersumme(zahl) berechnet die Quersumme mit einer while-Schleife.",o:"19\n6",
+  L:[["def quersumme(zahl):", 0], ["summe = 0", 1], ["while zahl > 0:", 1], ["summe = summe + zahl % 10", 2], ["zahl = zahl // 10", 2], ["return summe", 1], ["print(quersumme(4096))", 0], ["print(quersumme(123))", 0]],X:["return zahl"],
+  h:"zahl % 10 liefert die letzte Ziffer, zahl // 10 schneidet sie ab. Am Ende ist zahl 0, zurückgegeben wird deshalb summe."},
+ {t:"Funktion ruft Funktion",d:"Die Funktion summe_quadrate(a, b) verwendet die Funktion quadrat(x).",o:"25",
+  L:[["def quadrat(x):", 0], ["return x * x", 1], ["def summe_quadrate(a, b):", 0], ["return quadrat(a) + quadrat(b)", 1], ["print(summe_quadrate(3, 4))", 0]],X:["return a * a + b"],A:[[2, 3, 0, 1, 4]],
+  h:"Eine Funktion darf eine andere aufrufen. Beide müssen definiert sein, bevor print(summe_quadrate(3, 4)) ausgeführt wird."},
+ {t:"Maximum von drei",d:"Die Funktion max3(a, b, c) verwendet die Funktion groesser(a, b) zweimal.",o:"9",
+  L:[["def groesser(a, b):", 0], ["if a > b:", 1], ["return a", 2], ["else:", 1], ["return b", 2], ["def max3(a, b, c):", 0], ["return groesser(groesser(a, b), c)", 1], ["print(max3(4, 9, 2))", 0]],X:["return groesser(a, b)"],A:[[5, 6, 0, 1, 2, 3, 4, 7]],
+  h:"Zuerst wird die grössere von a und b bestimmt, dann wird diese mit c verglichen."},
+ {t:"Teilbar?",d:"Die Funktion ist_teilbar(zahl, teiler) wird im Hauptprogramm verwendet, um alle Vielfachen von 5 bis 15 auszugeben.",o:"5\n10\n15",
+  L:[["def ist_teilbar(zahl, teiler):", 0], ["return zahl % teiler == 0", 1], ["n = 1", 0], ["for i in range(15):", 0], ["if ist_teilbar(n, 5):", 1], ["print(n)", 2], ["n = n + 1", 1]],X:["if ist_teilbar(5, n):"],A:[[2, 0, 1, 3, 4, 5, 6]],
+  h:"Die Funktion liefert True oder False, das passt direkt hinter if. Die Reihenfolge der Argumente zählt: zuerst die Zahl, dann der Teiler."},
+ {t:"Fizz-Funktion",d:"Die Funktion fizz(zahl) gibt «Fizz» zurück, wenn die Zahl durch 3 teilbar ist, sonst die Zahl selbst. Das Hauptprogramm zählt von 1 bis 6.",o:"1\n2\nFizz\n4\n5\nFizz",
+  L:[["def fizz(zahl):", 0], ["if zahl % 3 == 0:", 1], ["return \"Fizz\"", 2], ["else:", 1], ["return zahl", 2], ["n = 1", 0], ["for i in range(6):", 0], ["print(fizz(n))", 1], ["n = n + 1", 1]],X:["print(\"Fizz\")"],A:[[5, 0, 1, 2, 3, 4, 6, 7, 8]],
+  h:"Die Funktion gibt nichts aus, sie liefert nur einen Wert zurück. print steht im Hauptprogramm."},
+ {t:"Primzahl-Funktion",d:"Die Funktion ist_primzahl(zahl) zählt die Teiler und gibt True zurück, wenn es genau zwei sind.",o:"True\nFalse",
+  L:[["def ist_primzahl(zahl):", 0], ["teiler = 0", 1], ["kandidat = 1", 1], ["for i in range(zahl):", 1], ["if zahl % kandidat == 0:", 2], ["teiler = teiler + 1", 3], ["kandidat = kandidat + 1", 2], ["return teiler == 2", 1], ["print(ist_primzahl(13))", 0], ["print(ist_primzahl(15))", 0]],X:["return teiler"],S:[[1, 2]],
+  h:"kandidat wird in jedem Durchlauf erhöht, teiler nur im if-Block. Der Vergleich teiler == 2 liefert direkt True oder False."},
+ {t:"Fakultäten-Tabelle",d:"Die Funktion fakultaet(n) wird in einer Schleife für die Zahlen 1 bis 5 aufgerufen.",o:"1 1\n2 2\n3 6\n4 24\n5 120",
+  L:[["def fakultaet(n):", 0], ["produkt = 1", 1], ["faktor = 1", 1], ["for i in range(n):", 1], ["produkt = produkt * faktor", 2], ["faktor = faktor + 1", 2], ["return produkt", 1], ["zahl = 1", 0], ["for i in range(5):", 0], ["print(zahl, fakultaet(zahl))", 1], ["zahl = zahl + 1", 1]],X:["return faktor"],S:[[1, 2]],A:[[7, 0, 1, 2, 3, 4, 5, 6, 8, 9, 10]],
+  h:"Zuerst wird die Funktion vollständig definiert. Das Hauptprogramm danach ruft sie für jede Zahl einmal auf."},
+ {t:"Einmaleins-Zeilen",d:"Die Funktion zeile(faktor) gibt eine Zeile der Einmaleins-Tabelle als Text zurück. Das Hauptprogramm gibt drei Zeilen aus.",o:"1 2 3 4 5\n2 4 6 8 10\n3 6 9 12 15",
+  L:[["def zeile(faktor):", 0], ["text = \"\"", 1], ["zahl = 1", 1], ["for i in range(5):", 1], ["text = text + str(faktor * zahl) + \" \"", 2], ["zahl = zahl + 1", 2], ["return text", 1], ["n = 1", 0], ["for i in range(3):", 0], ["print(zeile(n))", 1], ["n = n + 1", 1]],X:["return zahl"],S:[[1, 2]],A:[[7, 0, 1, 2, 3, 4, 5, 6, 8, 9, 10]],
+  h:"Die Funktion baut eine Zeile, das Hauptprogramm ruft sie für 1, 2 und 3 auf. str() macht aus der Zahl einen Text."},
+ {t:"Primzahlen auflisten",d:"Mit der Funktion ist_primzahl(zahl) gibt das Hauptprogramm alle Primzahlen von 2 bis 20 aus.",o:"2\n3\n5\n7\n11\n13\n17\n19",
+  L:[["def ist_primzahl(zahl):", 0], ["teiler = 0", 1], ["kandidat = 1", 1], ["for i in range(zahl):", 1], ["if zahl % kandidat == 0:", 2], ["teiler = teiler + 1", 3], ["kandidat = kandidat + 1", 2], ["return teiler == 2", 1], ["n = 2", 0], ["for i in range(19):", 0], ["if ist_primzahl(n):", 1], ["print(n)", 2], ["n = n + 1", 1]],X:["return teiler"],S:[[1, 2]],A:[[8, 0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12]],
+  h:"Die Funktion prüft eine einzelne Zahl. Das Hauptprogramm geht die Zahlen von 2 bis 20 durch und gibt nur die Primzahlen aus."},
+ {t:"Quersumme wiederholen",d:"Bilden Sie so lange die Quersumme, bis nur noch eine Ziffer übrig ist. Jedes Zwischenergebnis wird ausgegeben.",o:"29\n11\n2",
+  L:[["def quersumme(zahl):", 0], ["summe = 0", 1], ["while zahl > 0:", 1], ["summe = summe + zahl % 10", 2], ["zahl = zahl // 10", 2], ["return summe", 1], ["n = 9875", 0], ["while n >= 10:", 0], ["n = quersumme(n)", 1], ["print(n)", 1]],X:["while n > 0:"],A:[[6, 0, 1, 2, 3, 4, 5, 7, 8, 9]],
+  h:"Das Ergebnis der Funktion wird wieder in n gespeichert. Die Schleife endet, sobald n kleiner als 10 ist."}
+];
+const KEY="parsons-funktionen-v2";
+let store={cur:0,done:{},seen:{},v:"a"};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RX=/(#.*$)|("[^"]*"|'[^']*')|\b(for|in|while|if|elif|else|def|return|and|or|not|True|False|None|break|continue)\b|\b([A-Za-z_]\w*)(?=\()|\b(\d+(?:\.\d+)?)\b/g;
+function hl(s){let o="",last=0,m;RX.lastIndex=0;
+  while((m=RX.exec(s))){o+=esc(s.slice(last,m.index));const c=m[1]?"cm":m[2]?"st":m[3]?"kw":m[4]?"fn":"nu";o+=`<span class="${c}">${esc(m[0])}</span>`;last=RX.lastIndex}
+  return o+esc(s.slice(last))}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const text=(p,id)=>id<p.L.length?p.L[id][0]:p.X[id-p.L.length];
+let st;
+function fresh(i){const p=P[i];const ids=[...Array(p.L.length+p.X.length).keys()];
+  let pool=shuffle(ids.slice());if(pool.every((v,k)=>v===k))pool.reverse();
+  return{pool,sol:[],tries:0,marks:{}}}
+function load(i){store.cur=i;save();st=fresh(i);render();showFb(null);
+  const p=P[i];$("kicker").textContent=`Puzzle ${i+1} von ${P.length}`;$("title").textContent=p.t;$("desc").textContent=p.d;$("out").textContent=p.o;
+  $("prev").disabled=i===0;$("next").disabled=i===P.length-1;nav()}
+function nav(){
+  $("nav").innerHTML=P.map((p,i)=>`<button type="button" data-n="${i}" class="${store.done[i]?"ok":store.seen[i]?"seen":""}" aria-current="${i===store.cur}" aria-label="Puzzle ${i+1}${store.done[i]?", gelöst":store.seen[i]?", Lösung angesehen":""}">${i+1}${store.done[i]?" ✓":store.seen[i]?" ◐":""}</button>`).join("");
+  const n=Object.keys(store.done).length;$("progTxt").textContent=`${n} von ${P.length} gelöst`;$("progBar").style.width=n/P.length*100+"%"}
+const TAG={pos:"Reihenfolge",ind:"Einrückung",x:"überflüssig"};
+function render(focusId){const p=P[store.cur];
+  $("pool").innerHTML=st.pool.map(id=>`<li class="ln" tabindex="0" data-id="${id}"><code>${hl(text(p,id))}</code></li>`).join("");
+  $("sol").innerHTML=st.sol.map(([id,ind])=>{const m=st.marks[id];return`<li class="ln${m?" m-"+m:""}" tabindex="0" data-id="${id}" style="--i:${ind}"><code>${hl(text(p,id))}</code>${m&&m!=="ok"?`<span class="tag">${TAG[m]}</span>`:""}<span class="ctl"><button type="button" data-a="out" aria-label="Ausrücken" title="Ausrücken">⇤</button><button type="button" data-a="in" aria-label="Einrücken" title="Einrücken">⇥</button><button type="button" data-a="back" aria-label="Zurück in den Vorrat" title="Zurück in den Vorrat">✕</button></span></li>`}).join("");
+  $("showBtn").disabled=st.tries<3;
+  if(focusId!=null){const el=document.querySelector(`.ln[data-id="${focusId}"]`);if(el)el.focus()}}
+function changed(){st.marks={};showFb(null)}
+function toSol(id){st.pool=st.pool.filter(x=>x!==id);st.sol.push([id,0]);changed();render(id)}
+function toPool(id){st.sol=st.sol.filter(x=>x[0]!==id);st.pool.push(id);changed();render(id)}
+function indent(id,d){const r=st.sol.find(x=>x[0]===id);r[1]=Math.max(0,Math.min(3,r[1]+d));changed();render(id)}
+function move(id,d){const i=st.sol.findIndex(x=>x[0]===id),j=i+d;if(j<0||j>=st.sol.length)return;[st.sol[i],st.sol[j]]=[st.sol[j],st.sol[i]];changed();render(id)}
+function orders(p){const res=[[...p.L.keys()],...(p.A||[])],seen=new Set(res.map(r=>r.join()));for(let k=0;k<res.length;k++)for(const[a,b]of p.S||[]){const c=res[k].map(x=>x===a?b:x===b?a:x);if(!seen.has(c.join())){seen.add(c.join());res.push(c)}}return res}
+function lis(seq){const n=seq.length,len=Array(n).fill(1),prev=Array(n).fill(-1);let best=-1;
+  for(let i=0;i<n;i++){for(let j=0;j<i;j++)if(seq[j]<seq[i]&&len[j]+1>len[i]){len[i]=len[j]+1;prev[i]=j}if(best<0||len[i]>len[best])best=i}
+  const keep=new Set();for(let k=best;k>=0;k=prev[k])keep.add(k);return keep}
+function check(){const p=P[store.cur],N=p.L.length;st.tries++;
+  const real=st.sol.map((r,k)=>({r,k})).filter(o=>o.r[0]<N);
+  let bestKeep=null;for(const o of orders(p)){const pos=real.map(x=>o.indexOf(x.r[0]));const k=lis(pos);if(!bestKeep||k.size>bestKeep.size)bestKeep=k}
+  const marks={};let cx=0,cp=0,ci=0;
+  st.sol.forEach(([id])=>{if(id>=N){marks[id]="x";cx++}});
+  real.forEach((o,k)=>{if(!bestKeep.has(k)){marks[o.r[0]]="pos";cp++}else if(o.r[1]!==p.L[o.r[0]][1]){marks[o.r[0]]="ind";ci++}else marks[o.r[0]]="ok"});
+  const miss=N-real.length;st.marks=marks;
+  const ok=!cx&&!cp&&!ci&&!miss;
+  if(ok){store.done[store.cur]=true;save();nav();render();
+    showFb("good",`<strong>✓ Richtig gelöst!</strong>Ihr Programm erzeugt genau die erwartete Ausgabe.${store.cur<P.length-1?" Weiter zum nächsten Puzzle?":" Sie haben alle Puzzles durchgearbeitet."}`);return}
+  render();
+  const li=[];if(miss)li.push(`${miss} ${miss===1?"Zeile fehlt":"Zeilen fehlen"} noch.`);
+  if(cp)li.push(`${cp} ${cp===1?"Zeile steht":"Zeilen stehen"} an der falschen Stelle (Reihenfolge).`);
+  if(ci)li.push(`${ci} ${ci===1?"Zeile ist":"Zeilen sind"} falsch eingerückt (Einrückung).`);
+  if(cx)li.push(`${cx} ${cx===1?"Zeile gehört":"Zeilen gehören"} nicht ins Programm (überflüssig).`);
+  showFb("bad",`<strong>✗ Noch nicht ganz.</strong><ul>${li.map(x=>`<li>${x}</li>`).join("")}</ul>${st.tries>=3?"<p style=\"margin:6px 0 0\">Sie können sich jetzt auch die Lösung anzeigen lassen.</p>":""}`)}
+function showFb(cls,html){const f=$("fb");if(!cls){f.hidden=true;return}f.hidden=false;f.className="fb "+cls;f.innerHTML=html}
+function solution(){const p=P[store.cur];st.sol=p.L.map((l,i)=>[i,l[1]]);st.pool=p.X.map((x,i)=>p.L.length+i);st.marks={};
+  if(!store.done[store.cur]){store.seen[store.cur]=true;save();nav()}render();
+  showFb("hint",`<strong>◐ Lösung eingeblendet</strong>Lesen Sie den Code Zeile für Zeile durch. Mit «Neu mischen» können Sie das Puzzle danach nochmals selbst lösen.`)}
+let lastDrag=0;
+$("pool").addEventListener("click",e=>{if(Date.now()-lastDrag<200)return;const li=e.target.closest(".ln");if(li)toSol(+li.dataset.id)});
+$("sol").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=+b.closest(".ln").dataset.id;
+  if(b.dataset.a==="in")indent(id,1);else if(b.dataset.a==="out")indent(id,-1);else toPool(id)});
+$("pool").addEventListener("keydown",e=>{const li=e.target.closest(".ln");if(li&&(e.key==="Enter"||e.key===" ")){e.preventDefault();toSol(+li.dataset.id)}});
+$("sol").addEventListener("keydown",e=>{const li=e.target.closest(".ln");if(!li||e.target!==li)return;const id=+li.dataset.id;
+  if(e.altKey&&e.key==="ArrowUp"){e.preventDefault();move(id,-1)}else if(e.altKey&&e.key==="ArrowDown"){e.preventDefault();move(id,1)}
+  else if(e.key==="ArrowRight"){e.preventDefault();indent(id,1)}else if(e.key==="ArrowLeft"){e.preventDefault();indent(id,-1)}
+  else if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();toPool(id)}
+  else if(e.key==="ArrowUp"&&li.previousElementSibling){e.preventDefault();li.previousElementSibling.focus()}
+  else if(e.key==="ArrowDown"&&li.nextElementSibling){e.preventDefault();li.nextElementSibling.focus()}});
+$("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)load(+b.dataset.n)});
+$("check").addEventListener("click",check);
+$("hintBtn").addEventListener("click",()=>showFb("hint",`<strong>Hinweis</strong>${esc(P[store.cur].h)}`));
+$("showBtn").addEventListener("click",solution);
+$("resetBtn").addEventListener("click",()=>{st=fresh(store.cur);render();showFb(null)});
+$("prev").addEventListener("click",()=>load(store.cur-1));
+$("next").addEventListener("click",()=>load(store.cur+1));
+function sync(){const ind={};st.sol.forEach(([id,i])=>ind[id]=i);
+  st.pool=[...$("pool").children].map(li=>+li.dataset.id);
+  st.sol=[...$("sol").children].map(li=>[+li.dataset.id,ind[+li.dataset.id]??0]);
+  lastDrag=Date.now();changed();render()}
+if(window.Sortable){const opt={group:"parsons",animation:150,ghostClass:"ghost",filter:"button",preventOnFilter:false,delay:120,delayOnTouchOnly:true,onEnd:sync};
+  Sortable.create($("pool"),opt);Sortable.create($("sol"),opt)}
+load(Math.min(Math.max(+store.cur||0,0),P.length-1));
+}
+</script>
+</body>
+</html>
