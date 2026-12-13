@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Python</title>
-<meta name="description" content="Übersicht der interaktiven Lernmaterialien zum Programmieren mit Python: vom Problemlösen über Variablen und Verzweigungen bis zu Funktionen, dazu ein Übungskurs in TigerPython.">
+<meta name="description" content="Übersicht der interaktiven Python-Lernmaterialien: Grundkurs mit 100 Übungen, dazu Vertiefungen zu Problemlösen, Ausgabe und Variablen, Verzweigungen, Schleifen und Funktionen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;600&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -25,6 +25,8 @@
     --font: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-mono: "Google Sans Code", ui-monospace, "SF Mono", Consolas, monospace;
     --radius: 10px;
+    --tag-kurs: #8a5d82;
+    --tag-ueben: #4f6b3a;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -35,6 +37,8 @@
       --muted: var(--nord4);
       --accent: var(--nord8);
       --accent-wash: rgba(136,192,208,.10);
+      --tag-kurs: var(--nord15);
+      --tag-ueben: var(--nord14);
     }
   }
 
@@ -93,6 +97,17 @@
     outline: none;
   }
   .cards strong { display: block; font-size: 1rem; margin-bottom: 4px; }
+  .tag {
+    display: inline-block; font-style: normal;
+    font-family: var(--font-mono); font-size: .72rem; letter-spacing: .03em;
+    padding: 1px 7px; border-radius: 999px; margin-bottom: 8px;
+    border: 1px solid currentColor;
+  }
+  .tag-kurs { color: var(--tag-kurs); }
+  .tag-erklären { color: var(--accent); }
+  .tag-üben { color: var(--tag-ueben); }
+  .legend { margin-top: 14px; color: var(--muted); font-size: .85rem; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .legend .tag { margin-bottom: 0; }
   .cards span { color: var(--muted); font-size: .9rem; }
 
   footer { margin-top: 48px; color: var(--muted); font-size: .85rem; }
@@ -103,72 +118,61 @@
   <header>
     <p class="eyebrow">Informatik · Programmieren</p>
     <h1>Python</h1>
-    <p class="lead">Interaktive Materialien für den Einstieg ins Programmieren – vom Planen einer Lösung bis zu eigenen Funktionen. Am besten in der angegebenen Reihenfolge durcharbeiten.</p>
+    <p class="lead">Interaktive Materialien für den Einstieg ins Programmieren. Der Grundkurs enthält alle Grundlagen an einem Ort. Die Themen 02 bis 06 vertiefen einzelne Kapitel, in derselben Reihenfolge.</p>
+    <p class="legend"><em class="tag tag-kurs">Kurs</em> alles in einem <em class="tag tag-erklären">Erklären</em> Theorie mit Beispielen und Übungen <em class="tag tag-üben">Üben</em> nur Aufgaben</p>
   </header>
 
   <section>
     <div class="group-head"><span class="num">01</span><h2>Grundkurs</h2></div>
-    <p class="group-desc">Der Einstieg: alle Grundlagen mit kurzer Einführung und 100 Übungen mit sofortiger Rückmeldung.</p>
+    <p class="group-desc">Der vollständige Einstieg: kurze Erklärungen und Übungen mit sofortiger Rückmeldung.</p>
     <ul class="cards">
-      <li><a href="TigerPython%20Grundkurs.html"><strong>TigerPython Grundkurs</strong><span>100 Übungen zu print, Variablen, Datentypen, if/else, elif, for-Schleifen und def</span></a></li>
+      <li><a href="TigerPython%20Grundkurs.html"><em class="tag tag-kurs">Kurs</em><strong>TigerPython Grundkurs</strong><span>100 Übungen zu print, Variablen, Datentypen, if/elif/else, for-Schleifen und def</span></a></li>
     </ul>
   </section>
-
   <section>
     <div class="group-head"><span class="num">02</span><h2>Problemlösen</h2></div>
-    <p class="group-desc">Erst denken und planen, dann programmieren.</p>
+    <p class="group-desc">Eine Lösung planen, bevor Sie programmieren.</p>
     <ul class="cards">
-      <li><a href="Computational%20Thinking.html"><strong>Computational Thinking</strong><span>Die vier Denkwerkzeuge: zerlegen, Muster erkennen, abstrahieren, Algorithmen</span></a></li>
-      <li><a href="Python%20im%20Flussdiagramm.html"><strong>Python im Flussdiagramm</strong><span>Programmablauf zeichnen und Schritt für Schritt mit dem Code vergleichen</span></a></li>
+      <li><a href="Computational%20Thinking.html"><em class="tag tag-erklären">Erklären</em><strong>Computational Thinking</strong><span>Zerlegen, Muster erkennen, abstrahieren und Algorithmen formulieren</span></a></li>
+      <li><a href="Python%20im%20Flussdiagramm.html"><em class="tag tag-erklären">Erklären</em><strong>Python im Flussdiagramm</strong><span>Abläufe mit Sequenz, Verzweigung und Schleife zeichnen und mit dem Code vergleichen</span></a></li>
     </ul>
   </section>
-
   <section>
-    <div class="group-head"><span class="num">03</span><h2>Ausgabe</h2></div>
-    <p class="group-desc">Wie ein Programm etwas anzeigt.</p>
+    <div class="group-head"><span class="num">03</span><h2>Ausgabe und Variablen</h2></div>
+    <p class="group-desc">Etwas anzeigen und Werte speichern.</p>
     <ul class="cards">
-      <li><a href="print%20und%20input.html"><strong>Ausgabe mit print</strong><span>Ausgeben, Texte verketten, Text und Zahl unterscheiden</span></a></li>
+      <li><a href="print%20und%20input.html"><em class="tag tag-erklären">Erklären</em><strong>Ausgabe mit print</strong><span>Ausgeben, Texte verbinden, Text und Zahl unterscheiden, 4 Übungen</span></a></li>
+      <li><a href="Variablen%20in%20Python.html"><em class="tag tag-erklären">Erklären</em><strong>Variablen in Python</strong><span>Was im Speicher passiert, die vier Grundtypen und ihre Operationen, 5 Übungen</span></a></li>
     </ul>
   </section>
-
   <section>
-    <div class="group-head"><span class="num">04</span><h2>Daten speichern</h2></div>
-    <p class="group-desc">Wie sich ein Programm Werte merkt.</p>
+    <div class="group-head"><span class="num">04</span><h2>Verzweigungen</h2></div>
+    <p class="group-desc">Programme, die je nach Bedingung anders reagieren. Die ersten beiden Seiten erklären dasselbe auf zwei Arten. Eine davon genügt.</p>
     <ul class="cards">
-      <li><a href="Variablen%20in%20Python.html"><strong>Variablen in Python</strong><span>Die vier Grundtypen und ihre Operationen</span></a></li>
+      <li><a href="If-Else%20in%20Python.html"><em class="tag tag-erklären">Erklären</em><strong>If-Else in Python</strong><span>if, else und elif mit Schritt-für-Schritt-Ablauf, 4 Übungen</span></a></li>
+      <li><a href="Verzweigungen%20in%20Python.html"><em class="tag tag-erklären">Erklären</em><strong>Verzweigungen in Python</strong><span>if, else und elif mit Schwerpunkt Bedingungen und Stolpersteine, 6 Übungen</span></a></li>
+      <li><a href="Partnerwahl%20mit%20and%20und%20or.html"><em class="tag tag-erklären">Erklären</em><strong>Partnerwahl mit and und or</strong><span>Mehrere Bedingungen mit and, or und not verknüpfen, 10 Übungen</span></a></li>
     </ul>
   </section>
-
   <section>
-    <div class="group-head"><span class="num">05</span><h2>Entscheidungen</h2></div>
-    <p class="group-desc">Programme, die je nach Situation anders reagieren.</p>
+    <div class="group-head"><span class="num">05</span><h2>Schleifen</h2></div>
+    <p class="group-desc">Wiederholen mit for und while, zählen mit x = x + 1.</p>
     <ul class="cards">
-      <li><a href="If-Else%20in%20Python.html"><strong>If-Else in Python</strong><span>Vergleichsoperatoren, else, elif und Blöcke – mit Schritt-für-Schritt-Ablauf</span></a></li>
-      <li><a href="Verzweigungen%20in%20Python.html"><strong>Verzweigungen in Python</strong><span>Bedingungen, if, if-else und if-elif-else mit Stolpersteinen</span></a></li>
-      <li><a href="Partnerwahl%20mit%20and%20und%20or.html"><strong>Partnerwahl mit and und or</strong><span>Bedingungen mit str, float, bool und int, mit and, or, not und != verknüpfen</span></a></li>
+      <li><a href="x%20plus%201.html"><em class="tag tag-erklären">Erklären</em><strong>x = x + 1 üben</strong><span>Zähler und Summen in for-Schleifen, 52 Übungen in sechs Stufen</span></a></li>
+      <li><a href="while-Schleife.html"><em class="tag tag-erklären">Erklären</em><strong>Die while-Schleife</strong><span>Wiederholen, solange eine Bedingung gilt, 25 Übungen</span></a></li>
+      <li><a href="Figurenmuster%20einfach.html"><em class="tag tag-üben">Üben</em><strong>Figurenmuster einfach</strong><span>Stufe 1: Figurenreihen mit for und x = x + 1, ohne if/else</span></a></li>
+      <li><a href="Figurenmuster.html"><em class="tag tag-üben">Üben</em><strong>Figurenmuster</strong><span>Stufe 2: Figurenreihen zusätzlich mit if/else</span></a></li>
+      <li><a href="Aufgaben%20Schleifen%20und%20Listen.html"><em class="tag tag-üben">Üben</em><strong>Aufgaben Schleifen</strong><span>Code-Puzzles zum Einstieg: 10 Puzzles mit for und while</span></a></li>
+      <li><a href="Aufgaben%20while%20und%20range.html"><em class="tag tag-üben">Üben</em><strong>Aufgaben while und range</strong><span>Code-Puzzles zur Vertiefung: 30 Puzzles mit for und while</span></a></li>
     </ul>
   </section>
-
   <section>
-    <div class="group-head"><span class="num">06</span><h2>Wiederholen und zählen</h2></div>
-    <p class="group-desc">Schleifen, Zähler und Muster: mitdenken statt nur abtippen.</p>
+    <div class="group-head"><span class="num">06</span><h2>Funktionen</h2></div>
+    <p class="group-desc">Eigene Bausteine mit def bauen.</p>
     <ul class="cards">
-      <li><a href="Figurenmuster%20einfach.html"><strong>Figurenmuster einfach</strong><span>Reihen aus Figuren mit for-Schleife und x = x + 1, ohne if/else und ohne Tippen</span></a></li>
-      <li><a href="x%20plus%201.html"><strong>x = x + 1 üben</strong><span>52 Übungen in sechs Stufen, vom Grundprinzip bis zu Summen und Zählern</span></a></li>
-      <li><a href="Figurenmuster.html"><strong>Figurenmuster</strong><span>Die Regel hinter einer Reihe finden mit for-Schleife, x = x + 1 und if/else</span></a></li>
-      <li><a href="while-Schleife.html"><strong>Die while-Schleife</strong><span>Wiederholen, solange eine Bedingung gilt: Simulation, typische Muster und 25 Übungen</span></a></li>
-      <li><a href="Aufgaben%20while%20und%20range.html"><strong>Aufgaben while und range</strong><span>30 Aufgaben: Codezeilen ordnen und einrücken, mit while und for i in range(x)</span></a></li>
-      <li><a href="Aufgaben%20Schleifen%20und%20Listen.html"><strong>Aufgaben Schleifen</strong><span>10 Aufgaben: Codezeilen ordnen und einrücken, Schleifen mit Zählvariablen</span></a></li>
-    </ul>
-  </section>
-
-  <section>
-    <div class="group-head"><span class="num">07</span><h2>Code strukturieren</h2></div>
-    <p class="group-desc">Wiederverwendbare Bausteine bauen.</p>
-    <ul class="cards">
-      <li><a href="Funktionen%20in%20Python.html"><strong>Funktionen in Python</strong><span>Warum Funktionen sinnvoll sind, mit und ohne Parameter</span></a></li>
-      <li><a href="def%20und%20return.html"><strong>def und Parameter</strong><span>Was beim Aufruf passiert: Simulation, typische Fehler und Übungen</span></a></li>
-      <li><a href="Aufgaben%20Funktionen.html"><strong>Aufgaben Funktionen</strong><span>30 Aufgaben: Codezeilen ordnen und einrücken, mit def und Parametern</span></a></li>
+      <li><a href="Funktionen%20in%20Python.html"><em class="tag tag-erklären">Erklären</em><strong>Funktionen in Python</strong><span>Teil 1: wozu Funktionen dienen, mit und ohne Parameter, 5 Übungen</span></a></li>
+      <li><a href="def%20und%20return.html"><em class="tag tag-erklären">Erklären</em><strong>Funktionen: def und Parameter</strong><span>Teil 2: was beim Aufruf passiert und typische Fehler, 6 Übungen</span></a></li>
+      <li><a href="Aufgaben%20Funktionen.html"><em class="tag tag-üben">Üben</em><strong>Aufgaben Funktionen</strong><span>Code-Puzzles: 30 Puzzles mit def und Parametern</span></a></li>
     </ul>
   </section>
 
