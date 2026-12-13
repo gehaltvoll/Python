@@ -289,10 +289,22 @@ linie("*", 8)</pre><div class="out">============
 ********</div></div>
   <p class="prose">In der zweiten Simulation sehen Sie, wie bei jedem Aufruf die Parameter neue Werte bekommen und nach dem Aufruf wieder verschwinden.</p>
   <div class="sim" id="sim2"></div>
-  <div class="note warn"><b class="k">Parameter gelten nur in der Funktion</b><p>Ein Parameter existiert nur, solange die Funktion läuft. Ausserhalb der Funktion kennt Python ihn nicht. <code>print(name)</code> nach dem Aufruf führt deshalb zu einem <code>NameError</code>.</p></div>
+  <div class="note warn"><b class="k">Parameter gelten nur in der Funktion</b><p>Ein Parameter existiert nur, solange die Funktion läuft. Dasselbe gilt für Variablen, die in der Funktion entstehen. Ausserhalb der Funktion kennt Python sie nicht. <code>print(name)</code> nach dem Aufruf führt deshalb zu einem <code>NameError</code>. Was das Hauptprogramm sehen soll, gibt die Funktion selbst mit <code>print</code> aus.</p></div>
   <div class="prose">
     <p>Als Argument dürfen Sie alles verwenden, was einen Wert ergibt: eine Zahl, einen Text, eine Variable oder eine ganze Rechnung wie <code>linie("-", 3 * 4)</code>. Python rechnet das Argument zuerst aus und übergibt dann das Ergebnis.</p>
   </div>
+  <div class="prose">
+    <p>Eine Funktion darf auch in einer Schleife aufgerufen werden. Mit einer eigenen Zählvariable übergeben Sie bei jedem Durchlauf einen anderen Wert:</p>
+  </div>
+  <div class="codebox"><pre data-code>def sterne(anzahl):
+    print("*" * anzahl)
+
+x = 1
+for i in range(3):
+    sterne(x)
+    x = x + 1</pre><div class="out">*
+**
+***</div></div>
 </section>
 
 <!-- 4 Stolpersteine -->
@@ -459,6 +471,9 @@ const EX={
    {q:'def ampel(farbe):\n    if farbe == "rot":\n        print("Stopp")\n    else:\n        print("Fahren")\n\nampel("grün")\nampel("rot")',a:'Fahren\nStopp',e:'Beim ersten Aufruf ist die Bedingung False, beim zweiten True.'},
    {q:'def preis(betrag, rabatt):\n    print(betrag - betrag * rabatt / 100)\n\npreis(80, 25)',a:'60.0',e:'80 - 80 * 25 / 100 = 60. Wegen der Division mit / ist das Ergebnis ein float.'},
    {q:'def quadrat(x):\n    print(x * x)\n\nzahl = 3\nquadrat(zahl)\nquadrat(zahl + 1)',a:'9\n16',e:'Zuerst wird das Argument ausgewertet: zahl ist 3, zahl + 1 ist 4.'}
+   ,{q:'def gruss(name):\n    print("Hallo", name)\n\ndef zweimal(name):\n    gruss(name)\n    gruss(name)\n\nzweimal("Mia")\nprint("Fertig")',a:'Hallo Mia\nHallo Mia\nFertig',e:'zweimal("Mia") ruft gruss zweimal auf und gibt name weiter. Danach geht es im Hauptprogramm mit «Fertig» weiter.'}
+   ,{q:'def zaehlen(n):\n    anzahl = 0\n    for i in range(n):\n        anzahl = anzahl + 1\n    print(anzahl)\n\nzaehlen(3)\nzaehlen(2)',a:'3\n2',e:'Die Schleife läuft n-mal. Bei jedem Aufruf beginnt anzahl wieder bei 0, deshalb erscheinen 3 und 2.'}
+   ,{q:'def summe_bis(n):\n    summe = 0\n    zahl = 1\n    for i in range(n):\n        summe = summe + zahl\n        zahl = zahl + 1\n        print(summe)\n\nsumme_bis(4)',a:'1\n3\n6\n10',e:'print ist so weit eingerückt wie die Zeilen in der Schleife und läuft deshalb in jedem Durchlauf. Soll nur das Endergebnis erscheinen, gehört print eine Stufe weiter nach links.'}
   ],
   d:[
    {q:'hallo()\n\ndef hallo():\n    print("Hallo")',a:'NameError',e:'Der Aufruf steht vor der Definition. Zu diesem Zeitpunkt kennt Python hallo noch nicht.',fix:'def hallo():\n    print("Hallo")\n\nhallo()'},
@@ -468,6 +483,8 @@ const EX={
    {q:'def gruss(name):\n    print("Hallo", name)\n\ngruss("Mia", "Ben")',a:'TypeError',e:'Zu viele Argumente: Die Funktion hat nur einen Parameter.',fix:'def gruss(name):\n    print("Hallo", name)\n\ngruss("Mia")\ngruss("Ben")'},
    {q:'def gruss(name):\n    print("Hallo", name)\n\ngruss("Mia")\nprint(name)',a:'NameError',e:'«Hallo Mia» erscheint noch, dann folgt der Fehler: name existiert nur innerhalb der Funktion.',fix:'def gruss(name):\n    print("Hallo", name)\n\nname = "Mia"\ngruss(name)\nprint(name)'},
    {q:'def hallo():\n    print("Hallo")\n\nhallo',a:'kein Fehler',e:'Python meldet keinen Fehler, gibt aber auch nichts aus. Ohne Klammern wird die Funktion nicht aufgerufen.',fix:'def hallo():\n    print("Hallo")\n\nhallo()'}
+   ,{q:'def quadrat(x):\n    ergebnis = x * x\n\nquadrat(4)\nprint(ergebnis)',a:'NameError',e:'ergebnis entsteht in der Funktion und existiert nur dort. Im Hauptprogramm gibt es diese Variable nicht.',fix:'def quadrat(x):\n    ergebnis = x * x\n    print(ergebnis)\n\nquadrat(4)'}
+   ,{q:'def quadrat(x):\n    print(x * x)\n\nprint("Fertig")',a:'kein Fehler',e:'Kein Fehler, aber es erscheint nur «Fertig». Die Funktion ist definiert, wird aber nie aufgerufen.',fix:'def quadrat(x):\n    print(x * x)\n\nquadrat(4)\nprint("Fertig")'}
   ],
   e:[
    {t:'Welchen Wert hat der Parameter hoehe beim Aufruf rechteck(3, 5)?',code:'def rechteck(breite, hoehe):\n    print(breite * hoehe)',mono:1,opts:['5','3','15','"hoehe"'],a:0,e:'Das zweite Argument (5) landet im zweiten Parameter (hoehe).'},
