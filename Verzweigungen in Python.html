@@ -302,7 +302,7 @@ elif punkte > 50:
     <p class="prose">Was passiert, wenn Sie diesen Code ausführen? Ein Logikfehler bedeutet: Das Programm läuft, aber das Ergebnis ist falsch.</p>
     <div class="cards" id="cardsD"></div></div>
   <div class="ex-group"><header><h3><span class="k">E</span>Selbst programmieren</h3><span class="ex-count" data-count="e"></span></header>
-    <p class="prose">Schreiben Sie die Programme in TigerPython und testen Sie sie mit verschiedenen Eingaben, auch mit Werten genau an der Grenze. Ihr Entwurf hier bleibt gespeichert.</p>
+    <p class="prose">Schreiben Sie die Programme in TigerPython und testen Sie sie mit verschiedenen Werten, auch mit Werten genau an der Grenze. Ändern Sie dazu jeweils die Zahl in der ersten Zeile. Ihr Entwurf hier bleibt gespeichert.</p>
     <div class="cards wide" id="cardsE"></div></div>
 
   <div class="reset">
@@ -486,14 +486,14 @@ const EX={
     {q:'x = 3\nif x > 5:\n    print("gross")\nelse:\n    print("klein")',a:'kein Fehler',e:'Alles korrekt. Ausgegeben wird «klein».',fix:null}
   ],
   e:[
-    {t:'if: Hitzewarnung',d:'Fragen Sie mit <code>input()</code> nach der Temperatur. Ist sie über 30 Grad, soll das Programm «Viel trinken!» ausgeben. Danach soll es in jedem Fall «Schönen Tag!» ausgeben.',
-     s:'temperatur = float(input("Temperatur in °C: "))\nif temperatur > 30:\n    print("Viel trinken!")\nprint("Schönen Tag!")'},
-    {t:'if-else: gerade oder ungerade',d:'Lesen Sie eine ganze Zahl ein und geben Sie aus, ob sie gerade oder ungerade ist. Tipp: <code>zahl % 2</code> ergibt den Rest beim Teilen durch 2.',
-     s:'zahl = int(input("Ganze Zahl: "))\nif zahl % 2 == 0:\n    print(zahl, "ist gerade")\nelse:\n    print(zahl, "ist ungerade")'},
-    {t:'if-elif-else: Kinoticket',d:'Lesen Sie das Alter ein und geben Sie den Ticketpreis aus: unter 6 Jahren gratis, unter 16 Jahren 10 Franken, unter 65 Jahren 15 Franken, ab 65 Jahren 12 Franken.',
-     s:'alter = int(input("Alter: "))\nif alter < 6:\n    print("Eintritt gratis")\nelif alter < 16:\n    print("Preis: 10 Franken")\nelif alter < 65:\n    print("Preis: 15 Franken")\nelse:\n    print("Preis: 12 Franken")'},
-    {t:'if-elif-else: Windwarnung',d:'Lesen Sie die Windgeschwindigkeit in km/h ein. Unter 20 gilt «ruhig», unter 50 «windig», unter 75 «Sturm», sonst «Orkan, bleiben Sie drinnen!». Testen Sie auch die Grenzwerte 20, 50 und 75.',
-     s:'wind = float(input("Windgeschwindigkeit in km/h: "))\nif wind < 20:\n    print("ruhig")\nelif wind < 50:\n    print("windig")\nelif wind < 75:\n    print("Sturm")\nelse:\n    print("Orkan, bleiben Sie drinnen!")'}
+    {t:'if: Hitzewarnung',d:'Speichern Sie eine Temperatur in der Variablen <code>temperatur</code>. Ist sie über 30 Grad, soll das Programm «Viel trinken!» ausgeben. Danach soll es in jedem Fall «Schönen Tag!» ausgeben.',
+     s:'temperatur = 32\nif temperatur > 30:\n    print("Viel trinken!")\nprint("Schönen Tag!")'},
+    {t:'if-else: gerade oder ungerade',d:'Speichern Sie eine ganze Zahl in <code>zahl</code> und geben Sie aus, ob sie gerade oder ungerade ist. Tipp: <code>zahl % 2</code> ergibt den Rest beim Teilen durch 2.',
+     s:'zahl = 17\nif zahl % 2 == 0:\n    print(zahl, "ist gerade")\nelse:\n    print(zahl, "ist ungerade")'},
+    {t:'if-elif-else: Kinoticket',d:'Speichern Sie ein Alter in <code>alter</code> und geben Sie den Ticketpreis aus: unter 6 Jahren gratis, unter 16 Jahren 10 Franken, unter 65 Jahren 15 Franken, ab 65 Jahren 12 Franken.',
+     s:'alter = 12\nif alter < 6:\n    print("Eintritt gratis")\nelif alter < 16:\n    print("Preis: 10 Franken")\nelif alter < 65:\n    print("Preis: 15 Franken")\nelse:\n    print("Preis: 12 Franken")'},
+    {t:'if-elif-else: Windwarnung',d:'Speichern Sie eine Windgeschwindigkeit in km/h in <code>wind</code>. Unter 20 gilt «ruhig», unter 50 «windig», unter 75 «Sturm», sonst «Orkan, bleiben Sie drinnen!». Testen Sie auch die Grenzwerte 20, 50 und 75.',
+     s:'wind = 55\nif wind < 20:\n    print("ruhig")\nelif wind < 50:\n    print("windig")\nelif wind < 75:\n    print("Sturm")\nelse:\n    print("Orkan, bleiben Sie drinnen!")'}
   ]
 };
 const D_OPT=['SyntaxError','IndentationError','Logikfehler','kein Fehler'];
@@ -581,7 +581,7 @@ EX.e.forEach((it,i)=>{
     if(sol){sol.remove();sol=null;sb.textContent='Musterlösung zeigen';return;}
     sol=document.createElement('div');sol.style.display='grid';sol.style.gap='6px';
     const n=document.createElement('p');n.style.fontSize='.88rem';n.style.color='var(--text-muted)';
-    n.textContent='Ihre Lösung darf anders aussehen. Wichtig ist, dass sie für alle Eingaben das Richtige ausgibt.';
+    n.textContent='Ihre Lösung darf anders aussehen. Wichtig ist, dass sie für alle Werte das Richtige ausgibt.';
     sol.append(codeBox(it.s,true),n);w.appendChild(sol);sb.textContent='Musterlösung ausblenden';
   };
   db.onclick=()=>{markDone(id,!store.done[id]);lab();};
