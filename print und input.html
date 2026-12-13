@@ -2,9 +2,9 @@
 <!-- Entscheidungen:
   Einsatztyp: Lernmaterial Informatik (Python-Einstieg), Zielgruppe Schüler:innen Gymnasium, Anrede «Sie»
   Gerät: gemischt (Desktop + Handy)
-  Inhalte: print() · Texte mit + verketten und str() · input() · int() und float() · Schritt-für-Schritt-Ablauf · Stolpersteine · Python-Werkstatt · 4 Übungen
-  Ausdrücklich ohne f-Strings
-  Interaktivität: echtes Python im Browser mit Skulpt 1.2.0 (Pyodide ist im Artefakt blockiert), input() fragt in der Konsole nach; Beispiele per Knopf in die Werkstatt laden; Ablauf mit Vor/Zurück; Lösungen einblendbar
+  Inhalte: print() · Texte mit + verketten · Werte in Variablen · Text oder Zahl · Schritt-für-Schritt-Ablauf · Stolpersteine · Python-Werkstatt · 4 Übungen
+  Ausdrücklich ohne f-Strings, ohne input(), ohne int()/float()/str() und ohne return
+  Interaktivität: echtes Python im Browser mit Skulpt 1.2.0 (Pyodide ist im Artefakt blockiert); Beispiele per Knopf in die Werkstatt laden; Ablauf mit Vor/Zurück; Lösungen einblendbar
   Datenhaltung: keine
   Export: Kopierknopf an jedem Codeblock
   Variante: A „Terminal“ gewählt; Variante B und Umschalter entfernt
@@ -14,7 +14,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>print und input</title>
+<title>Ausgabe mit print</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -189,26 +189,25 @@ h2{font-weight:600}
 
 <div class="wrap">
   <div class="top">
-    <span class="eyebrow">Informatik · Python · Ein- und Ausgabe</span>
+    <span class="eyebrow">Informatik · Python · Ausgabe</span>
   </div>
 
   <header class="hero">
     <div>
-      <h1>print und input</h1>
-      <p class="lead">Mit <code>print()</code> gibt ein Programm etwas aus, mit <code>input()</code> fragt es nach. Zusammen machen die beiden aus einem Programm ein Gespräch. Unten können Sie alles mit echtem Python im Browser ausprobieren.</p>
+      <h1>Ausgabe mit print</h1>
+      <p class="lead">Mit <code>print()</code> gibt ein Programm etwas aus: Texte, Zahlen, Rechnungen und gespeicherte Werte. Unten können Sie alles mit echtem Python im Browser ausprobieren.</p>
     </div>
     <div class="mini" aria-label="Beispiel: Programm und Konsole">
       <div class="lbl">Programm</div>
-      <div><span class="fn">name</span> = <span class="fn">input</span>(<span class="st">"Wie heissen Sie? "</span>)</div>
+      <div>name = <span class="st">"Lea"</span></div>
       <div><span class="fn">print</span>(<span class="st">"Hallo"</span>, name)</div>
       <hr>
       <div class="lbl">Konsole</div>
-      <div>Wie heissen Sie? <span class="in">Lea</span></div>
       <div>Hallo Lea</div>
     </div>
   </header>
   <nav class="toc" aria-label="Inhalt">
-    <a href="#print">print()</a><a href="#verketten">Texte verbinden</a><a href="#input">input()</a><a href="#umwandeln">int() und float()</a><a href="#ablauf">Schritt für Schritt</a><a href="#werkstatt">Werkstatt</a><a href="#uebungen">Übungen</a>
+    <a href="#print">print()</a><a href="#verketten">Texte verbinden</a><a href="#variablen">Variablen</a><a href="#typen">Text oder Zahl</a><a href="#ablauf">Schritt für Schritt</a><a href="#werkstatt">Werkstatt</a><a href="#uebungen">Übungen</a>
   </nav>
 
   <!-- PRINT -->
@@ -250,7 +249,7 @@ Ende</div></div>
   <!-- VERKETTEN -->
   <section id="verketten" class="read" style="--c:var(--nord12)">
     <div class="kicker">2 · Texte verbinden</div>
-    <h2>Mit + zusammensetzen und str()</h2>
+    <h2>Mit + zusammensetzen</h2>
     <p>Statt mit Kommas können Sie Texte auch mit <code>+</code> aneinanderhängen. Man nennt das <b>Verketten</b>. Dabei setzt Python <b>kein</b> Leerzeichen ein – das müssen Sie selbst in die Anführungszeichen schreiben.</p>
     <div class="codebox" data-run><pre class="code">vorname = "Lea"
 nachname = "Meier"
@@ -260,12 +259,12 @@ print("Hallo " + vorname + "!")</pre><div class="out">LeaMeier
 Lea Meier
 Hallo Lea!</div></div>
 
-    <h3>Text und Zahl: str() hilft</h3>
-    <p>Eine Zahl lässt sich nicht direkt mit Text verketten. Python weiss nicht, ob es rechnen oder Text anhängen soll, und meldet einen Fehler. Mit <code>str()</code> verwandeln Sie die Zahl zuerst in Text.</p>
+    <h3>Text und Zahl: das Komma hilft</h3>
+    <p>Eine Zahl lässt sich nicht mit <code>+</code> an einen Text hängen. Python weiss nicht, ob es rechnen oder Text anhängen soll, und meldet einen Fehler. Verwenden Sie in diesem Fall das Komma.</p>
     <div class="codebox" data-run><pre class="code">alter = 16
 # print("Ich bin " + alter + " Jahre alt.")   → TypeError
-print("Ich bin " + str(alter) + " Jahre alt.")
-print("Nächstes Jahr: " + str(alter + 1))</pre><div class="out">Ich bin 16 Jahre alt.
+print("Ich bin", alter, "Jahre alt.")
+print("Nächstes Jahr:", alter + 1)</pre><div class="out">Ich bin 16 Jahre alt.
 Nächstes Jahr: 17</div></div>
 
     <div class="table">
@@ -273,72 +272,61 @@ Nächstes Jahr: 17</div></div>
         <thead><tr><th></th><th>Komma <code>,</code></th><th>Plus <code>+</code></th></tr></thead>
         <tbody>
           <tr><td>Leerzeichen</td><td>automatisch</td><td>selbst einfügen</td></tr>
-          <tr><td>Zahlen</td><td>direkt möglich</td><td>erst mit <code>str()</code> umwandeln</td></tr>
-          <tr><td>Beispiel</td><td><code>print("Alter:", 16)</code></td><td><code>print("Alter: " + str(16))</code></td></tr>
-          <tr><td>Wo verwendbar</td><td>nur in <code>print()</code></td><td>überall, z. B. auch in <code>input()</code></td></tr>
+          <tr><td>Zahlen</td><td>direkt möglich</td><td>nicht möglich, nur Texte</td></tr>
+          <tr><td>Beispiel</td><td><code>print("Alter:", 16)</code></td><td><code>print("Hallo " + "Lea")</code></td></tr>
+          <tr><td>Wo verwendbar</td><td>nur in <code>print()</code></td><td>überall, z. B. auch <code>gruss = "Hallo " + name</code></td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <!-- INPUT -->
-  <section id="input" class="read" style="--c:var(--nord13)">
-    <div class="kicker">3 · Eingabe</div>
-    <h2>input(): nachfragen und speichern</h2>
-    <p><code>input()</code> zeigt den Text in den Klammern an, die sogenannte <b>Eingabeaufforderung</b>, und wartet dann, bis jemand etwas eintippt und Enter drückt. Das Eingetippte gibt <code>input()</code> zurück. Damit es nicht verloren geht, speichern Sie es in einer Variable.</p>
-    <div class="codebox" data-run><pre class="code">stadt = input("Wo wohnen Sie? ")
-print("Schön, ich war auch schon in", stadt)</pre><div class="out">Wo wohnen Sie? <span class="in">Bülach</span>
-Schön, ich war auch schon in Bülach</div></div>
-    <p>Schreiben Sie am Ende der Eingabeaufforderung ein Leerzeichen, also <code>"Wo wohnen Sie? "</code>. Sonst klebt die Eingabe direkt am Fragezeichen.</p>
-
-    <div class="box warn">
-      <div class="bt">Wichtig: input() liefert immer Text</div>
-      <p>Auch wenn jemand <code>5</code> eintippt, speichert Python den Text <code>"5"</code>. Mit Text kann man nicht rechnen: <code>"5" + "3"</code> ergibt <code>"53"</code>.</p>
-    </div>
+  <!-- VARIABLEN -->
+  <section id="variablen" class="read" style="--c:var(--nord13)">
+    <div class="kicker">3 · Werte speichern</div>
+    <h2>Variablen: Werte festhalten und ausgeben</h2>
+    <p>Mit <code>=</code> speichern Sie einen Wert unter einem Namen, einer <b>Variable</b>. In <code>print()</code> schreiben Sie den Namen ohne Anführungszeichen, dann erscheint der gespeicherte Wert. Wollen Sie das Programm mit anderen Werten testen, ändern Sie die Zuweisung oben und starten es neu.</p>
+    <div class="codebox" data-run><pre class="code">stadt = "Bülach"
+print("Schön, ich war auch schon in", stadt)
+stadt = "Winterthur"
+print("Und auch in", stadt)</pre><div class="out">Schön, ich war auch schon in Bülach
+Und auch in Winterthur</div></div>
+    <p>Eine neue Zuweisung überschreibt den alten Wert. Die Zeilen darüber haben aber bereits mit dem alten Wert gearbeitet.</p>
   </section>
 
-  <!-- UMWANDELN -->
-  <section id="umwandeln" class="read" style="--c:var(--nord15)">
-    <div class="kicker">4 · Umwandeln</div>
-    <h2>int() und float(): aus Text wird eine Zahl</h2>
-    <p>Um mit einer Eingabe zu rechnen, wandeln Sie sie um: <code>int()</code> für ganze Zahlen, <code>float()</code> für Kommazahlen.</p>
+  <!-- TEXT ODER ZAHL -->
+  <section id="typen" class="read" style="--c:var(--nord15)">
+    <div class="kicker">4 · Text oder Zahl?</div>
+    <h2>Anführungszeichen machen den Unterschied</h2>
+    <p>Ob Python rechnet oder Texte aneinanderhängt, hängt davon ab, was gespeichert ist: <code>5</code> ist eine Zahl, <code>"5"</code> ist Text.</p>
     <div class="cmp">
       <div>
-        <h4>✗ Ohne Umwandlung</h4>
-        <div class="codebox"><pre class="code">a = input("Zahl 1: ")
-b = input("Zahl 2: ")
-print(a + b)</pre><div class="out">Zahl 1: <span class="in">5</span>
-Zahl 2: <span class="in">3</span>
-53</div></div>
+        <h4>Text</h4>
+        <div class="codebox" data-run><pre class="code">a = "5"
+b = "3"
+print(a + b)</pre><div class="out">53</div></div>
       </div>
       <div>
-        <h4>✓ Mit int()</h4>
-        <div class="codebox" data-run><pre class="code">a = int(input("Zahl 1: "))
-b = int(input("Zahl 2: "))
-print(a + b)</pre><div class="out">Zahl 1: <span class="in">5</span>
-Zahl 2: <span class="in">3</span>
-8</div></div>
+        <h4>Zahlen</h4>
+        <div class="codebox" data-run><pre class="code">a = 5
+b = 3
+print(a + b)</pre><div class="out">8</div></div>
       </div>
     </div>
-    <p style="margin-top:12px"><code>int(input(...))</code> liest man von innen nach aussen: Zuerst fragt <code>input()</code> nach dem Text, dann macht <code>int()</code> daraus eine Zahl.</p>
 
-    <h3>Kommazahlen mit float()</h3>
-    <div class="codebox" data-run><pre class="code">preis = float(input("Preis in CHF: "))
-anzahl = int(input("Anzahl: "))
+    <h3>Kommazahlen</h3>
+    <p>Kommazahlen schreiben Sie in Python mit Punkt. Sobald eine Kommazahl mitrechnet, ist auch das Ergebnis eine Kommazahl.</p>
+    <div class="codebox" data-run><pre class="code">preis = 2.50
+anzahl = 3
 total = preis * anzahl
-print("Total:", total, "CHF")
-print("Total: " + str(total) + " CHF")</pre><div class="out">Preis in CHF: <span class="in">2.50</span>
-Anzahl: <span class="in">3</span>
-Total: 7.5 CHF
-Total: 7.5 CHF</div></div>
+print("Total:", total, "CHF")</pre><div class="out">Total: 7.5 CHF</div></div>
     <div class="table">
       <table>
-        <thead><tr><th>Eingabe</th><th><code>int(...)</code></th><th><code>float(...)</code></th></tr></thead>
+        <thead><tr><th>Wert</th><th>Bedeutung</th><th>Typ</th></tr></thead>
         <tbody>
-          <tr><td><code>"7"</code></td><td><code>7</code></td><td><code>7.0</code></td></tr>
-          <tr><td><code>"2.5"</code></td><td>✗ ValueError</td><td><code>2.5</code></td></tr>
-          <tr><td><code>"2,5"</code></td><td>✗ ValueError</td><td>✗ ValueError – Python braucht einen Punkt</td></tr>
-          <tr><td><code>"sieben"</code></td><td>✗ ValueError</td><td>✗ ValueError</td></tr>
+          <tr><td><code>7</code></td><td>ganze Zahl</td><td><code>int</code></td></tr>
+          <tr><td><code>2.5</code></td><td>Kommazahl</td><td><code>float</code></td></tr>
+          <tr><td><code>"7"</code></td><td>Text, mit dem nicht gerechnet wird</td><td><code>str</code></td></tr>
+          <tr><td><code>2,5</code></td><td>✗ keine Kommazahl – Python braucht einen Punkt</td><td></td></tr>
         </tbody>
       </table>
     </div>
@@ -375,10 +363,10 @@ Total: 7.5 CHF</div></div>
     <h2>Die häufigsten Fehler</h2>
     <ul class="pit">
       <li><b>Anführungszeichen vergessen</b><code>print(Hallo)</code> sucht eine Variable namens <code>Hallo</code> und meldet <code>NameError</code>. Richtig: <code>print("Hallo")</code>.</li>
-      <li><b>Text und Zahl mit + verbinden</b><code>"Alter: " + 16</code> ergibt <code>TypeError</code>. Lösung: <code>str(16)</code> oder ein Komma in <code>print()</code>.</li>
-      <li><b>Mit der Eingabe rechnen, ohne umzuwandeln</b>Aus <code>"5" + "3"</code> wird <code>"53"</code>. Lösung: <code>int(input(...))</code>.</li>
-      <li><b>Komma statt Punkt bei Dezimalzahlen</b><code>float("2,5")</code> ergibt <code>ValueError</code>. In Python schreibt man <code>2.5</code>.</li>
-      <li><b>Klammer vergessen</b>Bei <code>int(input("Zahl: ")</code> fehlt die letzte Klammer. Zählen Sie: Jede geöffnete Klammer braucht eine schliessende.</li>
+      <li><b>Text und Zahl mit + verbinden</b><code>"Alter: " + 16</code> ergibt <code>TypeError</code>. Lösung: ein Komma in <code>print()</code>, also <code>print("Alter:", 16)</code>.</li>
+      <li><b>Zahl in Anführungszeichen speichern</b>Bei <code>a = "5"</code> und <code>b = "3"</code> wird aus <code>a + b</code> der Text <code>"53"</code>. Zum Rechnen schreiben Sie <code>a = 5</code> ohne Anführungszeichen.</li>
+      <li><b>Komma statt Punkt bei Dezimalzahlen</b><code>preis = 2,5</code> ist keine Kommazahl. In Python schreibt man <code>2.5</code>.</li>
+      <li><b>Klammer vergessen</b>Bei <code>print("Summe:", (a + b)</code> fehlt die letzte Klammer. Zählen Sie: Jede geöffnete Klammer braucht eine schliessende.</li>
     </ul>
   </section>
 
@@ -387,7 +375,7 @@ Total: 7.5 CHF</div></div>
     <div class="read">
       <div class="kicker">Ausprobieren</div>
       <h2>Python-Werkstatt</h2>
-      <p>Schreiben Sie hier eigene Programme und klicken Sie auf «Ausführen». Wenn das Programm <code>input()</code> aufruft, erscheint in der Konsole ein Eingabefeld. Mit dem Knopf «In der Werkstatt öffnen» unter den Beispielen oben laden Sie diese hierher.</p>
+      <p>Schreiben Sie hier eigene Programme und klicken Sie auf «Ausführen». Mit dem Knopf «In der Werkstatt öffnen» unter den Beispielen oben laden Sie diese hierher.</p>
     </div>
     <div class="lab">
       <div class="tb">
@@ -434,32 +422,32 @@ xx
 
     <div class="task">
       <h3>Übung 2 · Begrüssung</h3>
-      <p>Schreiben Sie ein Programm, das nach Vor- und Nachnamen fragt und dann <code>Willkommen, Lea Meier!</code> ausgibt – einmal mit Kommas, einmal mit <code>+</code>.</p>
-      <details><summary>Lösung anzeigen</summary><div class="codebox" data-run><pre class="code">vorname = input("Vorname: ")
-nachname = input("Nachname: ")
+      <p>Speichern Sie Vor- und Nachnamen in zwei Variablen und geben Sie dann <code>Willkommen, Lea Meier!</code> aus – einmal mit Kommas, einmal mit <code>+</code>.</p>
+      <details><summary>Lösung anzeigen</summary><div class="codebox" data-run><pre class="code">vorname = "Lea"
+nachname = "Meier"
 print("Willkommen,", vorname, nachname + "!")
 print("Willkommen, " + vorname + " " + nachname + "!")</pre></div><p style="margin-top:8px">Beim Ausrufezeichen hilft <code>+</code>, sonst stünde ein Leerzeichen davor.</p></details>
     </div>
 
     <div class="task">
       <h3>Übung 3 · Geburtsjahr</h3>
-      <p>Das Programm fragt nach dem Alter und gibt aus: <code>Sie sind etwa im Jahr 2010 geboren.</code> Verwenden Sie das aktuelle Jahr 2026.</p>
-      <details><summary>Lösung anzeigen</summary><div class="codebox" data-run><pre class="code">alter = int(input("Wie alt sind Sie? "))
+      <p>Speichern Sie Ihr Alter in einer Variablen. Das Programm gibt dann aus: <code>Sie sind etwa im Jahr 2010 geboren.</code> Verwenden Sie das aktuelle Jahr 2026.</p>
+      <details><summary>Lösung anzeigen</summary><div class="codebox" data-run><pre class="code">alter = 16
 jahr = 2026 - alter
-print("Sie sind etwa im Jahr " + str(jahr) + " geboren.")</pre></div><p style="margin-top:8px">Ohne <code>int()</code> könnte Python <code>2026 - "16"</code> nicht berechnen.</p></details>
+print("Sie sind etwa im Jahr", jahr, "geboren.")</pre></div><p style="margin-top:8px">Hier hilft das Komma: Mit <code>+</code> liesse sich die Zahl <code>jahr</code> nicht an den Text hängen.</p></details>
     </div>
 
     <div class="task">
       <h3>Übung 4 · Fehler finden</h3>
       <p>Dieses Programm soll den Durchschnitt zweier Noten berechnen, hat aber drei Fehler. Finden und korrigieren Sie sie.</p>
-      <div class="codebox" data-run><pre class="code">note1 = input("Note 1: ")
-note2 = input("Note 2: ")
+      <div class="codebox" data-run><pre class="code">note1 = "4,5"
+note2 = "5"
 schnitt = (note1 + note2) / 2
 print("Ihr Schnitt ist " + schnitt)</pre></div>
-      <details><summary>Lösung anzeigen</summary><div class="codebox" data-run><pre class="code">note1 = float(input("Note 1: "))
-note2 = float(input("Note 2: "))
+      <details><summary>Lösung anzeigen</summary><div class="codebox" data-run><pre class="code">note1 = 4.5
+note2 = 5
 schnitt = (note1 + note2) / 2
-print("Ihr Schnitt ist " + str(schnitt))</pre></div><p style="margin-top:8px">Noten können Kommazahlen sein, deshalb <code>float()</code> für beide Eingaben. Beim Verketten braucht <code>schnitt</code> ein <code>str()</code>.</p></details>
+print("Ihr Schnitt ist", schnitt)</pre></div><p style="margin-top:8px">Noten sind Zahlen, also ohne Anführungszeichen, und Kommazahlen schreibt man mit Punkt. Eine Zahl wie <code>schnitt</code> hängen Sie mit dem Komma an den Text, nicht mit <code>+</code>.</p></details>
     </div>
   </section>
 
@@ -474,8 +462,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
 /* Syntaxhervorhebung */
-const KW=new Set(['if','else','elif','for','while','def','return','in','and','or','not','True','False','None','import','from']);
-const FN=new Set(['print','input','int','float','str','type','len','round']);
+const KW=new Set(['if','else','elif','for','while','def','in','and','or','not','True','False','None','import','from']);
+const FN=new Set(['print','range','type','len','round']);
 function hl(src){const re=/(#[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)|([=+\-*/<>!]=?|→)/g;
   let out='',last=0,m;while((m=re.exec(src))){out+=esc(src.slice(last,m.index));const t=m[0];
     if(m[1])out+=`<span class="cm">${esc(t)}</span>`;else if(m[2])out+=`<span class="st">${esc(t)}</span>`;else if(m[3])out+=`<span class="nu">${t}</span>`;
@@ -491,15 +479,14 @@ document.querySelectorAll('pre.code').forEach(pre=>{const raw=pre.textContent;pr
   box.insertBefore(bar,pre)});
 
 /* Schritt für Schritt */
-const PROG=['name = input("Wie heissen Sie? ")','alter = input("Wie alt sind Sie? ")','alter = int(alter)','print("Hallo " + name + "!")','print("Nächstes Jahr sind Sie", alter + 1)'];
+const PROG=['name = "Lea"','alter = "16"','alter = 16','print("Hallo " + name + "!")','print("Nächstes Jahr sind Sie", alter + 1)'];
 const S=[
  {l:-1,v:[],c:'',w:false,n:'Das Programm startet in Zeile 1 und läuft von oben nach unten. Noch gibt es keine Variablen.'},
- {l:0,v:[],c:'Wie heissen Sie? ',w:true,n:'<b>input()</b> zeigt die Eingabeaufforderung an und <b>wartet</b>. Das Programm steht still, bis jemand tippt und Enter drückt.'},
- {l:0,v:[['name','"Lea"','str',1]],c:'Wie heissen Sie? <span class="in">Lea</span>\n',w:false,n:'Lea tippt ihren Namen. input() gibt den Text <b>"Lea"</b> zurück, und er wird in <b>name</b> gespeichert.'},
- {l:1,v:[['name','"Lea"','str'],['alter','"16"','str',1]],c:'Wie heissen Sie? <span class="in">Lea</span>\nWie alt sind Sie? <span class="in">16</span>\n',w:false,n:'Achtung: Auch die Eingabe 16 ist Text, also <b>"16"</b> vom Typ str. Damit kann man noch nicht rechnen.'},
- {l:2,v:[['name','"Lea"','str'],['alter','16','int',1]],c:'Wie heissen Sie? <span class="in">Lea</span>\nWie alt sind Sie? <span class="in">16</span>\n',w:false,n:'<b>int()</b> macht aus dem Text "16" die Zahl <b>16</b>. Der neue Wert überschreibt den alten in derselben Variable.'},
- {l:3,v:[['name','"Lea"','str'],['alter','16','int']],c:'Wie heissen Sie? <span class="in">Lea</span>\nWie alt sind Sie? <span class="in">16</span>\nHallo Lea!\n',w:false,n:'Mit <b>+</b> werden drei Texte zu "Hallo Lea!" verkettet. Das Leerzeichen steht in "Hallo ", das Ausrufezeichen kommt ohne Abstand dahinter.'},
- {l:4,v:[['name','"Lea"','str'],['alter','16','int']],c:'Wie heissen Sie? <span class="in">Lea</span>\nWie alt sind Sie? <span class="in">16</span>\nHallo Lea!\nNächstes Jahr sind Sie 17\n',w:false,n:'Python rechnet zuerst <b>alter + 1 = 17</b>. Das Komma in print() setzt automatisch ein Leerzeichen zwischen Text und Zahl. Fertig!'}];
+ {l:0,v:[['name','"Lea"','str',1]],c:'',w:false,n:'Der Text <b>"Lea"</b> wird in der Variable <b>name</b> gespeichert. In der Konsole erscheint noch nichts.'},
+ {l:1,v:[['name','"Lea"','str'],['alter','"16"','str',1]],c:'',w:false,n:'Achtung: <b>"16"</b> steht in Anführungszeichen. Das ist Text vom Typ str. Damit kann man nicht rechnen.'},
+ {l:2,v:[['name','"Lea"','str'],['alter','16','int',1]],c:'',w:false,n:'Jetzt wird die Zahl <b>16</b> ohne Anführungszeichen gespeichert. Der neue Wert überschreibt den alten in derselben Variable, und der Typ ist nun int.'},
+ {l:3,v:[['name','"Lea"','str'],['alter','16','int']],c:'Hallo Lea!\n',w:false,n:'Mit <b>+</b> werden drei Texte zu "Hallo Lea!" verkettet. Das Leerzeichen steht in "Hallo ", das Ausrufezeichen kommt ohne Abstand dahinter.'},
+ {l:4,v:[['name','"Lea"','str'],['alter','16','int']],c:'Hallo Lea!\nNächstes Jahr sind Sie 17\n',w:false,n:'Python rechnet zuerst <b>alter + 1 = 17</b>. Das Komma in print() setzt automatisch ein Leerzeichen zwischen Text und Zahl. Fertig!'}];
 let st=0;
 function drawStep(){const s=S[st];
   $('lines').innerHTML=PROG.map((l,i)=>`<div class="${i===s.l?'cur':''}"><span class="n">${i+1}</span><span>${hl(l)}</span></div>`).join('');
@@ -513,10 +500,10 @@ drawStep();
 /* Werkstatt */
 const code=$('code'),cons=$('console'),gut=$('gutter');
 const EX={
- 'Begrüssung':'name = input("Wie heissen Sie? ")\nprint("Hallo", name)\nprint("Schön, dass Sie da sind, " + name + "!")',
- 'Rechner':'a = int(input("Erste Zahl: "))\nb = int(input("Zweite Zahl: "))\nprint("Summe:", a + b)\nprint("Produkt: " + str(a * b))',
- 'Kaufen':'preis = float(input("Preis in CHF: "))\nanzahl = int(input("Anzahl: "))\nprint("Total:", preis * anzahl, "CHF")',
- 'Fehler zeigen':'alter = input("Alter: ")\nprint("In 5 Jahren: " + alter + 5)'};
+ 'Begrüssung':'name = "Lea"\nprint("Hallo", name)\nprint("Schön, dass Sie da sind, " + name + "!")',
+ 'Rechner':'a = 12\nb = 5\nprint("Summe:", a + b)\nprint("Produkt:", a * b)',
+ 'Kaufen':'preis = 2.5\nanzahl = 3\nprint("Total:", preis * anzahl, "CHF")',
+ 'Fehler zeigen':'alter = 16\nprint("In 5 Jahren: " + alter + 5)'};
 function lines(){gut.textContent=Array.from({length:Math.max(1,code.value.split('\n').length)},(_,i)=>i+1).join('\n')}
 function setCode(t){code.value=t;lines()}
 code.addEventListener('input',lines);
@@ -533,9 +520,7 @@ function ask(){return new Promise((res,rej)=>{const inp=document.createElement('
   pending={rej,inp};
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const v=inp.value;inp.remove();write(v,'in');write('\n');pending=null;res(v)}})})}
 function tip(msg){
-  if(/concatenate|unsupported operand/.test(msg))return 'Tipp: Text und Zahl lassen sich nicht mit + verbinden. Wandeln Sie die Zahl mit str() um – oder die Eingabe mit int()/float().';
-  if(/invalid literal for int/.test(msg))return 'Tipp: int() braucht eine ganze Zahl ohne Buchstaben und ohne Dezimalstellen.';
-  if(/convert string to float/.test(msg))return 'Tipp: float() braucht eine Zahl mit Punkt, z. B. 2.5 statt 2,5.';
+  if(/concatenate|unsupported operand/.test(msg))return 'Tipp: Text und Zahl lassen sich nicht mit + verbinden. Verwenden Sie in print() ein Komma. Oder steht eine Zahl in Anführungszeichen?';
   if(/NameError/.test(msg))return 'Tipp: Diese Variable gibt es nicht. Tippfehler? Oder fehlen Anführungszeichen um einen Text?';
   if(/SyntaxError|EOF/.test(msg))return 'Tipp: Prüfen Sie Klammern und Anführungszeichen – jede geöffnete braucht eine schliessende.';
   return ''}

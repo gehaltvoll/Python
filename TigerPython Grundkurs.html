@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <!-- Entscheidungen:
 Einsatztyp: Lernmaterial Informatik, Zielgruppe Schüler:innen, Gerät gemischt (Desktop und Handy), Sie-Form, Schweizer Rechtschreibung.
-Inhalt: 7 Kapitel (print, Variablen, input, if/else, elif, repeat, def) mit je einer kurzen Einführung und 100 Übungen. Ohne f-Strings, ohne int()/str()/float() und ohne type().
+Inhalt: 7 Kapitel (print, Variablen, Datentypen, if/else, elif, for-Schleife, def) mit je einer kurzen Einführung und 100 Übungen. Ohne f-Strings, ohne input(), ohne return, ohne int()/str()/float() und ohne type(). Schleifen immer mit for i in range(n), i wird im Block nicht verwendet, gezählt wird mit eigener Variable (x = x + 1).
 Übungsformat: gemischt. Ausgabe vorhersagen (automatisch geprüft), Lücken füllen (automatisch geprüft), Auswahl (automatisch geprüft), Programmieraufgaben (Lösung einblendbar, selbst als erledigt markieren).
 Datenhaltung: Fortschritt pro Browser (localStorage, nur Komfort).
 Design: nur dunkles Nord-Design ohne Umschalter (Wunsch von Patrick), Open Sans + Google Sans Code, Syntaxhervorhebung in Nord-Farben, Kopierknopf.
-Navigation: Kapitel über Hash (#print, #variablen, #input, #if, #elif, #repeat, #def).
+Navigation: Kapitel über Hash (#print, #variablen, #typen, #if, #elif, #schleife, #def).
 -->
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Interaktiver Einführungskurs in TigerPython mit 100 Übungen zu print, Variablen, input, if/else, elif, repeat und def.">
+<meta name="description" content="Interaktiver Einführungskurs in TigerPython mit 100 Übungen zu print, Variablen, Datentypen, if/else, elif, for-Schleifen und def.">
 <title>TigerPython Grundkurs</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,400;0,600;1,400&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <style>
@@ -244,29 +244,29 @@ const CH = [
     {t:"code",q:"Vertauschen Sie die Werte von <code>a = 1</code> und <code>b = 2</code> mit einer Hilfsvariablen. Am Schluss soll <code>2 1</code> ausgegeben werden.",sol:'a = 1\nb = 2\nhilf = a\na = b\nb = hilf\nprint(a, b)'},
     {t:"code",q:"Speichern Sie <code>sekunden = 200</code>. Geben Sie mit <code>//</code> und <code>%</code> aus: <code>3 Minuten und 20 Sekunden</code>",hint:"Eine Minute hat 60 Sekunden. <code>//</code> liefert die ganzen Minuten, <code>%</code> den Rest.",sol:'sekunden = 200\nprint(sekunden // 60, "Minuten und", sekunden % 60, "Sekunden")'}
   ]},
-{ id:"input", title:"Eingaben mit input", short:"input",
+{ id:"typen", title:"Text und Zahlen", short:"Datentypen",
   theory:[
-    ["p","Mit <code>input()</code> fragt das Programm nach einer Eingabe. Der Text in der Klammer wird als Frage angezeigt. Die Eingabe speichern Sie in einer Variablen."],
-    ["code",'name = input("Wie heissen Sie?")\nprint("Hallo", name)',"Hallo Lea","Lea"],
-    ["p","TigerPython öffnet für <code>input()</code> ein Eingabefenster. Danach schaut es sich die Eingabe an und wählt den passenden Datentyp selbst. Eine ganze Zahl wird zur Zahl, eine Kommazahl mit Punkt zur Kommazahl, alles andere bleibt Text."],
-    ["table",["Eingabe","Bedeutung","Variable enthält","Datentyp"],[["7","ganze Zahl","7","int"],["1.75","Kommazahl","1.75","float"],["Lea","Text","\"Lea\"","str"]]],
-    ["p","Mit eingegebenen Zahlen können Sie deshalb sofort rechnen."],
-    ["code",'zahl = input("Geben Sie eine Zahl ein:")\nprint("Das Doppelte ist", zahl * 2)',"Das Doppelte ist 14","7"],
-    ["merke","In TigerPython brauchen Sie bei <code>input()</code> keine Umwandlung mit <code>int()</code> oder <code>float()</code>. Kommazahlen geben Sie mit Punkt ein: <code>1.75</code>, nicht <code>1,75</code>. Ohne Variable geht die Eingabe verloren, schreiben Sie deshalb immer <code>variable = input(\"Frage\")</code>."]
+    ["p","Python unterscheidet drei grundlegende Arten von Werten, sogenannte Datentypen: ganze Zahlen, Kommazahlen und Text. Text steht immer in Anführungszeichen, Zahlen nie. Kommazahlen schreiben Sie mit Punkt."],
+    ["table",["Wert","Bedeutung","Datentyp"],[["7","ganze Zahl","int"],["1.75","Kommazahl","float"],["\"Lea\"","Text","str"],["\"7\"","Text, auch wenn er nur aus einer Ziffer besteht","str"]]],
+    ["p","Mit Zahlen wird gerechnet. Bei Texten hängt <code>+</code> aneinander und <code>*</code> wiederholt."],
+    ["code",'zahl = 7\ntext = "7"\nprint(zahl * 2)\nprint(text * 2)',"14\n77"],
+    ["p","Sobald eine Kommazahl beteiligt ist oder mit <code>/</code> geteilt wird, ist auch das Ergebnis eine Kommazahl."],
+    ["code",'preis = 2.5\nprint(preis * 2)\nprint(8 / 2)',"5.0\n4.0"],
+    ["merke","Kommazahlen schreiben Sie mit Punkt: <code>1.75</code>, nicht <code>1,75</code>. Ob ein Wert Text oder Zahl ist, sehen Sie an den Anführungszeichen: <code>7</code> ist eine Zahl, <code>\"7\"</code> ist Text."]
   ],
   ex:[
-    {t:"vor",q:"Was gibt dieses Programm aus?",inp:"Noah",code:'name = input("Wie heissen Sie?")\nprint("Hallo", name)',out:"Hallo Noah"},
-    {t:"vor",q:"Was gibt dieses Programm aus?",inp:"7",code:'zahl = input("Zahl?")\nprint(zahl * 2)',out:"14",why:"TigerPython liefert bei der Eingabe 7 die Zahl 7, also wird gerechnet."},
-    {t:"vor",q:"Was gibt dieses Programm aus?",inp:"4, dann 5",code:'a = input("a?")\nb = input("b?")\nprint(a + b)',out:"9"},
-    {t:"vor",q:"Was gibt dieses Programm aus?",inp:"2.5",code:'zahl = input("Zahl?")\nprint(zahl * 2)',out:"5.0",why:"TigerPython erkennt 2.5 als Kommazahl (float). Rechnet man mit einer Kommazahl, ist auch das Ergebnis eine Kommazahl: 5.0."},
-    {t:"mc",q:'Sie geben bei <code>wert = input("Wert?")</code> den Text <code>Bern</code> ein. Was enthält <code>wert</code>?',opts:["Die Zahl 0","Den Text \"Bern\"","Nichts, es gibt eine Fehlermeldung","Den Text \"Wert?\""],ok:1,why:"Bern ist keine Zahl, also bleibt die Eingabe Text (str). Der Text in der Klammer ist nur die Frage."},
-    {t:"lue",q:"Das Programm soll nach dem Alter fragen und das Alter im nächsten Jahr ausgeben. Füllen Sie die Lücken.",code:'alter = __("Wie alt sind Sie?")\nprint("Nächstes Jahr sind Sie", alter __ 1)',gaps:[["input"],["+"]]},
-    {t:"vor",q:"Was gibt dieses Programm aus?",inp:"3",code:'n = input("n?")\nprint("*" * n)',out:"***"},
-    {t:"mc",q:"Was passiert bei dieser Zeile?",code:'input("Zahl?")',opts:["Die Eingabe wird angefordert, geht danach aber verloren.","Es gibt eine Fehlermeldung.","Die Eingabe wird in einer Variablen Zahl gespeichert.","Die Eingabe wird automatisch ausgegeben."],ok:0,why:"Ohne <code>variable = </code> wird die Eingabe nirgends gespeichert."},
-    {t:"code",q:"Fragen Sie nach Vorname und Nachname und geben Sie dann zum Beispiel aus: <code>Willkommen, Lea Muster</code>",sol:'vorname = input("Vorname?")\nnachname = input("Nachname?")\nprint("Willkommen,", vorname, nachname)'},
-    {t:"code",q:"Mini-Rechner: Lesen Sie zwei Zahlen ein und geben Sie Summe, Differenz und Produkt aus, jeweils mit Beschriftung.",sol:'a = input("Erste Zahl?")\nb = input("Zweite Zahl?")\nprint("Summe:", a + b)\nprint("Differenz:", a - b)\nprint("Produkt:", a * b)'},
-    {t:"code",q:"Lesen Sie einen Betrag in Franken ein und rechnen Sie ihn in Euro um. Speichern Sie den Kurs in einer Variablen <code>kurs = 0.95</code>.",sol:'kurs = 0.95\nfranken = input("Betrag in Franken?")\nprint(franken, "Franken sind", franken * kurs, "Euro")'},
-    {t:"code",q:"Fragen Sie nach dem Alter in Jahren und geben Sie ungefähr das Alter in Tagen aus (365 Tage pro Jahr).",sol:'alter = input("Wie alt sind Sie?")\nprint("Sie sind etwa", alter * 365, "Tage alt.")'}
+    {t:"vor",q:"Was gibt dieses Programm aus?",code:'name = "Noah"\nprint("Hallo", name)',out:"Hallo Noah"},
+    {t:"vor",q:"Was gibt dieses Programm aus?",code:'zahl = 7\nprint(zahl * 2)',out:"14",why:"7 steht ohne Anführungszeichen, ist also eine Zahl. Es wird gerechnet."},
+    {t:"vor",q:"Was gibt dieses Programm aus?",code:'a = 4\nb = 5\nprint(a + b)',out:"9"},
+    {t:"vor",q:"Was gibt dieses Programm aus?",code:'zahl = 2.5\nprint(zahl * 2)',out:"5.0",why:"2.5 ist eine Kommazahl (float). Rechnet man mit einer Kommazahl, ist auch das Ergebnis eine Kommazahl: 5.0."},
+    {t:"mc",q:'Welchen Datentyp hat der Wert in <code>wert = "Bern"</code>?',opts:["int (ganze Zahl)","float (Kommazahl)","str (Text)","Keinen, es gibt eine Fehlermeldung"],ok:2,why:"Der Wert steht in Anführungszeichen, also ist er Text (str)."},
+    {t:"lue",q:"Speichern Sie das Alter 16 und geben Sie das Alter im nächsten Jahr aus: <code>Nächstes Jahr sind Sie 17</code>. Füllen Sie die Lücken.",code:'alter = __\nprint("Nächstes Jahr sind Sie", alter __ 1)',gaps:[["16"],["+"]]},
+    {t:"vor",q:"Was gibt dieses Programm aus?",code:'n = 3\nprint("*" * n)',out:"***"},
+    {t:"mc",q:"Was gibt dieses Programm aus?",code:'a = "4"\nb = "5"\nprint(a + b)',opts:["9","45","4 5","Eine Fehlermeldung"],ok:1,why:"\"4\" und \"5\" stehen in Anführungszeichen, sind also Texte. <code>+</code> hängt Texte aneinander."},
+    {t:"code",q:"Speichern Sie Vorname und Nachname in zwei Variablen und geben Sie dann zum Beispiel aus: <code>Willkommen, Lea Muster</code>",sol:'vorname = "Lea"\nnachname = "Muster"\nprint("Willkommen,", vorname, nachname)'},
+    {t:"code",q:"Mini-Rechner: Speichern Sie zwei Zahlen in den Variablen <code>a</code> und <code>b</code> und geben Sie Summe, Differenz und Produkt aus, jeweils mit Beschriftung. Ändern Sie danach die Zahlen und starten Sie das Programm erneut.",sol:'a = 12\nb = 5\nprint("Summe:", a + b)\nprint("Differenz:", a - b)\nprint("Produkt:", a * b)'},
+    {t:"code",q:"Rechnen Sie einen Betrag in Franken in Euro um. Speichern Sie den Betrag in <code>franken</code> und den Kurs in <code>kurs = 0.95</code>.",sol:'kurs = 0.95\nfranken = 40\nprint(franken, "Franken sind", franken * kurs, "Euro")'},
+    {t:"code",q:"Speichern Sie Ihr Alter in Jahren in einer Variablen und geben Sie ungefähr das Alter in Tagen aus (365 Tage pro Jahr).",sol:'alter = 16\nprint("Sie sind etwa", alter * 365, "Tage alt.")'}
   ]},
 { id:"if", title:"Entscheidungen mit if und else", short:"if / else",
   theory:[
@@ -284,14 +284,14 @@ const CH = [
     {t:"mc",q:"Was ist an dieser Zeile falsch?",code:'if x = 5:',opts:["Der Doppelpunkt fehlt.","Für den Vergleich braucht es <code>==</code> statt <code>=</code>.","Die Zeile muss eingerückt sein.","Nichts, die Zeile ist korrekt."],ok:1},
     {t:"mc",q:"Warum funktioniert dieses Programm nicht?",code:'x = 10\nif x > 5:\nprint("ja")',opts:["Um <code>x > 5</code> fehlen Klammern.","<code>print(\"ja\")</code> muss eingerückt sein.","<code>x</code> muss in Anführungszeichen stehen.","Es fehlt ein <code>else</code>."],ok:1,why:"Nach dem Doppelpunkt erwartet Python einen eingerückten Block. Ein <code>else</code> ist freiwillig."},
     {t:"vor",q:"Was gibt dieses Programm aus?",code:'zahl = 7\nif zahl % 2 == 0:\n    print("gerade")\nelse:\n    print("ungerade")',out:"ungerade",why:"7 % 2 ergibt 1, nicht 0."},
-    {t:"vor",q:"Was gibt dieses Programm aus?",inp:"geheim",code:'pw = input("Passwort?")\nif pw == "geheim":\n    print("Zugang")\nelse:\n    print("Falsch")',out:"Zugang"},
+    {t:"vor",q:"Was gibt dieses Programm aus?",code:'pw = "geheim"\nif pw == "geheim":\n    print("Zugang")\nelse:\n    print("Falsch")',out:"Zugang"},
     {t:"vor",q:"Was gibt dieses Programm aus?",code:'a = 5\nb = 9\nif a > b:\n    print(a)\nelse:\n    print(b)\nprint("Ende")',out:"9\nEnde"},
-    {t:"lue",q:"Das Programm soll bei negativen Zahlen <code>negativ</code> ausgeben, sonst <code>nicht negativ</code>. Füllen Sie die Lücken.",code:'zahl = input("Zahl?")\nif zahl __ 0:\n    print("negativ")\n__:\n    print("nicht negativ")',gaps:[["<"],["else"]]},
+    {t:"lue",q:"Das Programm soll bei negativen Zahlen <code>negativ</code> ausgeben, sonst <code>nicht negativ</code>. Füllen Sie die Lücken.",code:'zahl = -3\nif zahl __ 0:\n    print("negativ")\n__:\n    print("nicht negativ")',gaps:[["<"],["else"]]},
     {t:"vor",q:"Was gibt dieses Programm aus?",code:'punkte = 4\nif punkte >= 4:\n    print("bestanden")\n    print("Gratulation")\nprint("Tschüss")',out:"bestanden\nGratulation\nTschüss",why:"Beide eingerückten Zeilen gehören zum if-Block."},
-    {t:"code",q:"Lesen Sie eine Zahl ein und geben Sie aus, ob sie <code>gerade</code> oder <code>ungerade</code> ist.",hint:"Verwenden Sie <code>%</code>.",sol:'zahl = input("Zahl?")\nif zahl % 2 == 0:\n    print("gerade")\nelse:\n    print("ungerade")'},
-    {t:"code",q:"Lesen Sie zwei Zahlen ein und geben Sie die grössere der beiden aus.",sol:'a = input("Erste Zahl?")\nb = input("Zweite Zahl?")\nif a > b:\n    print("Die grössere Zahl ist", a)\nelse:\n    print("Die grössere Zahl ist", b)'},
-    {t:"code",q:"Lesen Sie eine Zahl ein und geben Sie aus, ob sie durch 3 teilbar ist oder nicht.",sol:'zahl = input("Zahl?")\nif zahl % 3 == 0:\n    print(zahl, "ist durch 3 teilbar")\nelse:\n    print(zahl, "ist nicht durch 3 teilbar")'},
-    {t:"code",q:"Ticketpreis: Lesen Sie das Alter ein. Unter 16 Jahren kostet das Ticket 10 Franken, sonst 15 Franken. Speichern Sie den Preis in einer Variablen <code>preis</code> und geben Sie am Schluss aus: <code>Preis: 10 Fr.</code>",sol:'alter = input("Alter?")\nif alter < 16:\n    preis = 10\nelse:\n    preis = 15\nprint("Preis:", preis, "Fr.")'}
+    {t:"code",q:"Speichern Sie eine Zahl in der Variablen <code>zahl</code> und geben Sie aus, ob sie <code>gerade</code> oder <code>ungerade</code> ist. Testen Sie mit verschiedenen Zahlen.",hint:"Verwenden Sie <code>%</code>.",sol:'zahl = 7\nif zahl % 2 == 0:\n    print("gerade")\nelse:\n    print("ungerade")'},
+    {t:"code",q:"Speichern Sie zwei Zahlen in <code>a</code> und <code>b</code> und geben Sie die grössere der beiden aus.",sol:'a = 12\nb = 30\nif a > b:\n    print("Die grössere Zahl ist", a)\nelse:\n    print("Die grössere Zahl ist", b)'},
+    {t:"code",q:"Speichern Sie eine Zahl in <code>zahl</code> und geben Sie aus, ob sie durch 3 teilbar ist oder nicht.",sol:'zahl = 27\nif zahl % 3 == 0:\n    print(zahl, "ist durch 3 teilbar")\nelse:\n    print(zahl, "ist nicht durch 3 teilbar")'},
+    {t:"code",q:"Ticketpreis: Speichern Sie ein Alter in der Variablen <code>alter</code>. Unter 16 Jahren kostet das Ticket 10 Franken, sonst 15 Franken. Speichern Sie den Preis in einer Variablen <code>preis</code> und geben Sie am Schluss aus: <code>Preis: 10 Fr.</code>",sol:'alter = 14\nif alter < 16:\n    preis = 10\nelse:\n    preis = 15\nprint("Preis:", preis, "Fr.")'}
   ]},
 { id:"elif", title:"Mehrere Fälle mit elif", short:"elif",
   theory:[
@@ -309,48 +309,48 @@ const CH = [
     {t:"vor",q:"Vergleichen Sie mit der vorletzten Übung. Was gibt dieses Programm aus?",code:'x = 50\nif x > 10:\n    print("A")\nif x > 40:\n    print("B")',out:"A\nB",why:"Das sind zwei unabhängige if-Anweisungen. Beide werden geprüft."},
     {t:"vor",q:"Was gibt dieses Programm aus?",code:'alter = 14\nif alter >= 13 and alter <= 19:\n    print("Teenager")\nelse:\n    print("kein Teenager")',out:"Teenager"},
     {t:"vor",q:"Was gibt dieses Programm aus?",code:'tag = "Sa"\nif tag == "Sa" or tag == "So":\n    print("Wochenende")\nelse:\n    print("Schultag")',out:"Wochenende"},
-    {t:"lue",q:"Ab 90 Punkten soll <code>A</code>, ab 70 Punkten <code>B</code> und sonst <code>C</code> ausgegeben werden. Füllen Sie die Lücken.",code:'punkte = input("Punkte?")\nif punkte >= 90:\n    print("A")\n__ punkte >= 70:\n    print("B")\n__:\n    print("C")',gaps:[["elif"],["else"]]},
+    {t:"lue",q:"Ab 90 Punkten soll <code>A</code>, ab 70 Punkten <code>B</code> und sonst <code>C</code> ausgegeben werden. Füllen Sie die Lücken.",code:'punkte = 75\nif punkte >= 90:\n    print("A")\n__ punkte >= 70:\n    print("B")\n__:\n    print("C")',gaps:[["elif"],["else"]]},
     {t:"mc",q:"Was ist an diesem Programm falsch?",code:'if x > 5:\n    print("gross")\nelse:\n    print("klein")\nelif x == 5:\n    print("fünf")',opts:["<code>elif</code> muss vor <code>else</code> stehen.","Nach <code>else</code> fehlt eine Bedingung.","<code>==</code> muss <code>=</code> heissen.","Nichts, das Programm ist korrekt."],ok:0},
-    {t:"code",q:"Notenrechner: Lesen Sie eine Punktzahl (0 bis 100) ein. Ab 90 Punkten geben Sie <code>Note 6</code> aus, ab 75 <code>Note 5</code>, ab 60 <code>Note 4</code>, sonst <code>ungenügend</code>.",sol:'punkte = input("Punkte?")\nif punkte >= 90:\n    print("Note 6")\nelif punkte >= 75:\n    print("Note 5")\nelif punkte >= 60:\n    print("Note 4")\nelse:\n    print("ungenügend")'},
-    {t:"code",q:"Lesen Sie eine Zahl ein und geben Sie aus, ob sie <code>positiv</code>, <code>negativ</code> oder <code>null</code> ist.",sol:'zahl = input("Zahl?")\nif zahl > 0:\n    print("positiv")\nelif zahl < 0:\n    print("negativ")\nelse:\n    print("null")'},
-    {t:"code",q:"Schaltjahr: Ein Jahr ist ein Schaltjahr, wenn es durch 4 teilbar ist. Ausnahme: Durch 100 teilbare Jahre sind keine Schaltjahre, ausser sie sind auch durch 400 teilbar. Lesen Sie ein Jahr ein und geben Sie das Ergebnis aus. Testen Sie mit 2024, 1900 und 2000.",hint:"Prüfen Sie die speziellste Regel (400) zuerst.",sol:'jahr = input("Jahr?")\nif jahr % 400 == 0:\n    print("Schaltjahr")\nelif jahr % 100 == 0:\n    print("kein Schaltjahr")\nelif jahr % 4 == 0:\n    print("Schaltjahr")\nelse:\n    print("kein Schaltjahr")'}
+    {t:"code",q:"Notenrechner: Speichern Sie eine Punktzahl (0 bis 100) in der Variablen <code>punkte</code>. Ab 90 Punkten geben Sie <code>Note 6</code> aus, ab 75 <code>Note 5</code>, ab 60 <code>Note 4</code>, sonst <code>ungenügend</code>.",sol:'punkte = 82\nif punkte >= 90:\n    print("Note 6")\nelif punkte >= 75:\n    print("Note 5")\nelif punkte >= 60:\n    print("Note 4")\nelse:\n    print("ungenügend")'},
+    {t:"code",q:"Speichern Sie eine Zahl in <code>zahl</code> und geben Sie aus, ob sie <code>positiv</code>, <code>negativ</code> oder <code>null</code> ist.",sol:'zahl = -4\nif zahl > 0:\n    print("positiv")\nelif zahl < 0:\n    print("negativ")\nelse:\n    print("null")'},
+    {t:"code",q:"Schaltjahr: Ein Jahr ist ein Schaltjahr, wenn es durch 4 teilbar ist. Ausnahme: Durch 100 teilbare Jahre sind keine Schaltjahre, ausser sie sind auch durch 400 teilbar. Speichern Sie ein Jahr in der Variablen <code>jahr</code> und geben Sie das Ergebnis aus. Testen Sie mit 2024, 1900 und 2000, indem Sie den Wert ändern.",hint:"Prüfen Sie die speziellste Regel (400) zuerst.",sol:'jahr = 2024\nif jahr % 400 == 0:\n    print("Schaltjahr")\nelif jahr % 100 == 0:\n    print("kein Schaltjahr")\nelif jahr % 4 == 0:\n    print("Schaltjahr")\nelse:\n    print("kein Schaltjahr")'}
   ]},
-{ id:"repeat", title:"Wiederholen mit repeat", short:"repeat",
+{ id:"schleife", title:"Wiederholen mit for", short:"for-Schleife",
   theory:[
-    ["p","Mit <code>repeat</code> wiederholt TigerPython einen eingerückten Block eine bestimmte Anzahl Mal. Die Anzahl darf auch eine Variable sein."],
-    ["code",'repeat 3:\n    print("Hip hip hurra!")',"Hip hip hurra!\nHip hip hurra!\nHip hip hurra!"],
-    ["p","Soll sich in jedem Durchgang etwas ändern, verwenden Sie eine Zählervariable, die Sie im Block erhöhen."],
-    ["code",'i = 1\nrepeat 3:\n    print(i, "Mal")\n    i = i + 1',"1 Mal\n2 Mal\n3 Mal"],
+    ["p","Mit <code>for i in range(n):</code> wiederholen Sie einen eingerückten Block <code>n</code>-mal. Die Anzahl darf auch eine Variable sein. Die Variable <code>i</code> gehört nur zur Schleife: Im Block verwenden Sie sie nicht."],
+    ["code",'for i in range(3):\n    print("Hip hip hurra!")',"Hip hip hurra!\nHip hip hurra!\nHip hip hurra!"],
+    ["p","Soll sich in jedem Durchgang etwas ändern, verwenden Sie eine eigene Zählervariable, die Sie im Block mit <code>x = x + 1</code> erhöhen."],
+    ["code",'x = 1\nfor i in range(3):\n    print(x, "Mal")\n    x = x + 1',"1 Mal\n2 Mal\n3 Mal"],
     ["p","Um Werte zusammenzuzählen, starten Sie mit einer Summenvariable bei 0 und addieren in jedem Durchgang dazu."],
-    ["code",'summe = 0\nzahl = 1\nrepeat 4:\n    summe = summe + zahl\n    zahl = zahl + 1\nprint("Summe:", summe)',"Summe: 10"],
-    ["merke","<code>repeat</code> gibt es nur in TigerPython, nicht in Standard-Python. Ohne Zahl (<code>repeat:</code>) läuft die Schleife endlos. Repeat-Blöcke lassen sich verschachteln: Der innere Block läuft bei jedem Durchgang des äusseren vollständig durch."]
+    ["code",'summe = 0\nzahl = 1\nfor i in range(4):\n    summe = summe + zahl\n    zahl = zahl + 1\nprint("Summe:", summe)',"Summe: 10"],
+    ["merke","Nach <code>range(n)</code> steht ein Doppelpunkt, der Block ist eingerückt. Schleifen lassen sich verschachteln: Der innere Block läuft bei jedem Durchgang des äusseren vollständig durch. Für die innere Schleife nehmen Sie einen anderen Namen, zum Beispiel <code>for j in range(4):</code>."]
   ],
   ex:[
-    {t:"vor",q:"Was gibt dieses Programm aus?",code:'repeat 3:\n    print("Hallo")',out:"Hallo\nHallo\nHallo"},
-    {t:"vor",q:"Was gibt dieses Programm aus?",code:'repeat 2:\n    print("A")\nprint("B")',out:"A\nA\nB",why:"Nur die eingerückte Zeile wird wiederholt."},
-    {t:"vor",q:"Was gibt dieses Programm aus?",code:'repeat 2:\n    print("A")\n    print("B")',out:"A\nB\nA\nB"},
-    {t:"vor",q:"Was gibt dieses Programm aus?",code:'i = 1\nrepeat 4:\n    print(i)\n    i = i + 1',out:"1\n2\n3\n4"},
-    {t:"vor",q:"Was gibt dieses Programm aus?",code:'summe = 0\nrepeat 5:\n    summe = summe + 2\nprint(summe)',out:"10"},
-    {t:"vor",q:"Was gibt dieses Programm aus?",code:'n = 3\nrepeat n:\n    print("*" * n)',out:"***\n***\n***"},
-    {t:"vor",q:"Was gibt dieses Programm aus?",code:'z = 1\nrepeat 3:\n    print("*" * z)\n    z = z + 1',out:"*\n**\n***"},
-    {t:"mc",q:"Wie oft wird <code>x</code> ausgegeben?",code:'repeat 3:\n    repeat 4:\n        print("x")',opts:["3-mal","4-mal","7-mal","12-mal"],ok:3,why:"Der innere Block läuft bei jedem der 3 äusseren Durchgänge 4-mal: 3 · 4 = 12."},
-    {t:"vor",q:"Was gibt dieses Programm aus?",code:'x = 10\nrepeat 3:\n    x = x - 3\nprint(x)',out:"1"},
-    {t:"lue",q:"Das Programm soll von 5 bis 1 herunterzählen und dann <code>Start!</code> ausgeben. Füllen Sie die Lücken.",code:'z = 5\nrepeat __:\n    print(z)\n    z = z __ 1\nprint("Start!")',gaps:[["5"],["-"]]},
-    {t:"vor",q:"Was gibt dieses Programm aus?",code:'z = 1\nrepeat 4:\n    if z % 2 == 0:\n        print(z, "gerade")\n    else:\n        print(z, "ungerade")\n    z = z + 1',out:"1 ungerade\n2 gerade\n3 ungerade\n4 gerade"},
-    {t:"vor",q:"Was gibt dieses Programm aus?",code:'p = 1\nrepeat 5:\n    p = p * 2\nprint(p)',out:"32",why:"1 wird fünfmal verdoppelt: 2, 4, 8, 16, 32."},
-    {t:"code",q:"Einmaleins: Lesen Sie eine Zahl ein und geben Sie die Reihe von 1 bis 10 aus, zum Beispiel <code>1 x 7 = 7</code> bis <code>10 x 7 = 70</code>.",sol:'n = input("Zahl?")\ni = 1\nrepeat 10:\n    print(i, "x", n, "=", i * n)\n    i = i + 1'},
-    {t:"code",q:"Berechnen Sie mit <code>repeat</code> die Summe aller Zahlen von 1 bis 100 und geben Sie sie aus. (Ergebnis zur Kontrolle: 5050)",sol:'summe = 0\nzahl = 1\nrepeat 100:\n    summe = summe + zahl\n    zahl = zahl + 1\nprint("Summe:", summe)'},
-    {t:"code",q:"Das Programm fragt fünfmal nach einer Zahl. Am Schluss gibt es die Summe und den Durchschnitt aus.",sol:'summe = 0\nrepeat 5:\n    zahl = input("Zahl?")\n    summe = summe + zahl\nprint("Summe:", summe)\nprint("Durchschnitt:", summe / 5)'},
-    {t:"code",q:"Lesen Sie eine Höhe ein und zeichnen Sie ein Dreieck aus <code>#</code> mit so vielen Zeilen. Bei Höhe 3: <code>#</code>, <code>##</code>, <code>###</code>.",sol:'hoehe = input("Höhe?")\nbreite = 1\nrepeat hoehe:\n    print("#" * breite)\n    breite = breite + 1'}
+    {t:"vor",q:"Was gibt dieses Programm aus?",code:'for i in range(3):\n    print("Hallo")',out:"Hallo\nHallo\nHallo"},
+    {t:"vor",q:"Was gibt dieses Programm aus?",code:'for i in range(2):\n    print("A")\nprint("B")',out:"A\nA\nB",why:"Nur die eingerückte Zeile wird wiederholt."},
+    {t:"vor",q:"Was gibt dieses Programm aus?",code:'for i in range(2):\n    print("A")\n    print("B")',out:"A\nB\nA\nB"},
+    {t:"vor",q:"Was gibt dieses Programm aus?",code:'x = 1\nfor i in range(4):\n    print(x)\n    x = x + 1',out:"1\n2\n3\n4"},
+    {t:"vor",q:"Was gibt dieses Programm aus?",code:'summe = 0\nfor i in range(5):\n    summe = summe + 2\nprint(summe)',out:"10"},
+    {t:"vor",q:"Was gibt dieses Programm aus?",code:'n = 3\nfor i in range(n):\n    print("*" * n)',out:"***\n***\n***"},
+    {t:"vor",q:"Was gibt dieses Programm aus?",code:'z = 1\nfor i in range(3):\n    print("*" * z)\n    z = z + 1',out:"*\n**\n***"},
+    {t:"mc",q:"Wie oft wird <code>x</code> ausgegeben?",code:'for i in range(3):\n    for j in range(4):\n        print("x")',opts:["3-mal","4-mal","7-mal","12-mal"],ok:3,why:"Der innere Block läuft bei jedem der 3 äusseren Durchgänge 4-mal: 3 · 4 = 12."},
+    {t:"vor",q:"Was gibt dieses Programm aus?",code:'x = 10\nfor i in range(3):\n    x = x - 3\nprint(x)',out:"1"},
+    {t:"lue",q:"Das Programm soll von 5 bis 1 herunterzählen und dann <code>Start!</code> ausgeben. Füllen Sie die Lücken.",code:'z = 5\nfor i in range(__):\n    print(z)\n    z = z __ 1\nprint("Start!")',gaps:[["5"],["-"]]},
+    {t:"vor",q:"Was gibt dieses Programm aus?",code:'z = 1\nfor i in range(4):\n    if z % 2 == 0:\n        print(z, "gerade")\n    else:\n        print(z, "ungerade")\n    z = z + 1',out:"1 ungerade\n2 gerade\n3 ungerade\n4 gerade"},
+    {t:"vor",q:"Was gibt dieses Programm aus?",code:'p = 1\nfor i in range(5):\n    p = p * 2\nprint(p)',out:"32",why:"1 wird fünfmal verdoppelt: 2, 4, 8, 16, 32."},
+    {t:"code",q:"Einmaleins: Speichern Sie eine Zahl in <code>n</code> und geben Sie die Reihe von 1 bis 10 aus, zum Beispiel <code>1 x 7 = 7</code> bis <code>10 x 7 = 70</code>.",hint:"Zählen Sie mit einer eigenen Variablen <code>x</code>, die Sie in jedem Durchgang um 1 erhöhen.",sol:'n = 7\nx = 1\nfor i in range(10):\n    print(x, "x", n, "=", x * n)\n    x = x + 1'},
+    {t:"code",q:"Berechnen Sie mit einer <code>for</code>-Schleife die Summe aller Zahlen von 1 bis 100 und geben Sie sie aus. (Ergebnis zur Kontrolle: 5050)",sol:'summe = 0\nzahl = 1\nfor i in range(100):\n    summe = summe + zahl\n    zahl = zahl + 1\nprint("Summe:", summe)'},
+    {t:"code",q:"Zählen Sie die ungeraden Zahlen 1, 3, 5, 7 und 9 mit einer Schleife zusammen. Geben Sie am Schluss die Summe und den Durchschnitt aus. (Zur Kontrolle: Summe 25, Durchschnitt 5.0)",hint:"Die nächste ungerade Zahl erhalten Sie mit <code>zahl = zahl + 2</code>.",sol:'summe = 0\nzahl = 1\nfor i in range(5):\n    summe = summe + zahl\n    zahl = zahl + 2\nprint("Summe:", summe)\nprint("Durchschnitt:", summe / 5)'},
+    {t:"code",q:"Speichern Sie eine Höhe in <code>hoehe</code> und zeichnen Sie ein Dreieck aus <code>#</code> mit so vielen Zeilen. Bei Höhe 3: <code>#</code>, <code>##</code>, <code>###</code>.",sol:'hoehe = 4\nbreite = 1\nfor i in range(hoehe):\n    print("#" * breite)\n    breite = breite + 1'}
   ]},
 { id:"def", title:"Eigene Funktionen mit def", short:"def",
   theory:[
     ["p","Mit <code>def</code> definieren Sie eine eigene Funktion: einen Block mit einem Namen, den Sie beliebig oft aufrufen können. Die Definition allein führt noch nichts aus. Erst der Aufruf mit Namen und Klammern startet den Block."],
     ["code",'def trennlinie():\n    print("~" * 12)\n\ntrennlinie()\nprint("Menü")\ntrennlinie()',"~~~~~~~~~~~~\nMenü\n~~~~~~~~~~~~"],
     ["p","In der Klammer können Parameter stehen. Beim Aufruf übergeben Sie Werte dafür."],
-    ["code",'def begruesse(name, anzahl):\n    repeat anzahl:\n        print("Hallo", name)\n\nbegruesse("Ava", 2)',"Hallo Ava\nHallo Ava"],
-    ["p","Mit <code>return</code> gibt eine Funktion einen Wert zurück. Diesen können Sie ausgeben, speichern oder weiterverrechnen. <code>return</code> beendet die Funktion sofort."],
-    ["code",'def quadrat(x):\n    return x * x\n\nergebnis = quadrat(6)\nprint(ergebnis + 1)',"37"],
+    ["code",'def begruesse(name, anzahl):\n    for i in range(anzahl):\n        print("Hallo", name)\n\nbegruesse("Ava", 2)',"Hallo Ava\nHallo Ava"],
+    ["p","Eine Funktion kann mit ihren Parametern rechnen und das Ergebnis gleich selbst ausgeben. Bei jedem Aufruf mit anderen Werten erhalten Sie ein anderes Ergebnis."],
+    ["code",'def quadrat(zahl):\n    print(zahl, "hoch 2 ist", zahl * zahl)\n\nquadrat(6)\nquadrat(7)',"6 hoch 2 ist 36\n7 hoch 2 ist 49"],
     ["merke","Eine Funktion muss definiert sein, bevor sie aufgerufen wird. Schreiben Sie Definitionen deshalb an den Anfang des Programms."]
   ],
   ex:[
@@ -359,17 +359,17 @@ const CH = [
     {t:"vor",q:"Was gibt dieses Programm aus?",code:'def linie():\n    print("----")\n\nlinie()\nprint("Titel")\nlinie()',out:"----\nTitel\n----"},
     {t:"vor",q:"Was gibt dieses Programm aus?",code:'def begruesse(name):\n    print("Hallo", name)\n\nbegruesse("Ava")\nbegruesse("Ben")',out:"Hallo Ava\nHallo Ben"},
     {t:"vor",q:"Was gibt dieses Programm aus?",code:'def summe(a, b):\n    print(a + b)\n\nsumme(3, 4)\nsumme(10, -2)',out:"7\n8"},
-    {t:"mc",q:"Was fehlt in dieser Definition?",code:'def hallo()\n    print("Hi")',opts:["Ein Parameter in der Klammer","Der Doppelpunkt nach <code>hallo()</code>","Ein <code>return</code>","Anführungszeichen um <code>hallo</code>"],ok:1},
-    {t:"vor",q:"Was gibt dieses Programm aus?",code:'def sterne(n):\n    print("*" * n)\n\nrepeat 2:\n    sterne(3)',out:"***\n***"},
-    {t:"lue",q:"Die Funktion soll das Quadrat zurückgeben, sodass <code>25</code> ausgegeben wird. Füllen Sie die Lücke.",code:'def quadrat(x):\n    __ x * x\n\nprint(quadrat(5))',gaps:[["return"]]},
-    {t:"vor",q:"Was gibt dieses Programm aus?",code:'def doppelt(x):\n    return 2 * x\n\nprint(doppelt(4) + 1)',out:"9"},
+    {t:"mc",q:"Was fehlt in dieser Definition?",code:'def hallo()\n    print("Hi")',opts:["Ein Parameter in der Klammer","Der Doppelpunkt nach <code>hallo()</code>","Ein zweiter <code>print</code>-Befehl","Anführungszeichen um <code>hallo</code>"],ok:1},
+    {t:"vor",q:"Was gibt dieses Programm aus?",code:'def sterne(n):\n    print("*" * n)\n\nfor i in range(2):\n    sterne(3)',out:"***\n***"},
+    {t:"lue",q:"Die Funktion soll das Quadrat ausgeben, sodass <code>25</code> erscheint. Füllen Sie die Lücke.",code:'def quadrat(x):\n    __(x * x)\n\nquadrat(5)',gaps:[["print"]]},
+    {t:"vor",q:"Was gibt dieses Programm aus?",code:'def doppelt(x):\n    print(2 * x)\n\ndoppelt(4)\ndoppelt(4 + 1)',out:"8\n10",why:"Beim zweiten Aufruf wird zuerst 4 + 1 gerechnet. Der Parameter <code>x</code> erhält den Wert 5."},
     {t:"vor",q:"Was gibt dieses Programm aus?",code:'def pruefe(zahl):\n    if zahl > 0:\n        print("positiv")\n    else:\n        print("nicht positiv")\n\npruefe(5)\npruefe(-1)',out:"positiv\nnicht positiv"},
-    {t:"mc",q:"Warum gibt dieses Programm eine Fehlermeldung aus?",code:'hallo()\n\ndef hallo():\n    print("Hi")',opts:["Funktionsnamen müssen mit einem Grossbuchstaben beginnen.","Beim Aufruf ist die Funktion noch nicht definiert.","Zwischen den Zeilen darf keine Leerzeile stehen.","Die Funktion braucht ein <code>return</code>."],ok:1},
-    {t:"vor",q:"Was gibt dieses Programm aus?",code:'def maximum(a, b):\n    if a > b:\n        return a\n    else:\n        return b\n\nprint(maximum(3, 8))',out:"8"},
+    {t:"mc",q:"Warum gibt dieses Programm eine Fehlermeldung aus?",code:'hallo()\n\ndef hallo():\n    print("Hi")',opts:["Funktionsnamen müssen mit einem Grossbuchstaben beginnen.","Beim Aufruf ist die Funktion noch nicht definiert.","Zwischen den Zeilen darf keine Leerzeile stehen.","Die Funktion braucht einen Parameter."],ok:1},
+    {t:"vor",q:"Was gibt dieses Programm aus?",code:'def maximum(a, b):\n    if a > b:\n        print(a)\n    else:\n        print(b)\n\nmaximum(3, 8)\nmaximum(5, 2)',out:"8\n5"},
     {t:"code",q:"Schreiben Sie eine Funktion <code>rechteck(laenge, breite)</code>, welche die Fläche ausgibt. Rufen Sie sie mit zwei verschiedenen Rechtecken auf.",sol:'def rechteck(laenge, breite):\n    print("Fläche:", laenge * breite)\n\nrechteck(8, 5)\nrechteck(3, 3)'},
-    {t:"code",q:"Schreiben Sie eine Funktion <code>box(breite, hoehe)</code>, die ein Rechteck aus <code>#</code> zeichnet. <code>box(5, 3)</code> ergibt drei Zeilen mit je <code>#####</code>.",sol:'def box(breite, hoehe):\n    repeat hoehe:\n        print("#" * breite)\n\nbox(5, 3)'},
-    {t:"code",q:"Schreiben Sie eine Funktion <code>preis(alter)</code>, die den Ticketpreis zurückgibt: unter 16 Jahren 10 Franken, sonst 15 Franken. Das Hauptprogramm fragt mit <code>repeat</code> nach dem Alter von drei Personen und gibt den Gesamtpreis aus.",sol:'def preis(alter):\n    if alter < 16:\n        return 10\n    else:\n        return 15\n\ntotal = 0\nrepeat 3:\n    alter = input("Alter?")\n    total = total + preis(alter)\nprint("Gesamtpreis:", total, "Fr.")'},
-    {t:"code",q:"Abschlussprojekt Mini-Quiz: Schreiben Sie eine Funktion <code>frage(text, loesung)</code>. Sie stellt die Frage mit <code>input</code>, gibt <code>richtig</code> oder <code>falsch</code> aus und gibt 1 Punkt oder 0 Punkte zurück. Das Hauptprogramm stellt drei Fragen und gibt am Schluss die Punktzahl aus.",sol:'def frage(text, loesung):\n    antwort = input(text)\n    if antwort == loesung:\n        print("richtig")\n        return 1\n    else:\n        print("falsch")\n        return 0\n\npunkte = 0\npunkte = punkte + frage("Hauptstadt der Schweiz?", "Bern")\npunkte = punkte + frage("Wie viel ist 6 * 7?", 42)\npunkte = punkte + frage("Schlüsselwort für Funktionen?", "def")\nprint("Sie haben", punkte, "von 3 Punkten.")'}
+    {t:"code",q:"Schreiben Sie eine Funktion <code>box(breite, hoehe)</code>, die ein Rechteck aus <code>#</code> zeichnet. <code>box(5, 3)</code> ergibt drei Zeilen mit je <code>#####</code>.",sol:'def box(breite, hoehe):\n    for i in range(hoehe):\n        print("#" * breite)\n\nbox(5, 3)'},
+    {t:"code",q:"Schreiben Sie eine Funktion <code>preis(alter)</code>, die den Ticketpreis ausgibt: unter 16 Jahren 10 Franken, sonst 15 Franken, zum Beispiel <code>Alter 12 kostet 10 Fr.</code> Rufen Sie die Funktion für drei Personen mit den Altern 12, 16 und 40 auf.",sol:'def preis(alter):\n    if alter < 16:\n        print("Alter", alter, "kostet 10 Fr.")\n    else:\n        print("Alter", alter, "kostet 15 Fr.")\n\npreis(12)\npreis(16)\npreis(40)'},
+    {t:"code",q:"Abschlussprojekt Mini-Quiz: Schreiben Sie eine Funktion <code>pruefe(frage, antwort, loesung)</code>. Sie gibt die Frage und die Antwort aus und danach <code>richtig</code> oder <code>falsch</code>. Das Hauptprogramm prüft drei Antworten, zum Beispiel <code>pruefe(\"Hauptstadt der Schweiz?\", \"Bern\", \"Bern\")</code>.",sol:'def pruefe(frage, antwort, loesung):\n    print(frage, antwort)\n    if antwort == loesung:\n        print("richtig")\n    else:\n        print("falsch")\n\npruefe("Hauptstadt der Schweiz?", "Bern", "Bern")\npruefe("Wie viel ist 6 * 7?", 41, 42)\npruefe("Schlüsselwort für Funktionen?", "def", "def")'}
   ]}
 ];
 
@@ -394,7 +394,7 @@ try{onlyOpen=localStorage.getItem(KEY+"-open")==="1";}catch(e){}
 
 /* ---------- Hilfsfunktionen ---------- */
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const KW=new Set(["if","elif","else","def","repeat","return","and","or","not","True","False","None","while","for","in"]);
+const KW=new Set(["if","elif","else","def","and","or","not","True","False","None","while","for","in"]);
 function hl(src){
   const re=/(#.*$)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)\b/gm;
   let out="",last=0,m;
