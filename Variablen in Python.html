@@ -4,7 +4,7 @@
   Anrede: Sie-Form.
   Design: ein einziges dunkles Design (Nord, Polar Night), kein Umschalter, kein heller Modus.
   Inhalt: Konzept Variable (Etikett an einem Wert), Zuweisung, Namensregeln, die vier Grundtypen int, float, str, bool
-          als Fliesstext-Abschnitte, Operationen je Datentyp (Tabellen + Operationen-Labor), Typumwandlung, type().
+          als Fliesstext-Abschnitte, Operationen je Datentyp (Tabellen + Operationen-Labor), type(). Ohne Typumwandlung (int(), float(), str()) und ohne input().
   Funktionen: Schritt-für-Schritt-Simulation mit Vor/Zurück und Speichertabelle; Operationen-Labor (Wert, Operator, Wert wählen);
               Übungen A Typ erraten, B Ausgabe vorhersagen, C Fehler finden, D Operationen (10 Fragen, Auswahl),
               E Schreibaufgaben (Entwurf + Musterlösung, selbst abhaken).
@@ -204,7 +204,7 @@ textarea{width:100%;min-height:120px;font-family:var(--font-mono);font-size:.9re
       <strong id="prog">0 / 0</strong>
     </div>
     <nav class="toc" aria-label="Inhalt">
-      <a href="#konzept">Das Konzept</a><a href="#ablauf">Schritt für Schritt</a><a href="#typen">Die vier Typen</a><a href="#operationen">Operationen</a><a href="#umwandeln">Umwandeln</a><a href="#uebungen">Übungen</a>
+      <a href="#konzept">Das Konzept</a><a href="#ablauf">Schritt für Schritt</a><a href="#typen">Die vier Typen</a><a href="#operationen">Operationen</a><a href="#uebungen">Übungen</a>
     </nav>
   </div>
 </header>
@@ -337,24 +337,9 @@ print(type(spiel_vorbei))</pre><div class="out">False
   </div>
 </section>
 
-<!-- 5 Umwandeln -->
-<section class="part" id="umwandeln">
-  <span class="num"># Teil 5</span>
-  <h2>Typen umwandeln</h2>
-  <div class="prose">
-    <p>Manchmal haben Sie einen Wert im falschen Typ. Das passiert vor allem mit <code>input()</code>: Was die Benutzerin oder der Benutzer eintippt, kommt immer als Text an, auch bei einer Zahl. Um damit zu rechnen, wandeln Sie den Text mit <code>int()</code> oder <code>float()</code> in eine Zahl um. Umgekehrt macht <code>str()</code> aus einer Zahl Text, damit Sie sie mit <code>+</code> in einen Satz einbauen können.</p>
-  </div>
-  <div class="codebox"><pre data-code>eingabe = input("Wie alt sind Sie? ")   # z. B. 15, aber als Text "15"
-alter = int(eingabe)                   # jetzt die Zahl 15
-naechstes_jahr = alter + 1
-print("Nächstes Jahr sind Sie " + str(naechstes_jahr))</pre><div class="out">Wie alt sind Sie? 15
-Nächstes Jahr sind Sie 16</div></div>
-  <div class="note"><b class="k">Merke</b><p>Rechnen geht nur mit <code>int</code> und <code>float</code>. Wandeln Sie Text vorher um, sonst meldet Python einen <code>TypeError</code>.</p></div>
-</section>
-
-<!-- 6 Übungen -->
+<!-- 5 Übungen -->
 <section class="part" id="uebungen">
-  <span class="num"># Teil 6</span>
+  <span class="num"># Teil 5</span>
   <h2>Übungen</h2>
   <p class="prose">Ihr Fortschritt wird in diesem Browser gespeichert. Erledigte Aufgaben erhalten ein grünes Häkchen.</p>
 
@@ -582,11 +567,11 @@ const AUS=[
   ['n = 7\nn = n * 2\nn = n - 4\nprint(n)','10','Zuerst 7 * 2 = 14, dann 14 - 4 = 10. Das Etikett n wandert jedes Mal weiter.']
 ];
 const FEH=[
-  ['print("Ich bin " + 15 + " Jahre alt")','TypeError','Text und Zahl lassen sich nicht mit + verbinden. Korrektur: str(15) verwenden oder die Zahl in Anführungszeichen schreiben.','print("Ich bin " + str(15) + " Jahre alt")'],
+  ['print("Ich bin " + 15 + " Jahre alt")','TypeError','Text und Zahl lassen sich nicht mit + verbinden. Korrektur: in print() Kommas verwenden oder die Zahl in Anführungszeichen schreiben.','print("Ich bin", 15, "Jahre alt")'],
   ['2tage = 48\nprint(2tage)','SyntaxError','Variablennamen dürfen nicht mit einer Ziffer beginnen.','zwei_tage = 48\nprint(zwei_tage)'],
   ['preis = 4.50\nprint(Preis)','NameError','Python unterscheidet Gross- und Kleinschreibung. Preis wurde nie erstellt, nur preis.','preis = 4.50\nprint(preis)'],
   ['x = "5"\nprint(x * 2)','kein Fehler','Kein Fehler: Text mal Zahl ist erlaubt. Ausgegeben wird aber 55, nicht 10, weil x Text ist.','x = 5\nprint(x * 2)   # gibt 10 aus'],
-  ['alter = input("Alter? ")\nprint(alter + 1)','TypeError','input() liefert immer Text. Text plus Zahl geht nicht. Zuerst mit int() umwandeln.','alter = int(input("Alter? "))\nprint(alter + 1)']
+  ['alter = "15"\nprint(alter + 1)','TypeError','Wegen der Anführungszeichen enthält alter den Text "15". Text plus Zahl geht nicht. Lassen Sie die Anführungszeichen weg.','alter = 15\nprint(alter + 1)']
 ];
 const FEH_OPT=['SyntaxError','NameError','TypeError','kein Fehler'];
 const OPQ=[
@@ -606,8 +591,8 @@ const SCH=[
    'breite = 7\nhoehe = 4\nflaeche = breite * hoehe\nprint("Die Fläche ist", flaeche)'],
   ['Steckbrief','Legen Sie für sich (oder eine erfundene Person) vier Variablen an: einen Namen (str), ein Alter (int), eine Grösse in Metern (float) und ob die Person ein Haustier hat (bool). Geben Sie alle vier aus und zusätzlich mit <code>type()</code> den Typ jeder Variable.',
    'name = "Noah"\nalter = 15\ngroesse = 1.72\nhat_haustier = True\n\nprint(name, alter, groesse, hat_haustier)\nprint(type(name))\nprint(type(alter))\nprint(type(groesse))\nprint(type(hat_haustier))'],
-  ['Temperatur umrechnen','Fragen Sie mit <code>input()</code> nach einer Temperatur in Grad Celsius. Rechnen Sie sie in Fahrenheit um (Formel: F = C · 1.8 + 32) und geben Sie das Ergebnis in einem Satz aus. Denken Sie an die Umwandlung!',
-   'celsius = float(input("Temperatur in °C: "))\nfahrenheit = celsius * 1.8 + 32\nprint(str(celsius) + " °C sind " + str(fahrenheit) + " °F")']
+  ['Temperatur umrechnen','Speichern Sie eine Temperatur in Grad Celsius in der Variablen <code>celsius</code>. Rechnen Sie sie in Fahrenheit um (Formel: F = C · 1.8 + 32) und geben Sie das Ergebnis in einem Satz aus. Trennen Sie in <code>print()</code> Text und Zahlen mit Kommas.',
+   'celsius = 25\nfahrenheit = celsius * 1.8 + 32\nprint(celsius, "°C sind", fahrenheit, "°F")']
 ];
 
 /* ---------- Fortschritt ---------- */
