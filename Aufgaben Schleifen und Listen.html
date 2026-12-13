@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- Entscheidungen:
   Einsatztyp: Lernmaterial Informatik, für Schüler:innen, Desktop und Handy
-  Inhalt: 10 Aufgaben zu Schleifen und Listen, Niveau steigend (leicht bis mittel), Python 3 (WebTigerPython-kompatibel)
+  Inhalt: 10 Aufgaben zu Schleifen (for i in range, while), ohne Listen; i wird im Körper nie verwendet, gezählt wird mit eigener Variable, Niveau steigend (leicht bis mittel), Python 3 (WebTigerPython-kompatibel)
   Einrückung: Schüler:innen rücken selbst ein (Knöpfe ⇤ ⇥ bzw. Pfeiltasten)
   Ablenker: ab Puzzle 5 falsche Zusatzzeilen
   Rückmeldung: sofort beim Prüfen, Zeilen markiert (Reihenfolge, Einrückung, überflüssig), Hinweis einblendbar, Lösung nach 3 Versuchen
@@ -112,7 +112,7 @@ kbd{font-family:var(--mono);font-size:.85em;border:1px solid var(--line);border-
 <header>
   <div class="top">
     <div>
-      <h1>Aufgaben: Schleifen und Listen</h1>
+      <h1>Aufgaben: Schleifen</h1>
       <p class="lead">Bringen Sie die Code-Zeilen in die richtige Reihenfolge und rücken Sie sie korrekt ein. Ab Puzzle 5 sind auch falsche Zeilen dabei, die Sie im Vorrat lassen müssen.</p>
     </div>
     <div class="var" role="group" aria-label="Design-Variante">
@@ -167,38 +167,41 @@ kbd{font-family:var(--mono);font-size:.85em;border:1px solid var(--line);border-
 {
 const P=[
  {t:"Countdown",d:"Das Programm soll von 5 rückwärts bis 1 zählen und danach einmal «Start!» ausgeben.",o:"5\n4\n3\n2\n1\nStart!",
-  L:[["for i in range(5, 0, -1):",0],["print(i)",1],["print(\"Start!\")",0]],X:[],
-  h:"Welche Zeile soll nur einmal ausgeführt werden? Sie gehört nicht in den Schleifenkörper und wird deshalb nicht eingerückt."},
+  L:[["zahl = 5",0],["for i in range(5):",0],["print(zahl)",1],["zahl = zahl - 1",1],["print(\"Start!\")",0]],X:[],
+  h:"Zuerst wird ausgegeben, danach verkleinert. «Start!» soll nur einmal erscheinen und gehört deshalb nicht in den Schleifenkörper."},
  {t:"Summe von 1 bis 10",d:"Berechnen Sie die Summe aller Zahlen von 1 bis 10 und geben Sie sie aus.",o:"55",
-  L:[["summe = 0",0],["for zahl in range(1, 11):",0],["summe = summe + zahl",1],["print(summe)",0]],X:[],
-  h:"Die Variable summe muss vor der Schleife auf 0 gesetzt werden. Ausgegeben wird erst, wenn alle Zahlen addiert sind."},
- {t:"Einkaufsliste",d:"Geben Sie jeden Artikel der Liste mit einem Strich davor aus und am Schluss die Anzahl Artikel.",o:"- Brot\n- Milch\n- Käse\nAnzahl: 3",
-  L:[["einkauf = [\"Brot\", \"Milch\", \"Käse\"]",0],["for artikel in einkauf:",0],["print(\"-\", artikel)",1],["print(\"Anzahl:\", len(einkauf))",0]],X:[],
-  h:"Mit for artikel in einkauf: erhält artikel nacheinander jedes Element der Liste. len() zählt die Elemente."},
+  L:[["summe = 0",0],["zahl = 1",0],["for i in range(10):",0],["summe = summe + zahl",1],["zahl = zahl + 1",1],["print(summe)",0]],X:[],
+  S:[[0,1]],
+  h:"Beide Startwerte stehen vor der Schleife. In der Schleife wird zuerst die aktuelle Zahl addiert und erst dann die nächste Zahl vorbereitet."},
+ {t:"Sparschwein",d:"Jede Woche kommen 5 Franken ins Sparschwein. Geben Sie nach jeder der 4 Wochen den Stand aus.",o:"Nach Woche 1 sind es 5 Fr.\nNach Woche 2 sind es 10 Fr.\nNach Woche 3 sind es 15 Fr.\nNach Woche 4 sind es 20 Fr.",
+  L:[["betrag = 0",0],["woche = 1",0],["for i in range(4):",0],["betrag = betrag + 5",1],["print(\"Nach Woche\", woche, \"sind es\", betrag, \"Fr.\")",1],["woche = woche + 1",1]],X:[],
+  S:[[0,1]],
+  h:"Der Betrag wird vor der Ausgabe erhöht, die Woche erst danach. Sonst stimmen die Zahlen in der ersten Zeile nicht."},
  {t:"Verdoppeln mit while",d:"Ein Betrag wird verdoppelt, solange er kleiner als 100 ist. Jeder Zwischenstand wird ausgegeben, beginnend bei 1.",o:"1\n2\n4\n8\n16\n32\n64",
   L:[["betrag = 1",0],["while betrag < 100:",0],["print(betrag)",1],["betrag = betrag * 2",1]],X:[],
   h:"Damit auch die 1 ausgegeben wird, muss print vor dem Verdoppeln stehen. Beide Zeilen gehören in die Schleife."},
- {t:"Gerade Zahlen",d:"Geben Sie nur die geraden Zahlen der Liste aus. Achtung: Ab jetzt ist eine falsche Zeile dabei.",o:"8\n12\n6",
-  L:[["zahlen = [3, 8, 12, 5, 6]",0],["for z in zahlen:",0],["if z % 2 == 0:",1],["print(z)",2]],X:["if z % 2 = 0:"],
-  h:"Ein Vergleich braucht ==, ein einfaches = ist eine Zuweisung. print gehört in den if-Block und ist deshalb doppelt eingerückt."},
- {t:"Quadratzahlen sammeln",d:"Bauen Sie eine Liste mit den Quadratzahlen von 1 bis 5 auf und geben Sie die ganze Liste aus.",o:"[1, 4, 9, 16, 25]",
-  L:[["quadrate = []",0],["for i in range(1, 6):",0],["quadrate.append(i * i)",1],["print(quadrate)",0]],X:["for i in range(5):","quadrate = quadrate + i * i"],
-  h:"Mit .append() wird ein Element am Ende der Liste angefügt. range(5) würde bei 0 beginnen und bei 4 aufhören."},
- {t:"Höchstwert suchen",d:"Finden Sie die höchste Temperatur in der Liste, ohne die Funktion max() zu verwenden.",o:"Höchstwert: 21",
-  L:[["temperaturen = [12, 17, 9, 21, 15]",0],["maximum = temperaturen[0]",0],["for t in temperaturen:",0],["if t > maximum:",1],["maximum = t",2],["print(\"Höchstwert:\", maximum)",0]],X:["if t < maximum:","print(\"Höchstwert:\", t)"],
-  h:"Starten Sie mit dem ersten Element als bisherigem Maximum. Nur wenn t grösser ist, wird maximum ersetzt. Ausgegeben wird erst nach der Schleife."},
- {t:"Genügende Noten zählen",d:"Zählen Sie, wie viele Noten genügend sind (4 oder besser).",o:"4 genügende Noten",
-  L:[["noten = [4.5, 3.5, 5, 6, 3, 4]",0],["genuegend = 0",0],["for note in noten:",0],["if note >= 4:",1],["genuegend = genuegend + 1",2],["print(genuegend, \"genügende Noten\")",0]],X:["if note > 4:","genuegend = genuegend + note"],
+ {t:"Gerade Zahlen",d:"Geben Sie die geraden Zahlen von 1 bis 10 aus. Achtung: Ab jetzt ist eine falsche Zeile dabei.",o:"2\n4\n6\n8\n10",
+  L:[["zahl = 1",0],["for i in range(10):",0],["if zahl % 2 == 0:",1],["print(zahl)",2],["zahl = zahl + 1",1]],X:["if zahl % 2 = 0:"],
+  h:"Ein Vergleich braucht ==, ein einfaches = ist eine Zuweisung. Nur print gehört in den if-Block. zahl = zahl + 1 muss in jedem Durchlauf laufen."},
+ {t:"Quadratzahlen",d:"Geben Sie die Quadratzahlen von 1 bis 25 untereinander aus.",o:"1\n4\n9\n16\n25",
+  L:[["zahl = 1",0],["for i in range(5):",0],["print(zahl * zahl)",1],["zahl = zahl + 1",1]],X:["for i in range(4):","print(zahl * 2)"],
+  h:"Es sind 5 Quadratzahlen, also 5 Durchläufe. Eine Quadratzahl ist die Zahl mal sich selbst, nicht mal 2."},
+ {t:"Höchstwert der Folge",d:"Die Zahl 6 wird halbiert, wenn sie gerade ist, sonst mal 3 genommen und um 1 erhöht. Das wiederholt sich, bis 1 erreicht ist. Geben Sie den höchsten Wert aus, der dabei vorkommt.",o:"Höchstwert: 16",
+  L:[["zahl = 6",0],["maximum = zahl",0],["while zahl != 1:",0],["if zahl % 2 == 0:",1],["zahl = zahl // 2",2],["else:",1],["zahl = zahl * 3 + 1",2],["if zahl > maximum:",1],["maximum = zahl",2],["print(\"Höchstwert:\", maximum)",0]],X:["while zahl == 1:","print(\"Höchstwert:\", zahl)"],
+  h:"Die Folge lautet 6, 3, 10, 5, 16, 8, 4, 2, 1. Nach jeder Rechnung wird geprüft, ob der neue Wert grösser ist als das bisherige Maximum. Ausgegeben wird erst nach der Schleife."},
+ {t:"Vielfache von 3 zählen",d:"Zählen Sie, wie viele Zahlen von 1 bis 20 durch 3 teilbar sind.",o:"6 Zahlen sind durch 3 teilbar",
+  L:[["zahl = 1",0],["anzahl = 0",0],["for i in range(20):",0],["if zahl % 3 == 0:",1],["anzahl = anzahl + 1",2],["zahl = zahl + 1",1],["print(anzahl, \"Zahlen sind durch 3 teilbar\")",0]],X:["if zahl / 3 == 0:","anzahl = anzahl + zahl"],
   S:[[0,1]],
-  h:"Eine 4 ist genügend, deshalb braucht es >=. Der Zähler wird jeweils um 1 erhöht, nicht um die Note."},
- {t:"Namen nummerieren",d:"Geben Sie die Namen nummeriert aus. Verwenden Sie dazu die Indizes der Liste.",o:"1 Ana\n2 Ben\n3 Cleo",
-  L:[["namen = [\"Ana\", \"Ben\", \"Cleo\"]",0],["for i in range(len(namen)):",0],["print(i + 1, namen[i])",1]],X:["for i in range(1, len(namen)):","print(i + 1, namen)"],
-  h:"range(len(namen)) liefert die Indizes 0, 1, 2. Mit namen[i] erhalten Sie das Element an der Stelle i, die Nummer ist i + 1."},
- {t:"Kleines Einmaleins",d:"Geben Sie eine Tabelle mit 3 Zeilen und 3 Spalten aus. Jede Zeile wird zuerst als Liste zusammengesetzt und dann ausgegeben.",o:"[1, 2, 3]\n[2, 4, 6]\n[3, 6, 9]",
-  L:[["for zeile in range(1, 4):",0],["reihe = []",1],["for spalte in range(1, 4):",1],["reihe.append(zeile * spalte)",2],["print(reihe)",1]],X:["reihe = 0","for spalte in range(1, zeile):"],
-  h:"Für jede Zeile beginnt reihe wieder als leere Liste, also steht reihe = [] in der äusseren Schleife. print(reihe) kommt erst nach der inneren Schleife, aber noch in der äusseren."}
+  h:"Teilbar heisst: Der Rest mit % ist 0. Der Zähler anzahl steigt um 1, nicht um die Zahl. zahl = zahl + 1 läuft in jedem Durchlauf."},
+ {t:"Bakterien",d:"Eine Bakterie teilt sich jede Stunde. Nach wie vielen Stunden sind es mindestens 1000 Bakterien?",o:"Nach 10 Stunden: 1024",
+  L:[["anzahl = 1",0],["stunde = 0",0],["while anzahl < 1000:",0],["anzahl = anzahl * 2",1],["stunde = stunde + 1",1],["print(\"Nach\", stunde, \"Stunden:\", anzahl)",0]],X:["while anzahl > 1000:","stunde = stunde + 2"],
+  S:[[0,1],[3,4]],
+  h:"Die Schleife läuft, solange es weniger als 1000 sind. In jedem Durchlauf verdoppelt sich die Anzahl und eine Stunde kommt dazu."},
+ {t:"Kleines Einmaleins",d:"Geben Sie alle Rechnungen des Einmaleins von 1 bis 3 aus. Für die innere Schleife wird j verwendet.",o:"1 x 1 = 1\n1 x 2 = 2\n1 x 3 = 3\n2 x 1 = 2\n2 x 2 = 4\n2 x 3 = 6\n3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9",
+  L:[["zeile = 1",0],["for i in range(3):",0],["spalte = 1",1],["for j in range(3):",1],["print(zeile, \"x\", spalte, \"=\", zeile * spalte)",2],["spalte = spalte + 1",2],["zeile = zeile + 1",1]],X:["for j in range(zeile):","zeile = zeile + spalte"],
+  h:"Für jede Zeile beginnt spalte wieder bei 1, also steht spalte = 1 in der äusseren Schleife. zeile = zeile + 1 kommt erst nach der inneren Schleife, aber noch in der äusseren."}
 ];
-const KEY="parsons-schleifen-v1";
+const KEY="parsons-schleifen-v2";
 let store={cur:0,done:{},seen:{},v:"a"};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
