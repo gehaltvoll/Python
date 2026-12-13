@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <!-- Entscheidungen:
   Einsatztyp: Lernmaterial Informatik, Schüler:innen, Selbststudium (ausführlichere Erklärtexte), Desktop und Handy
-  Inhalt: Aufbau einer Funktion, Schritt-Simulation (mit/ohne return umschaltbar, inkl. None und TypeError),
-          Vergleich print/return, was return genau tut, typische Fehler, 6 Übungen «Was gibt der Code aus?»
+  Inhalt: Aufbau einer Funktion, Schritt-Simulation (zwei Aufrufe / Variable ausserhalb mit NameError),
+          Vergleich mit/ohne Parameter, Funktionen kombinieren, typische Fehler, 6 Übungen «Was gibt der Code aus?»
+  Ohne return: Funktionen geben Ergebnisse mit print aus (Wunsch von Patrick, Dezember 2026)
   Konventionen wie Aufgabenseiten: range mit einem Argument, Schleifenvariable im Körper nicht verwendet, Sie-Form
   Rückmeldung: Übungen mit eigener Vorhersage, Lösung mit Begründung einblendbar
   Datenhaltung: keine
@@ -13,7 +14,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Funktionen: def und return</title>
+<title>Funktionen: def und Parameter</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,400;0,600;1,400&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <style>
 /* VOICE: geduldiges Lehrbuch, klar und ermutigend
@@ -142,12 +143,12 @@ th{font-weight:600;background:var(--surface)}
   <div class="wrap">
     <div class="top">
       <div>
-        <h1>Funktionen: def und return</h1>
-        <p class="lead">Wie man eigene Funktionen schreibt, wie Werte hinein- und wieder herauskommen und warum es einen grossen Unterschied macht, ob eine Funktion etwas ausgibt oder zurückgibt.</p>
+        <h1>Funktionen: def und Parameter</h1>
+        <p class="lead">Wie man eigene Funktionen schreibt, wie Werte mit Parametern hineinkommen und was bei einem Aufruf Schritt für Schritt passiert.</p>
       </div>
     </div>
     <nav class="toc" aria-label="Abschnitte">
-      <a href="#aufbau">Aufbau</a><a href="#simulation">Schritt für Schritt</a><a href="#print-return">print oder return</a><a href="#return-genau">Was return tut</a><a href="#fehler">Typische Fehler</a><a href="#uebungen">Übungen</a>
+      <a href="#aufbau">Aufbau</a><a href="#simulation">Schritt für Schritt</a><a href="#parameter">Mit oder ohne Parameter</a><a href="#ablauf">Funktionen kombinieren</a><a href="#fehler">Typische Fehler</a><a href="#uebungen">Übungen</a>
     </nav>
   </div>
 </header>
@@ -155,9 +156,9 @@ th{font-weight:600;background:var(--surface)}
 
 <section id="aufbau">
   <h2><span class="no">1</span>Aufbau einer Funktion</h2>
-  <p>Eine Funktion ist ein benanntes Stück Code, das Sie beliebig oft aufrufen können. Sie bekommt Werte hinein (Parameter), arbeitet damit und kann ein Ergebnis zurückgeben (<code>return</code>). Das folgende Beispiel berechnet die Fläche eines Rechtecks.</p>
+  <p>Eine Funktion ist ein benanntes Stück Code, das Sie beliebig oft aufrufen können. Sie bekommt Werte hinein (Parameter), arbeitet damit und gibt das Ergebnis mit <code>print</code> aus. Das folgende Beispiel berechnet die Fläche eines Rechtecks.</p>
   <div class="anat" id="anat"></div>
-  <div class="out"><b>Ausgabe</b>12</div>
+  <div class="out"><b>Ausgabe</b>Fläche: 12</div>
   <div class="grid2">
     <div class="box"><strong>Parameter</strong>Die Namen in der Klammer bei <code>def</code>, hier <code>breite</code> und <code>hoehe</code>. Sie sind Platzhalter: Welchen Wert sie haben, steht erst beim Aufruf fest.</div>
     <div class="box"><strong>Argumente</strong>Die konkreten Werte beim Aufruf, hier <code>3</code> und <code>4</code>. Sie werden der Reihe nach zugeordnet: 3 landet in <code>breite</code>, 4 in <code>hoehe</code>.</div>
@@ -166,19 +167,18 @@ th{font-weight:600;background:var(--surface)}
 </section>
 
 <section id="simulation">
-  <h2><span class="no">2</span>Schritt für Schritt: mit und ohne return</h2>
-  <p>Die beiden Programme unterscheiden sich nur in einer Zeile: Das erste gibt das Ergebnis mit <code>return</code> zurück, das zweite gibt es mit <code>print</code> aus. Gehen Sie beide Varianten Schritt für Schritt durch und beobachten Sie, welchen Wert <code>zahl</code> am Ende hat.</p>
+  <h2><span class="no">2</span>Schritt für Schritt: was beim Aufruf passiert</h2>
+  <p>Gehen Sie die beiden Programme Schritt für Schritt durch. Im ersten wird die Funktion zweimal aufgerufen. Im zweiten versucht das Hauptprogramm, eine Variable aus der Funktion zu verwenden. Beobachten Sie, wann die Variablen der Funktion entstehen und wann sie wieder verschwinden.</p>
   <div class="sim">
     <div class="tabs" role="tablist" aria-label="Programmvariante">
-      <button type="button" role="tab" data-m="0" aria-selected="true">mit return</button>
-      <button type="button" role="tab" data-m="1" aria-selected="false">ohne return (mit print)</button>
+      <button type="button" role="tab" data-m="0" aria-selected="true">zwei Aufrufe</button>
+      <button type="button" role="tab" data-m="1" aria-selected="false">Variable ausserhalb verwenden</button>
     </div>
     <div class="simgrid">
       <div class="lines" id="simCode" aria-label="Programmcode"></div>
       <div class="panels">
         <div class="pan"><h4>Variablen im Hauptprogramm</h4><div class="vars" id="vG"></div></div>
         <div class="pan fn"><h4>Variablen in der Funktion verdoppeln</h4><div class="vars" id="vL"></div></div>
-        <div class="pan"><h4>Rückgabewert der Funktion</h4><div class="vars ret" id="vR"></div></div>
         <div class="pan term"><h4>Bildschirmausgabe</h4><div class="vars" id="vO"></div></div>
       </div>
     </div>
@@ -192,75 +192,80 @@ th{font-weight:600;background:var(--surface)}
   </div>
 </section>
 
-<section id="print-return">
-  <h2><span class="no">3</span>print oder return?</h2>
-  <p>Beide Funktionen unten «machen» etwas mit 3 · 3. Der Unterschied: <code>print</code> zeigt den Wert auf dem Bildschirm an, <code>return</code> gibt ihn an das Programm zurück.</p>
+<section id="parameter">
+  <h2><span class="no">3</span>Mit oder ohne Parameter?</h2>
+  <p>Beide Funktionen unten geben ein Quadrat aus. Die erste rechnet immer mit derselben Zahl, die zweite mit der Zahl, die Sie beim Aufruf übergeben.</p>
   <div class="vs">
     <div class="t1">
-      <h3>Ohne return: Ausgeben</h3>
-      <div class="code"><pre><code>def quadrat_print(x):
-    print(x * x)
+      <h3>Ohne Parameter: immer gleich</h3>
+      <div class="code"><pre><code>def quadrat_von_drei():
+    print(3 * 3)
 
-a = quadrat_print(3)
-print(a)</code></pre></div>
+quadrat_von_drei()
+quadrat_von_drei()</code></pre></div>
       <div class="out"><b>Ausgabe</b>9
-None</div>
-      <p>Die 9 erscheint auf dem Bildschirm, aber <code>a</code> erhält <code>None</code>. Mit dem Ergebnis kann das Programm nicht weiterarbeiten.</p>
+9</div>
+      <p>Jeder Aufruf macht genau dasselbe. Für das Quadrat von 4 bräuchte es eine neue Funktion.</p>
     </div>
     <div class="t2">
-      <h3>Mit return: Zurückgeben</h3>
+      <h3>Mit Parameter: flexibel</h3>
       <div class="code"><pre><code>def quadrat(x):
-    return x * x
+    print(x * x)
 
-b = quadrat(3)
-print(b)</code></pre></div>
-      <div class="out"><b>Ausgabe</b>9</div>
-      <p>Die Funktion selbst zeigt nichts an. Sie liefert 9 zurück, <code>b</code> speichert den Wert. Ausgegeben wird erst mit <code>print(b)</code>.</p>
+quadrat(3)
+quadrat(4)</code></pre></div>
+      <div class="out"><b>Ausgabe</b>9
+16</div>
+      <p>Der Parameter <code>x</code> erhält bei jedem Aufruf einen anderen Wert. Eine Funktion reicht für alle Zahlen.</p>
     </div>
   </div>
-  <div class="box merke"><strong>Ein Bild dazu</strong>Mit <code>print</code> ruft die Köchin «Die Pizza ist fertig!» durch die Küche. Alle hören es, aber niemand hat die Pizza in der Hand. Mit <code>return</code> reicht sie Ihnen die Pizza über die Theke: Jetzt können Sie damit machen, was Sie wollen, sie essen, einpacken oder weitergeben.</div>
+  <div class="box merke"><strong>Ein Bild dazu</strong>Eine Funktion ist wie ein Rezept. Ohne Parameter steht im Rezept «für 4 Personen», fertig. Mit Parameter steht «für <i>personen</i> Personen»: Erst wer kocht, entscheidet, für wie viele.</div>
   <table class="stack">
-    <thead><tr><th></th><th>print(...)</th><th>return ...</th></tr></thead>
+    <thead><tr><th></th><th>ohne Parameter</th><th>mit Parametern</th></tr></thead>
     <tbody>
-      <tr><td>Wirkung</td><td>Zeigt einen Wert auf dem Bildschirm an</td><td>Gibt einen Wert an die Aufrufstelle zurück</td></tr>
-      <tr><td>Für wen?</td><td>Für den Menschen vor dem Bildschirm</td><td>Für das Programm, das weiterrechnet</td></tr>
-      <tr><td>Weiterrechnen</td><td>Nicht möglich, der Aufruf liefert <code>None</code></td><td>Möglich: speichern, rechnen, vergleichen, weitergeben</td></tr>
-      <tr><td>Funktion endet?</td><td>Nein, es geht mit der nächsten Zeile weiter</td><td>Ja, sofort</td></tr>
+      <tr><td>Kopf</td><td><code>def linie():</code></td><td><code>def linie(laenge):</code></td></tr>
+      <tr><td>Aufruf</td><td><code>linie()</code></td><td><code>linie(10)</code></td></tr>
+      <tr><td>Ergebnis</td><td>Jeder Aufruf macht dasselbe</td><td>Jeder Aufruf kann etwas anderes ausgeben</td></tr>
+      <tr><td>Anzahl Werte</td><td>keine</td><td>so viele, wie Parameter in der Klammer stehen</td></tr>
     </tbody>
   </table>
-  <div class="box ok"><strong>Faustregel</strong>Eine Funktion, die etwas berechnet, sollte das Ergebnis mit <code>return</code> zurückgeben. Ausgegeben wird im Hauptprogramm. So lässt sich die Funktion überall wiederverwenden.</div>
+  <div class="box ok"><strong>Faustregel</strong>Was sich von Aufruf zu Aufruf ändern soll, wird zum Parameter. Was immer gleich bleibt, steht fest im Körper.</div>
 </section>
 
-<section id="return-genau">
-  <h2><span class="no">4</span>Was return genau tut</h2>
+<section id="ablauf">
+  <h2><span class="no">4</span>Funktionen kombinieren</h2>
   <div class="grid2">
     <div>
-      <h3>1. Wert zurückgeben</h3>
-      <p>An der Stelle des Aufrufs steht danach der Rückgabewert. Deshalb kann man einen Aufruf überall einsetzen, wo ein Wert erlaubt ist, sogar in einem anderen Aufruf:</p>
+      <h3>1. Rechnen beim Aufruf</h3>
+      <p>Als Argument darf auch eine Rechnung oder eine Variable stehen. Python rechnet sie zuerst aus und übergibt dann das Ergebnis:</p>
       <div class="code"><pre><code>def doppelt(x):
-    return x * 2
+    print(x * 2)
 
-print(doppelt(5) + 1)
-print(doppelt(doppelt(5)))</code></pre></div>
-      <div class="out"><b>Ausgabe</b>11
-20</div>
+zahl = 5
+doppelt(zahl)
+doppelt(zahl + 1)</code></pre></div>
+      <div class="out"><b>Ausgabe</b>10
+12</div>
     </div>
     <div>
-      <h3>2. Funktion sofort beenden</h3>
-      <p>Sobald <code>return</code> ausgeführt wird, ist die Funktion fertig. Zeilen danach laufen nicht mehr. Das nutzt man bei Bedingungen:</p>
-      <div class="code"><pre><code>def betrag(x):
-    if x &lt; 0:
-        return -x
-    return x
+      <h3>2. Funktion ruft Funktion auf</h3>
+      <p>Im Körper einer Funktion darf eine andere Funktion aufgerufen werden. So lassen sich grössere Aufgaben aus kleinen Teilen zusammenbauen:</p>
+      <div class="code"><pre><code>def linie():
+    print("--------")
 
-print(betrag(-7))
-print(betrag(3))</code></pre></div>
-      <div class="out"><b>Ausgabe</b>7
-3</div>
+def titel(text):
+    linie()
+    print(text)
+    linie()
+
+titel("Menü")</code></pre></div>
+      <div class="out"><b>Ausgabe</b>--------
+Menü
+--------</div>
     </div>
   </div>
-  <h3>3. Ohne return gibt es None</h3>
-  <p>Eine Funktion ohne <code>return</code> gibt trotzdem etwas zurück: den besonderen Wert <code>None</code>, das heisst «nichts». Das ist nicht falsch, wenn die Funktion nur etwas anzeigen soll, zum Beispiel eine Begrüssung. Problematisch wird es erst, wenn man mit dem Ergebnis weiterrechnen will.</p>
+  <h3>3. Funktion in einer Schleife</h3>
+  <p>Ein Aufruf in einer Schleife wird bei jedem Durchgang ausgeführt. Mit einer eigenen Zählervariable übergeben Sie jedes Mal einen anderen Wert, zum Beispiel <code>x = 1</code> und im Block <code>sterne(x)</code> und <code>x = x + 1</code>.</p>
 </section>
 
 <section id="fehler">
@@ -280,7 +285,7 @@ print(betrag(3))</code></pre></div>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const RX=/(#.*$)|("[^"]*"|'[^']*')|\b(def|return|for|in|while|if|elif|else|and|or|not|True|False|None)\b|\b([A-Za-z_]\w*)(?=\()|\b(\d+(?:\.\d+)?)\b/gm;
+const RX=/(#.*$)|("[^"]*"|'[^']*')|\b(def|for|in|while|if|elif|else|and|or|not|True|False|None)\b|\b([A-Za-z_]\w*)(?=\()|\b(\d+(?:\.\d+)?)\b/gm;
 function hl(s){let o="",last=0,m;RX.lastIndex=0;
   while((m=RX.exec(s))){o+=esc(s.slice(last,m.index));const c=m[1]?"cm":m[2]?"st":m[3]?"kw":m[4]?"fn":"nu";o+=`<span class="${c}">${esc(m[0])}</span>`;last=RX.lastIndex}
   return o+esc(s.slice(last))}
@@ -289,39 +294,37 @@ function hl(s){let o="",last=0,m;RX.lastIndex=0;
 const AN=[
  ["def flaeche(breite, hoehe):","Kopf","def, dann der Name der Funktion, in Klammern die Parameter, am Schluss ein Doppelpunkt.","var(--nord10)"],
  ["    resultat = breite * hoehe","Körper","Eingerückt. Läuft erst, wenn die Funktion aufgerufen wird.","var(--nord9)"],
- ["    return resultat","Rückgabe","Gibt den Wert von resultat zurück und beendet die Funktion.","var(--nord14)"],
+ ["    print(\"Fläche:\", resultat)","Ausgabe","Gibt das Ergebnis auf dem Bildschirm aus. Auch diese Zeile gehört zum Körper.","var(--nord13)"],
  ["","","",""],
- ["f = flaeche(3, 4)","Aufruf","Die Argumente 3 und 4 gehen in die Funktion. Der Rückgabewert 12 wird in f gespeichert.","var(--nord15)"],
- ["print(f)","Ausgabe","Erst hier erscheint etwas auf dem Bildschirm.","var(--nord13)"]];
+ ["flaeche(3, 4)","Aufruf","Die Argumente 3 und 4 gehen in die Funktion. Erst jetzt läuft der Körper und es erscheint «Fläche: 12».","var(--nord15)"]];
 $("anat").innerHTML=AN.map(([c,t,d,col])=>`<div class="arow"><pre>${hl(c)||" "}</pre><div style="--c:${col||"transparent"}">${t?`<b>${t}</b>${esc(d)}`:""}</div></div>`).join("");
 
 /* Simulation */
 const SRC=[
- ["def verdoppeln(x):","    ergebnis = x * 2","    return ergebnis","","zahl = verdoppeln(5)","print(zahl + 1)"],
- ["def verdoppeln(x):","    ergebnis = x * 2","    print(ergebnis)","","zahl = verdoppeln(5)","print(zahl + 1)"]];
+ ["def verdoppeln(x):","    ergebnis = x * 2","    print(ergebnis)","","verdoppeln(5)","verdoppeln(7)"],
+ ["def verdoppeln(x):","    ergebnis = x * 2","    print(ergebnis)","","verdoppeln(5)","print(ergebnis)"]];
 const F={verdoppeln:"Funktion"};
 const ST=[
  [{l:1,g:F,n:"Python liest die Definition und merkt sich die Funktion unter dem Namen verdoppeln. Der Körper wird jetzt noch nicht ausgeführt."},
   {l:5,g:F,L:{x:5},nw:"x",n:"Der Aufruf verdoppeln(5) startet die Funktion. Der Parameter x erhält das Argument 5. Das Hauptprogramm wartet hier."},
   {l:2,g:F,L:{x:5,ergebnis:10},nw:"ergebnis",n:"ergebnis = x * 2 wird berechnet: 5 · 2 = 10. Diese Variable existiert nur innerhalb der Funktion."},
-  {l:3,g:F,L:{x:5,ergebnis:10},r:"10",n:"return ergebnis gibt den Wert 10 an die Aufrufstelle zurück und beendet die Funktion sofort."},
-  {l:5,g:{...F,zahl:10},nw:"zahl",r:"10",n:"Der Aufruf verdoppeln(5) wird durch den Rückgabewert ersetzt: zahl = 10. Die Variablen x und ergebnis der Funktion gibt es jetzt nicht mehr."},
-  {l:6,g:{...F,zahl:10},r:"10",o:["11"],n:"print(zahl + 1) rechnet 10 + 1 und zeigt 11 an. Weil die Funktion ihr Ergebnis zurückgegeben hat, kann das Programm damit weiterrechnen. ✓"}],
+  {l:3,g:F,L:{x:5,ergebnis:10},o:["10"],n:"print(ergebnis) zeigt 10 auf dem Bildschirm an. Danach ist der Körper zu Ende, die Funktion ist fertig."},
+  {l:6,g:F,L:{x:7},nw:"x",o:["10"],n:"Zurück im Hauptprogramm folgt der zweite Aufruf verdoppeln(7). Die Funktion startet ganz neu: x erhält jetzt den Wert 7, das alte ergebnis gibt es nicht mehr."},
+  {l:2,g:F,L:{x:7,ergebnis:14},nw:"ergebnis",o:["10"],n:"ergebnis = x * 2 ergibt diesmal 7 · 2 = 14."},
+  {l:3,g:F,L:{x:7,ergebnis:14},o:["10","14"],n:"print(ergebnis) zeigt 14 an. Dieselbe Funktion hat mit einem anderen Argument ein anderes Ergebnis ausgegeben. ✓"}],
  [{l:1,g:F,n:"Python liest die Definition und merkt sich die Funktion unter dem Namen verdoppeln. Der Körper wird jetzt noch nicht ausgeführt."},
   {l:5,g:F,L:{x:5},nw:"x",n:"Der Aufruf verdoppeln(5) startet die Funktion. Der Parameter x erhält das Argument 5."},
   {l:2,g:F,L:{x:5,ergebnis:10},nw:"ergebnis",n:"ergebnis = x * 2 wird berechnet: 5 · 2 = 10."},
-  {l:3,g:F,L:{x:5,ergebnis:10},o:["10"],n:"print(ergebnis) zeigt 10 auf dem Bildschirm an. Der Wert wird damit aber nur angezeigt, nicht zurückgegeben."},
-  {l:3,g:F,L:{x:5,ergebnis:10},o:["10"],r:"None",n:"Die Funktion ist zu Ende, ohne dass ein return vorkam. Python gibt dann automatisch den besonderen Wert None zurück, das heisst «nichts»."},
-  {l:5,g:{...F,zahl:"None"},nw:"zahl",r:"None",o:["10"],n:"zahl erhält den Wert None. Die 10 ist verloren: Sie wurde nur angezeigt und nirgends gespeichert."},
-  {l:6,g:{...F,zahl:"None"},r:"None",o:["10","TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"],bad:1,n:"✗ zahl + 1 bedeutet hier None + 1. Mit «nichts» kann man nicht rechnen, Python bricht mit einem TypeError ab."}]];
+  {l:3,g:F,L:{x:5,ergebnis:10},o:["10"],n:"print(ergebnis) zeigt 10 auf dem Bildschirm an."},
+  {l:5,g:F,o:["10"],n:"Die Funktion ist zu Ende. Ihre Variablen x und ergebnis verschwinden dabei. Im Hauptprogramm gibt es nur die Funktion verdoppeln."},
+  {l:6,g:F,o:["10","NameError: name 'ergebnis' is not defined"],bad:1,n:"✗ print(ergebnis) sucht im Hauptprogramm nach ergebnis. Diese Variable gab es nur innerhalb der Funktion, deshalb bricht Python mit einem NameError ab. Geben Sie Ergebnisse deshalb direkt in der Funktion aus."}]];
 let mode=0,step=0;
 function vars(o,nw){const k=Object.keys(o||{});if(!k.length)return`<span class="none">nicht aktiv</span>`;
   return k.map(n=>`<span class="v${n===nw?" new":""}">${esc(n)} <i>=</i> ${esc(o[n]==="Funktion"?"‹Funktion›":o[n])}</span>`).join("")}
 function sim(){const s=ST[mode][step];
   $("simCode").innerHTML=SRC[mode].map((c,i)=>`<div class="${s.l===i+1?"cur":""}"${s.l===i+1?' aria-current="step"':""}><span class="n">${i+1}</span><span>${hl(c)||" "}</span></div>`).join("");
   $("vG").innerHTML=vars(s.g,s.nw);$("vL").innerHTML=s.L?vars(s.L,s.nw):`<span class="none">${step===0?"noch nicht aufgerufen":"Funktion ist beendet"}</span>`;
-  $("vR").innerHTML=s.r?esc(s.r):`<span class="none">noch keiner</span>`;
-  $("vO").innerHTML=(s.o||[]).map(x=>x.startsWith("TypeError")?`<span class="e">${esc(x)}</span>`:esc(x)).join("\n")||`<span class="none" style="color:var(--nord4)">leer</span>`;
+  $("vO").innerHTML=(s.o||[]).map(x=>x.includes("Error")?`<span class="e">${esc(x)}</span>`:esc(x)).join("\n")||`<span class="none" style="color:var(--nord4)">leer</span>`;
   $("simNote").textContent=s.n;$("simNote").className="note"+(s.bad?" bad":"");
   $("sNo").textContent=`Schritt ${step+1} von ${ST[mode].length}`;$("sPrev").disabled=step===0;$("sNext").disabled=step===ST[mode].length-1}
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{mode=+b.dataset.m;step=0;
@@ -332,25 +335,25 @@ $("simulation").addEventListener("keydown",e=>{if(e.target.closest("textarea"))r
 
 /* Fehler */
 const ER=[
- {t:"print statt return",bad:"def quadrat(x):\n    print(x * x)\n\nflaeche = quadrat(4)\nprint(flaeche * 2)",what:"Die Funktion zeigt 16 an, gibt aber None zurück. flaeche * 2 führt zu einem TypeError.",
-  good:"def quadrat(x):\n    return x * x\n\nflaeche = quadrat(4)\nprint(flaeche * 2)",gout:"32"},
- {t:"Rückgabewert nicht verwendet",bad:"def quadrat(x):\n    return x * x\n\nquadrat(4)",what:"Die Funktion rechnet 16 aus und gibt den Wert zurück. Weil niemand ihn speichert oder ausgibt, geht er verloren: Es erscheint nichts.",
-  good:"def quadrat(x):\n    return x * x\n\nprint(quadrat(4))",gout:"16"},
- {t:"Code nach return",bad:"def quadrat(x):\n    return x * x\n    print(\"Berechnet!\")\n\nprint(quadrat(4))",what:"«Berechnet!» erscheint nie. return beendet die Funktion sofort, die Zeile danach wird nicht mehr erreicht.",
-  good:"def quadrat(x):\n    print(\"Berechnet!\")\n    return x * x\n\nprint(quadrat(4))",gout:"Berechnet!\n16"},
- {t:"return in der Schleife",bad:"def summe_bis(n):\n    summe = 0\n    zahl = 1\n    for i in range(n):\n        summe = summe + zahl\n        zahl = zahl + 1\n        return summe\n\nprint(summe_bis(10))",what:"Ausgabe: 1. Das return ist zu weit eingerückt und steht in der Schleife. Die Funktion endet schon nach dem ersten Durchlauf.",
-  good:"def summe_bis(n):\n    summe = 0\n    zahl = 1\n    for i in range(n):\n        summe = summe + zahl\n        zahl = zahl + 1\n    return summe\n\nprint(summe_bis(10))",gout:"55"}];
+ {t:"Aufruf vergessen",bad:"def quadrat(x):\n    print(x * x)\n\nprint(\"Fertig\")",what:"Die Funktion ist definiert, wird aber nie aufgerufen. Es erscheint nur «Fertig».",
+  good:"def quadrat(x):\n    print(x * x)\n\nquadrat(4)\nprint(\"Fertig\")",gout:"16\nFertig"},
+ {t:"Aufruf vor der Definition",bad:"quadrat(4)\n\ndef quadrat(x):\n    print(x * x)",what:"Python liest von oben nach unten. Beim Aufruf in Zeile 1 kennt es quadrat noch nicht und meldet einen NameError.",
+  good:"def quadrat(x):\n    print(x * x)\n\nquadrat(4)",gout:"16"},
+ {t:"Variable aus der Funktion verwenden",bad:"def quadrat(x):\n    ergebnis = x * x\n\nquadrat(4)\nprint(ergebnis)",what:"ergebnis existiert nur in der Funktion. Im Hauptprogramm gibt es diese Variable nicht: NameError.",
+  good:"def quadrat(x):\n    ergebnis = x * x\n    print(ergebnis)\n\nquadrat(4)",gout:"16"},
+ {t:"print in der Schleife statt danach",bad:"def summe_bis(n):\n    summe = 0\n    zahl = 1\n    for i in range(n):\n        summe = summe + zahl\n        zahl = zahl + 1\n        print(summe)\n\nsumme_bis(4)",what:"Ausgabe: 1, 3, 6, 10 auf vier Zeilen. Das print ist zu weit eingerückt und steht in der Schleife. Es wird bei jedem Durchgang ausgeführt, nicht nur am Schluss.",
+  good:"def summe_bis(n):\n    summe = 0\n    zahl = 1\n    for i in range(n):\n        summe = summe + zahl\n        zahl = zahl + 1\n    print(summe)\n\nsumme_bis(4)",gout:"10"}];
 const codeBox=(c,cap)=>`<div class="code">${cap?`<div class="cap">${cap}</div>`:""}<button class="copy" type="button">Kopieren</button><pre><code>${hl(c)}</code></pre></div>`;
 $("errCards").innerHTML=ER.map(e=>`<article class="card"><h3>${esc(e.t)}</h3>${codeBox(e.bad,"✗ Fehlerhaft")}<div class="box err" style="margin:8px 0"><strong>Was passiert?</strong>${esc(e.what)}</div>${codeBox(e.good,"✓ Richtig")}<div class="out"><b>Ausgabe</b>${esc(e.gout)}</div></article>`).join("");
 
 /* Übungen */
 const EX=[
- {c:"def plus_eins(x):\n    return x + 1\n\nprint(plus_eins(4))",o:"5",w:"plus_eins(4) gibt 5 zurück, print zeigt diesen Wert an."},
- {c:"def plus_eins(x):\n    print(x + 1)\n\nergebnis = plus_eins(4)\nprint(ergebnis)",o:"5\nNone",w:"Die 5 erscheint durch das print in der Funktion. Weil es kein return gibt, erhält ergebnis den Wert None, der dann ebenfalls ausgegeben wird."},
- {c:"def test():\n    print(\"A\")\n    return 1\n    print(\"B\")\n\nwert = test()\nprint(wert)",o:"A\n1",w:"«A» wird ausgegeben, dann beendet return 1 die Funktion. «B» wird nie erreicht. wert erhält 1."},
- {c:"def doppelt(x):\n    return x * 2\n\nprint(doppelt(doppelt(3)))",o:"12",w:"Von innen nach aussen: doppelt(3) gibt 6 zurück, doppelt(6) gibt 12 zurück."},
- {c:"def gruss(name):\n    return \"Hallo \" + name\n\ngruss(\"Mia\")\nprint(\"Fertig\")",o:"Fertig",w:"gruss(\"Mia\") gibt «Hallo Mia» zurück, aber der Wert wird weder gespeichert noch ausgegeben. Es erscheint nur «Fertig»."},
- {c:"def zaehlen(n):\n    anzahl = 0\n    for i in range(n):\n        anzahl = anzahl + 1\n    return anzahl\n\nprint(zaehlen(3) + zaehlen(2))",o:"5",w:"zaehlen(3) gibt 3 zurück, zaehlen(2) gibt 2 zurück. Die beiden Rückgabewerte werden addiert: 3 + 2 = 5."}];
+ {c:"def plus_eins(x):\n    print(x + 1)\n\nplus_eins(4)",o:"5",w:"plus_eins(4) setzt x auf 4 und gibt 4 + 1 = 5 aus."},
+ {c:"def plus_eins(x):\n    print(x + 1)\n\nplus_eins(4)\nplus_eins(10)",o:"5\n11",w:"Jeder Aufruf startet die Funktion neu, einmal mit x = 4, einmal mit x = 10."},
+ {c:"def test():\n    print(\"A\")\n    print(\"B\")\n\nprint(\"Start\")\ntest()\nprint(\"Ende\")",o:"Start\nA\nB\nEnde",w:"Die Definition gibt nichts aus. «Start» erscheint zuerst, dann läuft beim Aufruf der Körper mit «A» und «B», danach geht es mit «Ende» weiter."},
+ {c:"def doppelt(x):\n    print(x * 2)\n\nzahl = 3\ndoppelt(zahl + 1)",o:"8",w:"Zuerst wird zahl + 1 = 4 berechnet. Dieser Wert wird an x übergeben, also erscheint 4 · 2 = 8."},
+ {c:"def gruss(name):\n    print(\"Hallo \" + name)\n\ndef zweimal(name):\n    gruss(name)\n    gruss(name)\n\nzweimal(\"Mia\")\nprint(\"Fertig\")",o:"Hallo Mia\nHallo Mia\nFertig",w:"zweimal(\"Mia\") ruft gruss zweimal auf. Danach geht es im Hauptprogramm mit «Fertig» weiter."},
+ {c:"def zaehlen(n):\n    anzahl = 0\n    for i in range(n):\n        anzahl = anzahl + 1\n    print(anzahl)\n\nzaehlen(3)\nzaehlen(2)",o:"3\n2",w:"Die Schleife läuft n-mal und erhöht anzahl jedes Mal um 1. Bei jedem Aufruf beginnt anzahl wieder bei 0, deshalb erscheinen 3 und 2."}];
 $("exCards").innerHTML=EX.map((e,i)=>`<article class="card"><h3>Übung ${i+1}</h3>${codeBox(e.c)}<div class="pred"><label for="p${i}">Ihre Vorhersage</label><textarea id="p${i}" spellcheck="false"></textarea></div>
  <div class="ctrl"><button class="btn pri" type="button" data-sol="${i}" aria-expanded="false" aria-controls="s${i}">Lösung zeigen</button></div>
  <div class="sol" id="s${i}" hidden><div class="out"><b>Ausgabe</b>${esc(e.o)}</div><div class="box ok" style="margin:8px 0 0"><strong>Begründung</strong>${esc(e.w)}</div></div></article>`).join("");
@@ -358,7 +361,7 @@ $("exCards").addEventListener("click",e=>{const b=e.target.closest("[data-sol]")
   b.setAttribute("aria-expanded",!s.hidden);b.textContent=s.hidden?"Lösung zeigen":"Lösung ausblenden"});
 
 /* statische Codeblöcke einfärben, Kopierknöpfe */
-document.querySelectorAll("#print-return pre code,#return-genau pre code").forEach(c=>{c.innerHTML=hl(c.textContent);
+document.querySelectorAll("#parameter pre code,#ablauf pre code").forEach(c=>{c.innerHTML=hl(c.textContent);
   const b=document.createElement("button");b.className="copy";b.type="button";b.textContent="Kopieren";c.closest(".code").prepend(b)});
 document.addEventListener("click",async e=>{const b=e.target.closest(".copy");if(!b)return;
   try{await navigator.clipboard.writeText(b.parentElement.querySelector("pre").textContent);b.textContent="Kopiert ✓"}catch(err){b.textContent="Nicht möglich"}
