@@ -1,0 +1,23 @@
+/* Gemeinsames Terminal-Design für alle Seiten (Nord Polar Night, nur dunkel).
+   Wird nach den Seitenstilen geladen. Farben und Schriften:
+   Hintergrund #2E3440 · Fläche #3B4252 · Fläche 2 #434C5E · Linie #4C566A
+   Text #ECEFF4 · gedämpft #D8DEE9 · Akzent #88C0D0
+   blau hell #9AB4D3 · Knopf #4C6A92 · grün #A3BE8C · amber #EBCB8B · rot #BF616A · violett #C8A8C2
+   Text: Open Sans · Titel, Labels und Code: Google Sans Code */
+:root{
+  color-scheme:dark;
+  --t-bg:#2E3440;--t-surface:#3B4252;--t-surface-2:#434C5E;--t-line:#4C566A;
+  --t-text:#ECEFF4;--t-muted:#D8DEE9;--t-accent:#88C0D0;--t-blue:#9AB4D3;
+  --t-ok:#A3BE8C;--t-warn:#EBCB8B;--t-err:#BF616A;--t-special:#C8A8C2;
+  --t-font:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --t-mono:"Google Sans Code",ui-monospace,"Cascadia Code",Consolas,"SF Mono",monospace;
+  }
+/* hohe Spezifität, damit die Anpassung auch Seitenvarianten übersteuert */
+:root:root:root:root{
+  /* Nord leicht angepasst, damit Syntaxfarben und Knöpfe auf dunklem Grund genug Kontrast haben (WCAG AA) */
+  --nord9:#9AB4D3;--nord15:#C8A8C2;--nord10:#4C6A92;
+}
+html{background:var(--t-bg)}
+h1,h2,h3{font-family:var(--t-mono);letter-spacing:-.01em}
+h1:not(.hero)::before{content:"$ ";color:var(--t-ok);font-weight:400}
+::selection{background:rgba(136,192,208,.35);color:var(--t-text)}

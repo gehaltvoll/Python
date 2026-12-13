@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html data-theme="dark"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!-- Entscheidungen:
 Einsatztyp: Lernmaterial Informatik für Schüler:innen (Einstieg), Gerät gemischt
 Thema: Flussdiagramme (Programmablaufplan nach DIN 66001 / ISO 5807) für Python: Symbole, Regeln, Sequenz, if/elif/else, while, for
@@ -11,7 +11,7 @@ Farben: Nord-Palette, Symboltypen farblich unterschieden (zusätzlich immer Form
 -->
 <title>Python im Flussdiagramm</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<script>try{var v=localStorage.getItem("fd-variant");document.documentElement.setAttribute("data-variant",v==="b"?"b":"a")}catch(e){document.documentElement.setAttribute("data-variant","a")}document.documentElement.lang="de-CH";</script>
+<script>document.documentElement.setAttribute("data-variant","b");document.documentElement.lang="de-CH";</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,400;0,600;1,400&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <style>
 /* Layout: Kopfleiste, Einstiegsband mit Simulator, dann nummerierte Lernabschnitte in einer 960px-Spalte */
@@ -215,16 +215,13 @@ details.ex .dg-panel{margin-top:.8rem}
 footer{color:var(--muted);font-size:.88rem;padding-block:2rem 3rem;border-top:1px solid var(--surface-2)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="terminal.css">
 
 <header class="topbar">
   <div class="wrap">
     <div class="brand">
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="7" y="1" width="12" height="6" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 7v3" stroke="currentColor" stroke-width="1.6"/><path d="M13 10l6 5-6 5-6-5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 20v4" stroke="currentColor" stroke-width="1.6"/></svg>
       Python im Flussdiagramm
-    </div>
-    <div class="seg" role="group" aria-label="Design-Variante">
-      <button type="button" data-set-variant="a" aria-pressed="true">Variante A</button>
-      <button type="button" data-set-variant="b" aria-pressed="false">Variante B</button>
     </div>
   </div>
 </header>
@@ -816,11 +813,6 @@ else:
     box.appendChild(d);
   });
 
-  /* ---------- Variante ---------- */
-  const vBtns=document.querySelectorAll("[data-set-variant]");
-  function setVariant(v){root.setAttribute("data-variant",v);vBtns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.setVariant===v)));store.set("fd-variant",v)}
-  vBtns.forEach(b=>b.addEventListener("click",()=>setVariant(b.dataset.setVariant)));
-  setVariant(root.getAttribute("data-variant")==="b"?"b":"a");
 })();
 </script>
 
