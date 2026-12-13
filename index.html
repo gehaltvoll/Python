@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,8 +28,7 @@
     --tag-kurs: #8a5d82;
     --tag-ueben: #4f6b3a;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
+  :root {
       --bg: var(--nord0);
       --surface: var(--nord1);
       --line: var(--nord2);
@@ -39,7 +38,6 @@
       --accent-wash: rgba(136,192,208,.10);
       --tag-kurs: var(--nord15);
       --tag-ueben: var(--nord14);
-    }
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -112,6 +110,7 @@
 
   footer { margin-top: 48px; color: var(--muted); font-size: .85rem; }
 </style>
+<link rel="stylesheet" href="terminal.css">
 </head>
 <body>
 <main>
