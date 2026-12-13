@@ -232,7 +232,7 @@ footer{color:var(--muted);font-size:.88rem;padding-block:2rem 3rem;border-top:1p
 <div class="hero" id="start">
   <div class="wrap">
     <h1>Erst zeichnen, dann programmieren</h1>
-    <p class="lead">Ein Flussdiagramm, auch Programmablaufplan (PAP) genannt, zeigt mit wenigen genormten Symbolen, in welcher Reihenfolge ein Programm arbeitet und wo es sich entscheidet. Gib eine Note ein und klick dich mit «Weiter» durch: Diagramm und Python-Code laufen im Gleichschritt.</p>
+    <p class="lead">Ein Flussdiagramm, auch Programmablaufplan (PAP) genannt, zeigt mit wenigen genormten Symbolen, in welcher Reihenfolge ein Programm arbeitet und wo es sich entscheidet. Wähl eine Note und klick dich mit «Weiter» durch: Diagramm und Python-Code laufen im Gleichschritt.</p>
     <div class="lab" data-ex="note"></div>
   </div>
 </div>
@@ -258,7 +258,7 @@ footer{color:var(--muted);font-size:.88rem;padding-block:2rem 3rem;border-top:1p
   </ul>
   <div class="note merke">
     <strong>Merke</strong>
-    <p>Ein Flussdiagramm ist sprachunabhängig. Es beschreibt den <em>Ablauf</em>, nicht die genaue Python-Schreibweise. Deshalb steht im Parallelogramm «Eingabe: note» und nicht <code>float(input("Note: "))</code>.</p>
+    <p>Ein Flussdiagramm ist sprachunabhängig. Es beschreibt den <em>Ablauf</em>, nicht die genaue Python-Schreibweise. Deshalb steht im Parallelogramm «Ausgabe: "Bestanden"» und nicht <code>print("Bestanden")</code>.</p>
   </div>
 </section>
 
@@ -285,7 +285,7 @@ footer{color:var(--muted);font-size:.88rem;padding-block:2rem 3rem;border-top:1p
   <div class="lab" data-ex="while"></div>
 
   <h3>for-Schleife: Zahlen aufsummieren</h3>
-  <p>Eine <code>for</code>-Schleife versteckt drei Dinge in einer Zeile: den Startwert des Zählers, die Bedingung und das Hochzählen. Im Flussdiagramm muss alles davon sichtbar werden. Deshalb gehören hier drei Symbole zur <code>for</code>-Zeile.</p>
+  <p>Eine <code>for</code>-Schleife versteckt drei Dinge in einer Zeile: den Startwert des Zählers, die Bedingung und das Hochzählen. Im Flussdiagramm muss alles davon sichtbar werden. Deshalb gehören hier drei Symbole zur <code>for</code>-Zeile. Den Zähler <code>i</code> verwenden wir im Schleifenkörper nie. Gezählt wird mit einer eigenen Variable, hier <code>zahl</code>.</p>
   <div class="lab" data-ex="for"></div>
   <div class="note achtung">
     <strong>Schleifensymbol der Norm</strong>
@@ -308,7 +308,7 @@ footer{color:var(--muted);font-size:.88rem;padding-block:2rem 3rem;border-top:1p
     <h3>Übung 1: Vom Code zum Diagramm</h3>
     <p>Im Kino zahlen Personen unter 16 Jahren CHF 12, alle anderen CHF 18. Zeichne das Flussdiagramm zu diesem Programm.</p>
     <div class="code"><pre data-code>
-alter = int(input("Alter: "))
+alter = 14
 if alter &lt; 16:
     preis = 12
 else:
@@ -317,21 +317,21 @@ print("Preis:", preis, "CHF")
 </pre></div>
     <details class="ex"><summary>Lösung anzeigen</summary>
       <div class="dg-panel task-dg"><div class="dg-scroll" data-dg="kino"></div></div>
-      <p>Die Zuweisungen <code>preis = 12</code> und <code>preis = 18</code> sind Rechtecke, weil sie weder etwas einlesen noch ausgeben.</p>
+      <p>Die Zuweisungen <code>alter = 14</code>, <code>preis = 12</code> und <code>preis = 18</code> sind Rechtecke, weil sie nichts ausgeben.</p>
     </details>
   </div>
 
   <div class="task">
     <h3>Übung 2: Vom Diagramm zum Code</h3>
-    <p>Schreib das Python-Programm zu diesem Ratespiel.</p>
+    <p>Schreib das Python-Programm zu diesem Ratespiel. Der Computer rät selbst und probiert nur ungerade Zahlen.</p>
     <div class="dg-panel task-dg"><div class="dg-scroll" data-dg="raten"></div></div>
     <details class="ex"><summary>Lösung anzeigen</summary>
       <div class="code"><pre data-code>
 geheim = 7
-tipp = int(input("Tipp: "))
+tipp = 1
 while tipp != geheim:
-    print("Falsch")
-    tipp = int(input("Tipp: "))
+    print(tipp, "ist falsch")
+    tipp = tipp + 2
 print("Richtig!")
 </pre></div>
       <p>Der Rückpfeil zeigt die Schleife. Die Raute oben an der Schleife wird zu <code>while</code>, nicht zu <code>if</code>.</p>
@@ -340,18 +340,18 @@ print("Richtig!")
 
   <div class="task">
     <h3>Übung 3: Fehler finden</h3>
-    <p>Dieses Diagramm soll eine Zahl einlesen und «positiv» ausgeben, wenn sie grösser als 0 ist. Es enthält drei Fehler. Finde sie.</p>
+    <p>Dieses Diagramm soll für die gespeicherte Zahl «positiv» ausgeben, wenn sie grösser als 0 ist. Es enthält drei Fehler. Finde sie.</p>
     <div class="dg-panel task-dg"><div class="dg-scroll" data-dg="fehler"></div></div>
     <details class="ex"><summary>Lösung anzeigen</summary>
       <ul>
-        <li><strong>Falsches Symbol:</strong> Das Einlesen ist eine Eingabe und gehört in ein Parallelogramm, nicht in ein Rechteck.</li>
+        <li><strong>Falsches Symbol:</strong> Die Ausgabe gehört in ein Parallelogramm, nicht in ein Rechteck.</li>
         <li><strong>Nein-Ausgang fehlt:</strong> Jede Raute braucht zwei beschriftete Ausgänge.</li>
         <li><strong>Ende fehlt:</strong> Alle Wege müssen beim Ende-Symbol ankommen.</li>
       </ul>
       <div class="solgrid">
         <div class="dg-panel"><div class="dg-scroll" data-dg="fehlerOk"></div></div>
         <div class="code"><pre data-code>
-zahl = int(input("Zahl: "))
+zahl = 5
 if zahl &gt; 0:
     print("positiv")
 </pre></div>
@@ -360,20 +360,21 @@ if zahl &gt; 0:
   </div>
 
   <div class="task">
-    <h3>Übung 4 (Zusatz): Passwort mit drei Versuchen</h3>
-    <p>Ein Programm fragt nach einem Passwort. Wer «sesam» eingibt, wird begrüsst. Nach drei falschen Versuchen ist Schluss und es erscheint «Gesperrt». Zeichne zuerst das Flussdiagramm, schreib dann den Code.</p>
+    <h3>Übung 4 (Zusatz): Würfeln mit drei Versuchen</h3>
+    <p>Ein Programm würfelt, bis eine 6 kommt, aber höchstens dreimal. Kommt eine 6, erscheint «Gewonnen», sonst «Verloren». Zeichne zuerst das Flussdiagramm, schreib dann den Code.</p>
     <details class="ex"><summary>Lösung anzeigen</summary>
       <div class="dg-panel"><div class="dg-scroll" data-dg="pw"></div></div>
       <div class="code"><pre data-code>
+from random import randint
 versuche = 0
-pw = ""
-while pw != "sesam" and versuche &lt; 3:
-    pw = input("Passwort: ")
+wurf = 0
+while wurf != 6 and versuche &lt; 3:
+    wurf = randint(1, 6)
     versuche = versuche + 1
-if pw == "sesam":
-    print("Willkommen")
+if wurf == 6:
+    print("Gewonnen")
 else:
-    print("Gesperrt")
+    print("Verloren")
 </pre></div>
       <p>Nach der Schleife muss das Programm nochmals fragen, <em>warum</em> sie aufgehört hat. Deshalb folgt auf die erste Raute eine zweite.</p>
     </details>
@@ -391,7 +392,7 @@ else:
   const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
   /* ---------- Syntax-Hervorhebung ---------- */
-  const KW=new Set(["if","elif","else","and","or","not","True","False","None","in","is","def","return","for","while"]);
+  const KW=new Set(["if","elif","else","and","or","not","True","False","None","in","is","def","for","while"]);
   function hl(src){
     const re=/(#.*$)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)|(\s+)|(.)/gm;
     let out="",m;
@@ -488,7 +489,7 @@ else:
   const D={
     note:{W:450,H:490,nodes:[
       {id:"s",type:"term",x:225,y:36,t:"Start"},
-      {id:"in",type:"io",x:225,y:108,t:"Eingabe: note"},
+      {id:"in",type:"op",x:225,y:108,t:"note = 4.5"},
       {id:"d",type:"dec",x:225,y:196,t:"note >= 4"},
       {id:"a",type:"io",x:105,y:290,h:52,t:'Ausgabe:\n"Bestanden"'},
       {id:"b",type:"io",x:345,y:290,w:196,h:52,t:'Ausgabe:\n"Nicht bestanden"'},
@@ -498,15 +499,15 @@ else:
         {from:"a",to:"out",my:335},{from:"b",to:"out",my:335},{from:"out",to:"e"}]},
     seq:{W:400,H:460,nodes:[
       {id:"s",type:"term",x:200,y:36,t:"Start"},
-      {id:"in1",type:"io",x:200,y:110,t:"Eingabe: breite"},
-      {id:"in2",type:"io",x:200,y:186,t:"Eingabe: hoehe"},
+      {id:"in1",type:"op",x:200,y:110,t:"breite = 4.0"},
+      {id:"in2",type:"op",x:200,y:186,t:"hoehe = 3.0"},
       {id:"op",type:"op",x:200,y:264,h:52,t:"flaeche =\nbreite * hoehe"},
       {id:"out",type:"io",x:200,y:344,w:210,t:"Ausgabe: flaeche"},
       {id:"e",type:"term",x:200,y:424,t:"Ende"}],
       edges:[{from:"s",to:"in1"},{from:"in1",to:"in2"},{from:"in2",to:"op"},{from:"op",to:"out"},{from:"out",to:"e"}]},
     elif:{W:680,H:450,nodes:[
       {id:"s",type:"term",x:115,y:36,t:"Start"},
-      {id:"in",type:"io",x:115,y:108,t:"Eingabe: temp"},
+      {id:"in",type:"op",x:115,y:108,t:"temp = 10"},
       {id:"d1",type:"dec",x:115,y:200,t:"temp < 5"},
       {id:"o1",type:"io",x:115,y:300,h:52,t:'Ausgabe:\n"Winterjacke"'},
       {id:"d2",type:"dec",x:345,y:200,t:"temp < 18"},
@@ -518,7 +519,7 @@ else:
         {from:"o1",to:"e",my:361},{from:"o2",to:"e",my:361},{from:"o3",to:"e",my:361}]},
     while:{W:520,H:440,nodes:[
       {id:"s",type:"term",x:180,y:36,t:"Start"},
-      {id:"in",type:"io",x:180,y:108,t:"Eingabe: n"},
+      {id:"in",type:"op",x:180,y:108,t:"n = 3"},
       {id:"d",type:"dec",x:180,y:210,t:"n > 0"},
       {id:"p",type:"io",x:180,y:300,t:"Ausgabe: n"},
       {id:"op",type:"op",x:180,y:376,t:"n = n - 1"},
@@ -527,23 +528,24 @@ else:
       edges:[{from:"s",to:"in"},{from:"in",to:"d"},{from:"d",to:"p",label:"Ja"},{from:"p",to:"op"},
         {from:"op",fs:"l",via:[[30,376],[30,150]],toPt:[180,150]},
         {from:"d",to:"out",fs:"r",label:"Nein"},{from:"out",to:"e"}]},
-    for:{W:550,H:540,nodes:[
+    for:{W:560,H:620,nodes:[
       {id:"s",type:"term",x:200,y:36,t:"Start"},
-      {id:"in",type:"io",x:200,y:104,t:"Eingabe: n"},
-      {id:"op1",type:"op",x:200,y:172,t:"summe = 0"},
-      {id:"op2",type:"op",x:200,y:240,t:"i = 1"},
-      {id:"d",type:"dec",x:200,y:330,t:"i <= n"},
-      {id:"op3",type:"op",x:200,y:420,w:210,t:"summe = summe + i"},
-      {id:"op4",type:"op",x:200,y:492,t:"i = i + 1"},
-      {id:"out",type:"io",x:430,y:420,t:"Ausgabe: summe"},
-      {id:"e",type:"term",x:430,y:500,t:"Ende"}],
+      {id:"in",type:"op",x:200,y:104,t:"n = 3"},
+      {id:"op1",type:"op",x:200,y:176,h:52,t:"summe = 0\nzahl = 1"},
+      {id:"op2",type:"op",x:200,y:248,t:"i = 0"},
+      {id:"d",type:"dec",x:200,y:338,t:"i < n"},
+      {id:"op3",type:"op",x:200,y:428,w:220,t:"summe = summe + zahl"},
+      {id:"op5",type:"op",x:200,y:500,t:"zahl = zahl + 1"},
+      {id:"op4",type:"op",x:200,y:572,t:"i = i + 1"},
+      {id:"out",type:"io",x:440,y:428,t:"Ausgabe: summe"},
+      {id:"e",type:"term",x:440,y:508,t:"Ende"}],
       edges:[{from:"s",to:"in"},{from:"in",to:"op1"},{from:"op1",to:"op2"},{from:"op2",to:"d"},
-        {from:"d",to:"op3",label:"Ja"},{from:"op3",to:"op4"},
-        {from:"op4",fs:"l",via:[[40,492],[40,277]],toPt:[200,277]},
+        {from:"d",to:"op3",label:"Ja"},{from:"op3",to:"op5"},{from:"op5",to:"op4"},
+        {from:"op4",fs:"l",via:[[40,572],[40,285]],toPt:[200,285]},
         {from:"d",to:"out",fs:"r",label:"Nein"},{from:"out",to:"e"}]},
     kino:{W:450,H:490,nodes:[
       {id:"s",type:"term",x:225,y:36,t:"Start"},
-      {id:"in",type:"io",x:225,y:108,t:"Eingabe: alter"},
+      {id:"in",type:"op",x:225,y:108,t:"alter = 14"},
       {id:"d",type:"dec",x:225,y:196,t:"alter < 16"},
       {id:"a",type:"op",x:105,y:290,t:"preis = 12"},
       {id:"b",type:"op",x:345,y:290,t:"preis = 18"},
@@ -554,10 +556,10 @@ else:
     raten:{W:520,H:510,nodes:[
       {id:"s",type:"term",x:190,y:36,t:"Start"},
       {id:"op",type:"op",x:190,y:106,t:"geheim = 7"},
-      {id:"in",type:"io",x:190,y:176,t:"Eingabe: tipp"},
+      {id:"in",type:"op",x:190,y:176,t:"tipp = 1"},
       {id:"d",type:"dec",x:190,y:290,w:190,t:"tipp != geheim"},
-      {id:"p",type:"io",x:190,y:382,w:200,t:'Ausgabe: "Falsch"'},
-      {id:"in2",type:"io",x:190,y:456,t:"Eingabe: tipp"},
+      {id:"p",type:"io",x:190,y:382,w:240,h:52,t:'Ausgabe:\ntipp, "ist falsch"'},
+      {id:"in2",type:"op",x:190,y:456,t:"tipp = tipp + 2"},
       {id:"out",type:"io",x:420,y:382,w:180,h:52,t:'Ausgabe:\n"Richtig!"'},
       {id:"e",type:"term",x:420,y:470,t:"Ende"}],
       edges:[{from:"s",to:"op"},{from:"op",to:"in"},{from:"in",to:"d"},{from:"d",to:"p",label:"Ja"},{from:"p",to:"in2"},
@@ -565,13 +567,13 @@ else:
         {from:"d",to:"out",fs:"r",label:"Nein"},{from:"out",to:"e"}]},
     fehler:{W:400,H:360,nodes:[
       {id:"s",type:"term",x:200,y:36,t:"Start"},
-      {id:"op",type:"op",x:200,y:116,w:190,t:"zahl = input()"},
+      {id:"op",type:"op",x:200,y:116,w:190,t:"zahl = 5"},
       {id:"d",type:"dec",x:200,y:215,t:"zahl > 0"},
-      {id:"p",type:"io",x:200,y:316,h:52,t:'Ausgabe:\n"positiv"'}],
+      {id:"p",type:"op",x:200,y:316,h:52,t:'Ausgabe:\n"positiv"'}],
       edges:[{from:"s",to:"op"},{from:"op",to:"d"},{from:"d",to:"p",label:"Ja"}]},
     fehlerOk:{W:400,H:440,nodes:[
       {id:"s",type:"term",x:180,y:36,t:"Start"},
-      {id:"in",type:"io",x:180,y:108,t:"Eingabe: zahl"},
+      {id:"in",type:"op",x:180,y:108,t:"zahl = 5"},
       {id:"d",type:"dec",x:180,y:200,t:"zahl > 0"},
       {id:"p",type:"io",x:180,y:300,h:52,t:'Ausgabe:\n"positiv"'},
       {id:"e",type:"term",x:180,y:400,t:"Ende"}],
@@ -579,13 +581,13 @@ else:
         {from:"d",fs:"r",via:[[340,200],[340,400]],to:"e",ts:"r",label:"Nein"}]},
     pw:{W:780,H:600,nodes:[
       {id:"s",type:"term",x:200,y:36,t:"Start"},
-      {id:"op",type:"op",x:200,y:116,h:52,t:'versuche = 0\npw = ""'},
-      {id:"d1",type:"dec",x:200,y:240,w:260,h:100,t:'pw != "sesam"\nand versuche < 3'},
-      {id:"in",type:"io",x:200,y:350,t:"Eingabe: pw"},
+      {id:"op",type:"op",x:200,y:116,h:52,t:'versuche = 0\nwurf = 0'},
+      {id:"d1",type:"dec",x:200,y:240,w:260,h:100,t:'wurf != 6\nand versuche < 3'},
+      {id:"in",type:"op",x:200,y:350,t:"wurf = randint(1, 6)"},
       {id:"op2",type:"op",x:200,y:430,h:52,t:"versuche =\nversuche + 1"},
-      {id:"d2",type:"dec",x:480,y:350,w:180,t:'pw == "sesam"'},
-      {id:"o1",type:"io",x:480,y:456,h:52,t:'Ausgabe:\n"Willkommen"'},
-      {id:"o2",type:"io",x:680,y:456,w:180,h:52,t:'Ausgabe:\n"Gesperrt"'},
+      {id:"d2",type:"dec",x:480,y:350,w:180,t:'wurf == 6'},
+      {id:"o1",type:"io",x:480,y:456,h:52,t:'Ausgabe:\n"Gewonnen"'},
+      {id:"o2",type:"io",x:680,y:456,w:180,h:52,t:'Ausgabe:\n"Verloren"'},
       {id:"e",type:"term",x:480,y:560,t:"Ende"}],
       edges:[{from:"s",to:"op"},{from:"op",to:"d1"},{from:"d1",to:"in",label:"Ja"},{from:"in",to:"op2"},
         {from:"op2",fs:"l",via:[[40,430],[40,166]],toPt:[200,166]},
@@ -607,13 +609,14 @@ else:
   /* ---------- Beispiele mit Ablauf ---------- */
   const EX={
     note:{dia:D.note,title:"Flussdiagramm Notenauswertung",
-      code:['note = float(input("Note: "))','if note >= 4:','    print("Bestanden")','else:','    print("Nicht bestanden")','print("Ende der Auswertung")'],
+      code:['note = 4.5','if note >= 4:','    print("Bestanden")','else:','    print("Nicht bestanden")','print("Ende der Auswertung")'],
       inputs:[{id:"note",label:"Note",min:1,max:6,step:.5,val:4.5}],hint:"Schweizer Noten: ab 4 genügend.",
+      assign:[["in",0,v=>"note = "+F(v.note)]],
       run({note}){
         const t=tracer();
         t.push("s",null,"Jedes Flussdiagramm beginnt mit genau einem <strong>Start</strong>-Symbol.");
         t.v.note=F(note);
-        t.push("in",0,`Das <strong>Parallelogramm</strong> steht für Ein- und Ausgabe. Python liest mit <code>input()</code> die Note ein und speichert <code>${t.v.note}</code> in der Variable <code>note</code>.`,"Note: "+note);
+        t.push("in",0,`Die Zuweisung <code>note = ${t.v.note}</code> ist eine Operation, also ein <strong>Rechteck</strong>. Die Note wird in der Variable <code>note</code> gespeichert. Oben können Sie eine andere Note wählen.`);
         const c=note>=4;
         t.push("d",1,`Die <strong>Raute</strong> stellt eine Ja/Nein-Frage: Ist <code>${t.v.note} >= 4</code>? Antwort: <strong>${c?"Ja (True)":"Nein (False)"}</strong>. Das Programm folgt dem Pfeil «${c?"Ja":"Nein"}».`);
         if(c)t.push("a",2,"Im Ja-Zweig wird «Bestanden» ausgegeben. Der Nein-Zweig wird übersprungen.","Bestanden");
@@ -623,13 +626,14 @@ else:
         return t.S;
       }},
     seq:{dia:D.seq,title:"Flussdiagramm Rechteckfläche",
-      code:['breite = float(input("Breite in cm: "))','hoehe = float(input("Höhe in cm: "))','flaeche = breite * hoehe','print("Fläche:", flaeche, "cm²")'],
+      code:['breite = 4.0','hoehe = 3.0','flaeche = breite * hoehe','print("Fläche:", flaeche, "cm²")'],
       inputs:[{id:"breite",label:"Breite",min:.5,max:50,step:.5,val:4},{id:"hoehe",label:"Höhe",min:.5,max:50,step:.5,val:3}],
+      assign:[["in1",0,v=>"breite = "+F(v.breite)],["in2",1,v=>"hoehe = "+F(v.hoehe)]],
       run({breite,hoehe}){
         const t=tracer();
         t.push("s",null,"Das Programm startet.");
-        t.v.breite=F(breite);t.push("in1",0,"Erste Eingabe: Die Breite wird eingelesen. Eingaben sind Parallelogramme.","Breite in cm: "+breite);
-        t.v.hoehe=F(hoehe);t.push("in2",1,"Zweite Eingabe: die Höhe.","Höhe in cm: "+hoehe);
+        t.v.breite=F(breite);t.push("in1",0,"Die Breite wird in einer Variable gespeichert. Eine Zuweisung ist ein Rechteck.");
+        t.v.hoehe=F(hoehe);t.push("in2",1,"Dasselbe für die Höhe.");
         const f=breite*hoehe;t.v.flaeche=F(f);
         t.push("op",2,`Eine Berechnung mit Zuweisung ist ein <strong>Rechteck</strong>. <code>${t.v.breite} * ${t.v.hoehe}</code> ergibt <code>${t.v.flaeche}</code>.`);
         t.push("out",3,"Die Ausgabe ist wieder ein Parallelogramm.","Fläche: "+F(f)+" cm²");
@@ -637,12 +641,13 @@ else:
         return t.S;
       }},
     elif:{dia:D.elif,title:"Flussdiagramm Kleiderwahl nach Temperatur",
-      code:['temp = int(input("Temperatur in °C: "))','if temp < 5:','    print("Winterjacke")','elif temp < 18:','    print("Pullover")','else:','    print("T-Shirt")'],
+      code:['temp = 10','if temp < 5:','    print("Winterjacke")','elif temp < 18:','    print("Pullover")','else:','    print("T-Shirt")'],
       inputs:[{id:"temp",label:"Temperatur °C",min:-20,max:40,step:1,val:10,int:true}],
+      assign:[["in",0,v=>"temp = "+I(v.temp)]],
       run({temp}){
         const t=tracer();
         t.push("s",null,"Das Programm startet.");
-        t.v.temp=I(temp);t.push("in",0,"Die Temperatur wird eingelesen.","Temperatur in °C: "+temp);
+        t.v.temp=I(temp);t.push("in",0,"Die Temperatur wird in <code>temp</code> gespeichert.");
         const c1=temp<5;
         t.push("d1",1,`Erste Raute: Ist <code>${temp} < 5</code>? <strong>${c1?"Ja":"Nein"}</strong>.`);
         if(c1){t.push("o1",2,"Ja-Zweig: «Winterjacke». Die zweite Raute wird gar nie erreicht.","Winterjacke")}
@@ -656,12 +661,13 @@ else:
         return t.S;
       }},
     while:{dia:D.while,title:"Flussdiagramm Countdown mit while",
-      code:['n = int(input("Startwert: "))','while n > 0:','    print(n)','    n = n - 1','print("Start!")'],
+      code:['n = 3','while n > 0:','    print(n)','    n = n - 1','print("Start!")'],
       inputs:[{id:"n",label:"Startwert",min:0,max:6,step:1,val:3,int:true}],hint:"Zwischen 0 und 6.",
+      assign:[["in",0,v=>"n = "+I(v.n)]],
       run({n}){
         const t=tracer();
         t.push("s",null,"Das Programm startet.");
-        t.v.n=I(n);t.push("in",0,`Der Startwert <code>${n}</code> wird eingelesen.`,"Startwert: "+n);
+        t.v.n=I(n);t.push("in",0,`Der Startwert <code>${n}</code> wird in <code>n</code> gespeichert.`);
         let first=true;
         while(n>0){
           t.push("d",1,first?`Die Raute prüft <code>n > 0</code>: <code>${n} > 0</code> ist <strong>Ja</strong>. Es geht hinein in die Schleife.`:`Zurück an der Raute: <code>${n} > 0</code>? <strong>Ja</strong>, noch ein Durchgang.`);
@@ -676,24 +682,27 @@ else:
         return t.S;
       }},
     for:{dia:D.for,title:"Flussdiagramm Summe mit for-Schleife",
-      code:['n = int(input("n: "))','summe = 0','for i in range(1, n + 1):','    summe = summe + i','print(summe)'],
+      code:['n = 3','summe = 0','zahl = 1','for i in range(n):','    summe = summe + zahl','    zahl = zahl + 1','print(summe)'],
       inputs:[{id:"n",label:"n",min:0,max:5,step:1,val:3,int:true}],hint:"Zwischen 0 und 5.",
+      assign:[["in",0,v=>"n = "+I(v.n)]],
       run({n}){
         const t=tracer();
         t.push("s",null,"Das Programm startet.");
-        t.v.n=I(n);t.push("in",0,"<code>n</code> wird eingelesen.","n: "+n);
-        let s=0;t.v.summe=I(s);t.push("op1",1,"Die Summe beginnt bei 0.");
-        let i=1;t.v.i=I(i);
-        t.push("op2",2,"Die <code>for</code>-Zeile setzt zuerst den Zähler <code>i</code> auf den ersten Wert von <code>range(1, n + 1)</code>. Im Diagramm braucht das ein eigenes Rechteck.");
-        while(i<=n){
-          t.push("d",2,`Python prüft unsichtbar, ob <code>i</code> noch im Bereich liegt: <code>${i} <= ${n}</code>? <strong>Ja</strong>.`);
-          s+=i;t.v.summe=I(s);
-          t.push("op3",3,`<code>summe</code> wird um <code>${i}</code> grösser und ist jetzt <code>${s}</code>.`);
+        t.v.n=I(n);t.push("in",0,"<code>n</code> wird gespeichert. So oft soll die Schleife laufen.");
+        let s=0,z=1;t.v.summe=I(s);t.v.zahl=I(z);t.push("op1",[1,2],"Die Summe beginnt bei 0, die eigene Zählvariable <code>zahl</code> bei 1.");
+        let i=0;t.v.i=I(i);
+        t.push("op2",3,"Die <code>for</code>-Zeile setzt zuerst einen unsichtbaren Zähler <code>i</code> auf 0. Im Diagramm braucht das ein eigenes Rechteck.");
+        while(i<n){
+          t.push("d",3,`Python prüft unsichtbar, ob noch Durchgänge übrig sind: <code>${i} < ${n}</code>? <strong>Ja</strong>.`);
+          s+=z;t.v.summe=I(s);
+          t.push("op3",4,`<code>summe</code> wird um <code>${z}</code> grösser und ist jetzt <code>${s}</code>.`);
+          z++;t.v.zahl=I(z);
+          t.push("op5",5,`<code>zahl</code> wird um 1 grösser und ist jetzt <code>${z}</code>.`);
           i++;t.v.i=I(i);
-          t.push("op4",2,`Das Hochzählen macht die <code>for</code>-Schleife automatisch. Im Diagramm muss es sichtbar sein: <code>i</code> ist jetzt <code>${i}</code>. Zurück zur Raute.`);
+          t.push("op4",3,`Das Hochzählen von <code>i</code> macht die <code>for</code>-Schleife automatisch. Im Diagramm muss es sichtbar sein: <code>i</code> ist jetzt <code>${i}</code>. Zurück zur Raute.`);
         }
-        t.push("d",2,`<code>${i} <= ${n}</code>? <strong>Nein</strong>. Die Schleife ist zu Ende.`);
-        t.push("out",4,`Die Summe der Zahlen von 1 bis ${n} wird ausgegeben.`,String(s));
+        t.push("d",3,`<code>${i} < ${n}</code>? <strong>Nein</strong>. Die Schleife ist zu Ende.`);
+        t.push("out",6,`Die Summe der Zahlen von 1 bis ${n} wird ausgegeben.`,String(s));
         t.push("e",null,"Ende.");
         return t.S;
       }}
@@ -716,8 +725,8 @@ else:
           <div class="console"><span class="lbl">Ausgabe</span><div class="ot"></div></div>
         </div>
       </div>`;
-    el.querySelector(".codebox").appendChild(copyBtn(ex.code.join("\n")));
-    const nodes=el.querySelectorAll(".nd"),lines=el.querySelectorAll(".ln"),msg=el.querySelector(".msg"),cnt=el.querySelector(".count"),vt=el.querySelector(".vt"),ot=el.querySelector(".ot");
+    let cb=copyBtn(ex.code.join("\n"));el.querySelector(".codebox").appendChild(cb);
+    let nodes=el.querySelectorAll(".nd");const lines=el.querySelectorAll(".ln"),msg=el.querySelector(".msg"),cnt=el.querySelector(".count"),vt=el.querySelector(".vt"),ot=el.querySelector(".ot");
     const bPrev=el.querySelector('[data-a="prev"]'),bNext=el.querySelector('[data-a="next"]');
     let steps=[],k=0;
     function readInputs(){
@@ -746,7 +755,14 @@ else:
       ot.innerHTML=outs.length?outs.map(o=>`<div class="line${o.nw?" new":""}">${esc(o.t)}</div>`).join(""):'<div class="empty">(noch nichts)</div>';
       bPrev.disabled=k===0;bNext.disabled=k===steps.length-1;
     }
-    function rebuild(){steps=ex.run(readInputs());k=0;render()}
+    function rebuild(){
+      const vals=readInputs();
+      if(ex.assign){
+        ex.assign.forEach(([nid,li,fmt])=>{const txt=fmt(vals);ex.dia.nodes.find(n=>n.id===nid).t=txt;ex.code[li]=txt;lines[li].querySelector("code").innerHTML=hl(txt)});
+        el.querySelector(".dg-scroll").innerHTML=renderDiagram(ex.dia,ex.title);nodes=el.querySelectorAll(".nd");
+        const nb=copyBtn(ex.code.join("\n"));cb.replaceWith(nb);cb=nb;
+      }
+      steps=ex.run(vals);k=0;render()}
     el.querySelectorAll(".inp input").forEach(f=>f.addEventListener("input",rebuild));
     el.querySelector('[data-a="restart"]').addEventListener("click",()=>{k=0;render()});
     bPrev.addEventListener("click",()=>{if(k>0){k--;render()}});
@@ -760,9 +776,9 @@ else:
   const SYM=[
     {type:"term",name:"Start / Ende",norm:"Grenzstelle",text:"Markiert, wo der Ablauf beginnt und wo er aufhört.",py:"# kein eigener Befehl"},
     {type:"op",name:"Operation",norm:"Rechteck",text:"Eine Berechnung oder Zuweisung. Der Wert einer Variable ändert sich.",py:"flaeche = breite * hoehe"},
-    {type:"io",name:"Ein-/Ausgabe",norm:"Parallelogramm",text:"Daten kommen ins Programm oder werden angezeigt.",py:'name = input("Name: ")\nprint("Hallo", name)'},
+    {type:"io",name:"Ein-/Ausgabe",norm:"Parallelogramm",text:"Etwas wird angezeigt. In unseren Programmen ist das die Ausgabe mit print().",py:'print("Hallo", name)'},
     {type:"dec",name:"Verzweigung",norm:"Raute",text:"Eine Ja/Nein-Frage mit zwei Ausgängen. Steht für die Bedingung von if, elif und while.",py:"if punkte >= 20:\nwhile n > 0:"},
-    {type:"sub",name:"Unterprogramm",norm:"Rechteck mit Doppelrand",text:"Ruft eine eigene Funktion auf, die anderswo genauer beschrieben ist.",py:"mwst = berechne_mwst(preis)"},
+    {type:"sub",name:"Unterprogramm",norm:"Rechteck mit Doppelrand",text:"Ruft eine eigene Funktion auf, die anderswo genauer beschrieben ist.",py:"zeige_mwst(preis)"},
     {type:"arrow",name:"Ablauflinie",norm:"Pfeil",text:"Verbindet die Symbole und zeigt, was als Nächstes passiert.",py:"# Reihenfolge der Zeilen"}
   ];
   document.getElementById("symbolGrid").innerHTML=SYM.map(s=>`<div class="sym"><div class="icon">${symbolIcon(s.type)}</div><h3>${s.name}</h3><p class="norm">${s.norm}</p><p>${s.text}</p><div class="py"><code>${hl(s.py)}</code></div></div>`).join("");
@@ -770,12 +786,12 @@ else:
   /* ---------- Quiz ---------- */
   const OPTS=[["term","Start / Ende"],["op","Operation"],["io","Ein-/Ausgabe"],["dec","Verzweigung"],["sub","Unterprogramm"]];
   const QUIZ=[
-    {p:'<code>name = input("Name: ")</code>',r:"io",why:"<code>input()</code> holt Daten von der Tastatur ins Programm. Das ist eine Eingabe, auch wenn das Resultat einer Variable zugewiesen wird."},
+    {p:'<code>name = "Lea"</code>',r:"op",why:"Eine Zuweisung speichert einen Wert in einer Variable. Es wird nichts angezeigt, also ist es ein Rechteck."},
     {p:"<code>zaehler = zaehler + 1</code>",r:"op",why:"Eine Berechnung mit Zuweisung, ohne Ein- oder Ausgabe: ein Rechteck."},
     {p:"<code>if punkte >= 20:</code>",r:"dec",why:"Eine Bedingung mit den Antworten Ja und Nein wird zur Raute."},
-    {p:'<code>print("Hallo", name)</code>',r:"io",why:"<code>print()</code> zeigt etwas an. Ausgaben stehen wie Eingaben im Parallelogramm."},
+    {p:'<code>print("Hallo", name)</code>',r:"io",why:"<code>print()</code> zeigt etwas an. Ausgaben stehen im Parallelogramm."},
     {p:"<code>while versuche &lt; 3:</code>",r:"dec",why:"Auch eine Schleife beginnt mit einer Ja/Nein-Frage. Die Raute bekommt zusätzlich einen Rückpfeil."},
-    {p:"<code>mwst = berechne_mwst(preis)</code>, wobei <code>berechne_mwst</code> eine eigene Funktion ist",r:"sub",why:"Der Aufruf einer eigenen Funktion, deren Ablauf in einem separaten Diagramm steht, ist ein Unterprogramm."},
+    {p:"<code>zeige_mwst(preis)</code>, wobei <code>zeige_mwst</code> eine eigene Funktion ist",r:"sub",why:"Der Aufruf einer eigenen Funktion, deren Ablauf in einem separaten Diagramm steht, ist ein Unterprogramm."},
     {p:"Das Programm ist fertig.",r:"term",why:"Anfang und Schluss zeichnet man mit dem abgerundeten Symbol, der Grenzstelle."}
   ];
   const box=document.getElementById("quizBox"),elScore=document.getElementById("score");
