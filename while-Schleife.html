@@ -2,7 +2,7 @@
 <!-- Entscheidungen:
   Einsatztyp: Lernmaterial Informatik (TigerPython-Grundkurs), Zielgruppe Schüler:innen, Sie-Form, Schweizer Rechtschreibung.
   Design: nur dunkles Nord-Design, eine Variante, kein Umschalter (gemäss Vorgabe). Open Sans + Google Sans Code.
-  Sprachumfang: TigerPython, ohne f-Strings, ohne Casts, input() erkennt Zahlen automatisch.
+  Sprachumfang: TigerPython, ohne f-Strings, ohne Casts, ohne input() und ohne return. Feste Anzahl Wiederholungen mit for i in range(n), i wird im Block nicht verwendet.
   Funktionen: Flussdiagramm, Schritt-für-Schritt-Simulation (3 Beispiele, Vor/Zurück, Variablen, Ausgabe),
     25 Übungen (8 Ausgabe vorhersagen, 6 Fehler finden, 11 selbst programmieren), Lösungen einblendbar,
     Filter nach Kategorie, Fortschritt «erledigt» pro Browser (localStorage, nur Komfort), Kopierknopf bei Code.
@@ -178,30 +178,30 @@ footer{padding:30px 0 50px;color:var(--text-muted);font-size:.9rem}
 <main>
 <!-- 01 IDEE -->
 <section id="idee"><div class="wrap">
-  <div class="sec-head"><span class="label">01</span><h2>Die Idee: repeat vs. while</h2></div>
-  <p>Mit <code>repeat</code> kennen Sie bereits eine Schleife: Sie sagen dem Programm im Voraus, <strong>wie oft</strong> etwas wiederholt werden soll. Oft wissen Sie das aber nicht. Denken Sie an eine Passwortabfrage: Sie fragen so lange nach, <strong>bis</strong> das richtige Passwort kommt – das kann beim ersten oder erst beim zehnten Versuch sein.</p>
+  <div class="sec-head"><span class="label">01</span><h2>Die Idee: for vs. while</h2></div>
+  <p>Mit <code>for i in range(n):</code> kennen Sie bereits eine Schleife: Sie sagen dem Programm im Voraus, <strong>wie oft</strong> etwas wiederholt werden soll. Oft wissen Sie das aber nicht. Denken Sie ans Würfeln: Sie würfeln so lange, <strong>bis</strong> eine 6 kommt – das kann beim ersten oder erst beim zehnten Wurf sein.</p>
   <p>Genau dafür gibt es die <code>while</code>-Schleife. Das englische Wort <em>while</em> heisst «solange». Die Schleife wiederholt ihren Körper, <strong>solange eine Bedingung wahr (<code>True</code>) ist</strong>.</p>
 
   <div class="two">
     <div class="card">
-      <span class="label">repeat · feste Anzahl</span>
-      <div class="codewrap"><pre class="code">repeat 3:
+      <span class="label">for · feste Anzahl</span>
+      <div class="codewrap"><pre class="code">for i in range(3):
     print("Hallo")</pre></div>
       <p class="hint">«Mach das genau 3-mal.»</p>
     </div>
     <div class="card">
       <span class="label">while · solange Bedingung wahr</span>
-      <div class="codewrap"><pre class="code">pw = input("Passwort:")
-while pw != "geheim":
-    pw = input("Nochmals:")</pre></div>
-      <p class="hint">«Frag so lange, bis es stimmt.»</p>
+      <div class="codewrap"><pre class="code">zahl = 100
+while zahl &gt; 1:
+    zahl = zahl // 2</pre></div>
+      <p class="hint">«Halbiere, solange die Zahl grösser als 1 ist.»</p>
     </div>
   </div>
 
   <div class="box merke">
     <span class="label">◆ Merke</span>
-    <p>Kennen Sie die Anzahl Wiederholungen im Voraus? → <code>repeat</code>.<br>
-    Hängt das Ende von einer Bedingung ab (Eingabe, Rechenergebnis, Zufall)? → <code>while</code>.</p>
+    <p>Kennen Sie die Anzahl Wiederholungen im Voraus? → <code>for i in range(n):</code>.<br>
+    Hängt das Ende von einer Bedingung ab (Rechenergebnis, Zufall)? → <code>while</code>.</p>
   </div>
 </div></section>
 
@@ -222,7 +222,7 @@ Fertig</div>
   <div class="anat">
     <span class="tag t1">while</span><span>Schlüsselwort: leitet die Schleife ein.</span>
     <span class="tag t2">zahl &lt;= 4</span><span>Die <strong>Bedingung</strong>. Sie wird <em>vor jedem Durchgang</em> geprüft. Ist sie <code>True</code>, läuft der Körper; ist sie <code>False</code>, springt das Programm hinter die Schleife.</span>
-    <span class="tag t3">:</span><span>Doppelpunkt am Zeilenende – wie bei <code>if</code> und <code>repeat</code>.</span>
+    <span class="tag t3">:</span><span>Doppelpunkt am Zeilenende – wie bei <code>if</code> und <code>for</code>.</span>
     <span class="tag t4">Einrückung</span><span>Alle eingerückten Zeilen gehören zum Schleifenkörper.</span>
     <span class="tag t5">zahl = zahl + 1</span><span>Etwas im Körper muss die Bedingung irgendwann <code>False</code> machen. Sonst entsteht eine <strong>Endlosschleife</strong>.</span>
   </div>
@@ -315,13 +315,15 @@ while i &lt;= 100:
     i = i + 1
 print("Summe:", summe)    # 5050</pre></div>
 
-  <h3>③ Eingabe prüfen</h3>
-  <p>Einmal vor der Schleife fragen – und in der Schleife so lange erneut fragen, bis die Eingabe gültig ist.</p>
-  <div class="codewrap"><pre class="code">alter = input("Ihr Alter:")
-while alter &lt; 0 or alter &gt; 120:
-    print("Das kann nicht stimmen.")
-    alter = input("Ihr Alter:")
-print("Danke!")</pre></div>
+  <h3>③ Bis der Zufall passt</h3>
+  <p>Einmal vor der Schleife würfeln – und in der Schleife so lange erneut würfeln, bis eine 6 kommt. Wie oft das nötig ist, weiss niemand im Voraus.</p>
+  <div class="codewrap"><pre class="code">from random import randint
+wurf = randint(1, 6)
+versuche = 1
+while wurf != 6:
+    wurf = randint(1, 6)
+    versuche = versuche + 1
+print("Eine 6 nach", versuche, "Würfen")</pre></div>
 
   <h3>④ Bis ein Ziel erreicht ist</h3>
   <p>Man rechnet weiter, bis ein Wert eine Grenze überschreitet, und zählt dabei die Durchgänge.</p>
@@ -405,7 +407,7 @@ i = i + 1            # gehört nicht zur Schleife!</pre></div>
 
 <script>
 /* ---------- Syntax-Hervorhebung ---------- */
-const KW = new Set("while if elif else def return repeat for in and or not True False None break continue from import pass".split(" "));
+const KW = new Set("while if elif else def for in and or not True False None break continue from import pass".split(" "));
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function highlight(src){
   let out = "", last = 0, m;
@@ -481,20 +483,22 @@ const SIMS = [
       out.push("Summe: "+v.summe); push(5,"Ausgabe der Summe: 1 + 2 + 3 + 4 = "+v.summe+".");
       return S;
     }},
-  { name:"Passwort",
-    code:['pw = input("Passwort:")','while pw != "geheim":','    print("Falsch!")','    pw = input("Passwort:")','print("Willkommen!")'],
+  { name:"Halbieren",
+    code:['zahl = 100','schritte = 0','while zahl > 1:','    zahl = zahl // 2','    schritte = schritte + 1','print(schritte, "Schritte")'],
     build(){
-      const S=[]; let v={}, out=[], runs=0; const inputs=["1234","hallo","geheim"]; let k=0;
+      const S=[]; let v={}, out=[], runs=0;
       const push=(line,note,cond)=>S.push({line,note,cond,vars:{...v},out:[...out],runs});
-      v.pw=inputs[k++]; out.push("Passwort: "+v.pw); push(0,"Die Benutzerin tippt <code>1234</code> ein. (In dieser Simulation sind die Eingaben vorgegeben.)");
+      v.zahl=100; push(0,"Die Variable <code>zahl</code> startet bei 100.");
+      v.schritte=0; push(1,"Der Zähler <code>schritte</code> startet bei 0.");
       while(true){
-        const ok=v.pw!=="geheim";
-        push(1,"Bedingung: <code>\""+v.pw+"\" != \"geheim\"</code> ist "+(ok?"<strong>True</strong> – das Passwort ist falsch, also wird der Körper ausgeführt.":"<strong>False</strong> – das Passwort stimmt, die Schleife endet."),{text:'"'+v.pw+'" != "geheim"',val:ok});
+        const ok=v.zahl>1;
+        push(2,"Bedingung: <code>"+v.zahl+" &gt; 1</code> ist "+(ok?"<strong>True</strong> → der Körper wird ausgeführt.":"<strong>False</strong> → die Schleife endet."),{text:v.zahl+" > 1",val:ok});
         if(!ok) break;
-        runs++; out.push("Falsch!"); push(2,"Hinweis «Falsch!» ausgeben.");
-        v.pw=inputs[k++]; out.push("Passwort: "+v.pw); push(3,"Erneut fragen. Eingabe: <code>"+v.pw+"</code>. Zurück zur Bedingung!");
+        runs++; const alt=v.zahl; v.zahl=Math.floor(v.zahl/2);
+        push(3,"<code>zahl = "+alt+" // 2</code> → zahl ist jetzt "+v.zahl+". Bei <code>//</code> fällt der Rest weg.");
+        v.schritte=v.schritte+1; push(4,"<code>schritte</code> wird erhöht auf "+v.schritte+". Zurück zur Bedingung!");
       }
-      out.push("Willkommen!"); push(4,"Geschafft. Wie oft die Schleife läuft, stand vorher nicht fest – darum <code>while</code> und nicht <code>repeat</code>.");
+      out.push(v.schritte+" Schritte"); push(5,"Geschafft. Wie oft die Schleife läuft, stand vorher nicht fest – darum <code>while</code> und nicht <code>for</code>.");
       return S;
     }}
 ];
@@ -591,10 +595,10 @@ const EX = [
  sol:"<strong>Endlosschleife</strong>: <code>i</code> bleibt immer 1, es wird endlos 1 ausgegeben. Es fehlt die Erhöhung im Körper:",
  solCode:'i = 1\nwhile i <= 5:\n    print(i)\n    i = i + 1'},
 {id:"B2",cat:"B",lvl:1,title:"Gleich ist nicht gleich",
- text:"Das Programm soll so lange nach einer Zahl fragen, bis diese nicht 0 ist. TigerPython meldet einen Fehler. Warum?",
- code:'zahl = 0\nwhile zahl = 0:\n    zahl = input("Zahl ungleich 0:")',
- sol:"In der Bedingung steht <code>=</code> (Zuweisung) statt <code>==</code> (Vergleich).",
- solCode:'zahl = 0\nwhile zahl == 0:\n    zahl = input("Zahl ungleich 0:")'},
+ text:"Das Programm soll so lange weiterzählen, wie <code>antwort</code> den Wert «nein» hat. Beim dritten Versuch wird die Antwort «ja». TigerPython meldet einen Fehler. Warum?",
+ code:'antwort = "nein"\nversuche = 0\nwhile antwort = "nein":\n    versuche = versuche + 1\n    if versuche == 3:\n        antwort = "ja"\nprint(versuche)',
+ sol:"In der Bedingung steht <code>=</code> (Zuweisung) statt <code>==</code> (Vergleich). Korrigiert gibt das Programm 3 aus.",
+ solCode:'antwort = "nein"\nversuche = 0\nwhile antwort == "nein":\n    versuche = versuche + 1\n    if versuche == 3:\n        antwort = "ja"\nprint(versuche)'},
 {id:"B3",cat:"B",lvl:2,title:"Eine Leerstelle zu wenig",
  text:"Das Programm soll «Runde 1», «Runde 2», «Runde 3» ausgeben. Was passiert, und warum?",
  code:'i = 1\nwhile i <= 3:\n    print("Runde", i)\ni = i + 1',
@@ -631,31 +635,33 @@ const EX = [
  sol:"Ergebnis: <strong>5050</strong>.",
  solCode:'summe = 0\ni = 1\nwhile i <= 100:\n    summe = summe + i\n    i = i + 1\nprint("Summe:", summe)'},
 {id:"C5",cat:"C",lvl:2,title:"Einmaleins",
- text:"Der Benutzer gibt eine Zahl ein. Das Programm gibt die ersten 10 Vielfachen aus, z. B. für 7: <code>1 * 7 = 7</code> bis <code>10 * 7 = 70</code>.",
- sol:"Mit mehreren Werten in <code>print</code>, getrennt durch Kommas, brauchen Sie keine Umwandlung.",
- solCode:'zahl = input("Welche Reihe?")\ni = 1\nwhile i <= 10:\n    print(i, "*", zahl, "=", i * zahl)\n    i = i + 1'},
-{id:"C6",cat:"C",lvl:2,title:"Passwortabfrage",
- text:"Fragen Sie so lange nach dem Passwort, bis «geheim» eingegeben wird. Bei falscher Eingabe soll «Falsch, bitte nochmals.» erscheinen, am Schluss «Willkommen!».",
- solCode:'eingabe = input("Passwort:")\nwhile eingabe != "geheim":\n    print("Falsch, bitte nochmals.")\n    eingabe = input("Passwort:")\nprint("Willkommen!")'},
-{id:"C7",cat:"C",lvl:2,title:"Gültige Eingabe erzwingen",
- text:"Verlangen Sie eine Zahl zwischen 1 und 10. Ist die Eingabe ausserhalb, erscheint «Ungültig!» und es wird erneut gefragt. Zum Schluss: «Sie haben 7 gewählt.» (mit der eingegebenen Zahl).",
+ text:"Speichern Sie eine Zahl in <code>zahl</code>. Das Programm gibt die ersten 10 Vielfachen aus, z. B. für 7: <code>1 * 7 = 7</code> bis <code>10 * 7 = 70</code>.",
+ sol:"Mit mehreren Werten in <code>print</code>, getrennt durch Kommas, lassen sich Text und Zahlen mischen.",
+ solCode:'zahl = 7\ni = 1\nwhile i <= 10:\n    print(i, "*", zahl, "=", i * zahl)\n    i = i + 1'},
+{id:"C6",cat:"C",lvl:2,title:"Würfeln bis zum Pasch",
+ text:"Würfeln Sie mit zwei Würfeln so lange, bis beide dieselbe Zahl zeigen. Geben Sie jeden Wurf aus und am Schluss die Anzahl Würfe, zum Beispiel «Pasch nach 4 Würfen». <br><span class=\"hint\">Zufallszahl: <code>from random import randint</code> und <code>wurf1 = randint(1, 6)</code></span>",
+ sol:"Vor der Schleife einmal würfeln, in der Schleife erneut würfeln. Die Bedingung beschreibt den Fall, in dem weitergewürfelt wird: die Zahlen sind verschieden.",
+ solCode:'from random import randint\nwurf1 = randint(1, 6)\nwurf2 = randint(1, 6)\nversuche = 1\nprint(wurf1, wurf2)\nwhile wurf1 != wurf2:\n    wurf1 = randint(1, 6)\n    wurf2 = randint(1, 6)\n    versuche = versuche + 1\n    print(wurf1, wurf2)\nprint("Pasch nach", versuche, "Würfen")'},
+{id:"C7",cat:"C",lvl:2,title:"Zahl in den Bereich bringen",
+ text:"Eine Zahl soll zwischen 1 und 10 liegen. Starten Sie mit <code>zahl = 37</code>. Solange die Zahl ausserhalb liegt, erscheint «Ungültig:» mit der Zahl. Ist sie zu gross, wird sie um 7 verkleinert, ist sie zu klein, um 7 vergrössert. Zum Schluss: «Sie liegt jetzt bei 9». Testen Sie auch mit <code>zahl = -5</code>.",
  sol:"Die Bedingung beschreibt den <em>ungültigen</em> Fall: zu klein <strong>oder</strong> zu gross.",
- solCode:'zahl = input("Zahl zwischen 1 und 10:")\nwhile zahl < 1 or zahl > 10:\n    print("Ungültig!")\n    zahl = input("Zahl zwischen 1 und 10:")\nprint("Sie haben", zahl, "gewählt.")'},
-{id:"C8",cat:"C",lvl:2,title:"Summieren bis 0",
- text:"Der Benutzer gibt beliebig viele Zahlen ein. Mit der Eingabe 0 ist Schluss. Danach gibt das Programm die Summe aller eingegebenen Zahlen aus.",
- sol:"Typisches Muster: einmal vor der Schleife einlesen, am Ende des Körpers erneut einlesen.",
- solCode:'summe = 0\nzahl = input("Zahl (0 = Ende):")\nwhile zahl != 0:\n    summe = summe + zahl\n    zahl = input("Zahl (0 = Ende):")\nprint("Summe:", summe)'},
+ solCode:'zahl = 37\nwhile zahl < 1 or zahl > 10:\n    print("Ungültig:", zahl)\n    if zahl > 10:\n        zahl = zahl - 7\n    else:\n        zahl = zahl + 7\nprint("Sie liegt jetzt bei", zahl)'},
+{id:"C8",cat:"C",lvl:2,title:"Summieren bis zur Grenze",
+ text:"Addieren Sie die Zahlen 1, 2, 3, … so lange, bis die Summe grösser als 100 ist. Geben Sie aus, bei welcher Zahl Sie aufgehört haben, und die Summe.",
+ sol:"Bei <strong>14</strong> ist die Summe 105 und damit zum ersten Mal grösser als 100. Wie viele Durchgänge es braucht, weiss man vorher nicht – ein typischer Fall für <code>while</code>.",
+ solCode:'summe = 0\nzahl = 0\nwhile summe <= 100:\n    zahl = zahl + 1\n    summe = summe + zahl\nprint("Bis", zahl, "ergibt die Summe", summe)'},
 {id:"C9",cat:"C",lvl:2,title:"Sparkonto",
  text:"Sie legen 1000 CHF zu 5 % Zins pro Jahr an. Nach wie vielen Jahren haben Sie zum ersten Mal mindestens 2000 CHF? Geben Sie die Anzahl Jahre und den Kontostand aus.",
  sol:"Nach <strong>15 Jahren</strong> (rund 2078.93 CHF). Zins von 5 % heisst: mal 1.05.",
  solCode:'kapital = 1000\njahre = 0\nwhile kapital < 2000:\n    kapital = kapital * 1.05\n    jahre = jahre + 1\nprint("Nach", jahre, "Jahren:", kapital, "CHF")'},
 {id:"C10",cat:"C",lvl:3,title:"Zahlenraten",
- text:"Das Programm denkt sich eine Zufallszahl von 1 bis 100 aus. Der Benutzer rät; das Programm antwortet «Zu klein!» oder «Zu gross!», bis die Zahl erraten ist. Am Schluss erscheint die Anzahl Versuche. <br><span class=\"hint\">Zufallszahl: <code>from random import randint</code> und <code>geheim = randint(1, 100)</code></span>",
- solCode:'from random import randint\ngeheim = randint(1, 100)\nversuche = 1\ntipp = input("Ihr Tipp (1 bis 100):")\nwhile tipp != geheim:\n    if tipp < geheim:\n        print("Zu klein!")\n    else:\n        print("Zu gross!")\n    tipp = input("Neuer Tipp:")\n    versuche = versuche + 1\nprint("Richtig! Sie brauchten", versuche, "Versuche.")'},
+ text:"Das Programm denkt sich eine Zufallszahl von 1 bis 100 aus und errät sie dann selbst. Es merkt sich die Grenzen <code>unten = 1</code> und <code>oben = 100</code> und tippt immer auf die Mitte <code>(unten + oben) // 2</code>. Ist der Tipp zu klein, rückt <code>unten</code> nach oben, ist er zu gross, rückt <code>oben</code> nach unten. Geben Sie jeden falschen Tipp mit «zu klein» oder «zu gross» aus und am Schluss die Anzahl Versuche. <br><span class=\"hint\">Zufallszahl: <code>from random import randint</code> und <code>geheim = randint(1, 100)</code></span>",
+ sol:"Mit dieser Halbierungsstrategie braucht das Programm nie mehr als 7 Versuche.",
+ solCode:'from random import randint\ngeheim = randint(1, 100)\nunten = 1\noben = 100\ntipp = (unten + oben) // 2\nversuche = 1\nwhile tipp != geheim:\n    if tipp < geheim:\n        print(tipp, "ist zu klein")\n        unten = tipp + 1\n    else:\n        print(tipp, "ist zu gross")\n        oben = tipp - 1\n    tipp = (unten + oben) // 2\n    versuche = versuche + 1\nprint("Gefunden:", tipp, "nach", versuche, "Versuchen")'},
 {id:"C11",cat:"C",lvl:3,title:"Quersumme",
- text:"Berechnen Sie die Quersumme einer eingegebenen ganzen Zahl (z. B. 4728 → 4 + 7 + 2 + 8 = 21). <br><span class=\"hint\">Hilfe: <code>zahl % 10</code> liefert die letzte Ziffer, <code>zahl // 10</code> schneidet die letzte Ziffer ab (ganzzahlige Division).</span>",
+ text:"Speichern Sie eine ganze Zahl in <code>zahl</code> und berechnen Sie ihre Quersumme (z. B. 4728 → 4 + 7 + 2 + 8 = 21). <br><span class=\"hint\">Hilfe: <code>zahl % 10</code> liefert die letzte Ziffer, <code>zahl // 10</code> schneidet die letzte Ziffer ab (ganzzahlige Division).</span>",
  sol:"Solange noch Ziffern übrig sind (<code>zahl &gt; 0</code>), wird die letzte Ziffer addiert und abgeschnitten.",
- solCode:'zahl = input("Ganze Zahl:")\nquersumme = 0\nwhile zahl > 0:\n    quersumme = quersumme + zahl % 10\n    zahl = zahl // 10\nprint("Quersumme:", quersumme)'}
+ solCode:'zahl = 4728\nquersumme = 0\nwhile zahl > 0:\n    quersumme = quersumme + zahl % 10\n    zahl = zahl // 10\nprint("Quersumme:", quersumme)'}
 ];
 
 const KEY="tp-while-uebungen-erledigt";
