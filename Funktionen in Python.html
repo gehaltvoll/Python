@@ -2,12 +2,12 @@
 <!-- Entscheidungen:
   Einsatztyp: Lernmaterial Informatik (Python / TigerPython), Zielgruppe: Schüler:innen im Einstieg, Gerät: gemischt.
   Anrede: Sie-Form. Design: ein einziges dunkles Design (Nord), kein Umschalter, kein heller Modus.
-  Aufbau: Warum Funktionen? -> def ohne Parameter -> def mit Parametern -> Stolpersteine -> Ausblick return -> Übungen.
+  Aufbau: Warum Funktionen? -> def ohne Parameter -> def mit Parametern -> Stolpersteine -> Übungen.
   Funktionen: zwei Schritt-für-Schritt-Simulationen (Vor/Zurück) mit Sprung in die Funktion, Aufrufstapel und Parametertabelle;
               Zuordnung Argument -> Parameter als Grafik;
               Übungen A Grundlagen (Auswahl), B Ausgabe ohne Parameter, C Ausgabe mit Parametern (Eingabe wird geprüft, Lösung einblendbar),
               D Fehler finden (Auswahl + Korrektur), E Parameter zuordnen (Auswahl), F Schreibaufgaben (Entwurf + Musterlösung, selbst abhaken).
-  Nicht behandelt: return (nur als Ausblick erwähnt).
+  Nicht behandelt: return und input() (Funktionen geben Ergebnisse mit print aus, Werte stehen fest im Programm).
   Datenhaltung: pro Browser (localStorage, nur Komfort): Fortschritt und Entwürfe. Zurücksetzen-Knopf (zweistufig).
   Export: keiner. Kopierknopf an Codeblöcken.
 -->
@@ -233,7 +233,7 @@ print("Spiel 2 startet")</pre></div></figure>
     <div><h3>Bessere Übersicht</h3><p>Ein guter Name wie <code>willkommen()</code> sagt, was passiert, ohne dass man den Code lesen muss.</p></div>
     <div><h3>Probleme zerlegen</h3><p>Eine grosse Aufgabe lässt sich in kleine Funktionen aufteilen, die man einzeln testen kann.</p></div>
   </div>
-  <div class="note info"><b class="k">Sie kennen schon Funktionen</b><p><code>print()</code>, <code>input()</code>, <code>len()</code> und <code>int()</code> sind Funktionen, die Python mitbringt. Mit <code>def</code> schreiben Sie nun Ihre eigenen.</p></div>
+  <div class="note info"><b class="k">Sie kennen schon Funktionen</b><p><code>print()</code>, <code>len()</code> und <code>range()</code> sind Funktionen, die Python mitbringt. Mit <code>def</code> schreiben Sie nun Ihre eigenen.</p></div>
 </section>
 
 <!-- 2 Ohne Parameter -->
@@ -303,7 +303,6 @@ linie("*", 8)</pre><div class="out">============
     <p>Wird die Funktion aufgerufen, bevor sie definiert ist, meldet Python einen <code>NameError</code>. Fehlt der Doppelpunkt nach den Klammern, gibt es einen <code>SyntaxError</code>, fehlt die Einrückung einen <code>IndentationError</code>.</p>
     <p>Bei Parametern ist der häufigste Fehler eine falsche Anzahl Argumente. Ruft man <code>gruss()</code> ohne Argument auf, obwohl die Funktion einen Parameter erwartet, oder gibt man zu viele Argumente mit, meldet Python einen <code>TypeError</code>. Und ein Aufruf ohne Klammern, etwa nur <code>gruss</code>, löst zwar keinen Fehler aus, führt die Funktion aber auch nicht aus. Das Programm tut dann einfach nichts, was die Fehlersuche schwierig macht.</p>
   </div>
-  <div class="note info"><b class="k">Ausblick</b><p>Ihre Funktionen geben bisher mit <code>print()</code> etwas aus. Später lernen Sie <code>return</code> kennen. Damit liefert eine Funktion ein Ergebnis zurück, mit dem das Programm weiterrechnen kann, so wie <code>len()</code> eine Zahl zurückgibt.</p></div>
 </section>
 
 <!-- 5 Übungen -->
@@ -488,8 +487,8 @@ const EX={
     s:'def linie(zeichen, anzahl):\n    print(zeichen * anzahl)\n\nlinie("=", 20)\nlinie("*", 10)\nlinie("~", 5)'},
    {t:'Rechteck berechnen (zwei Parameter)',d:'Schreiben Sie eine Funktion <code>rechteck(breite, hoehe)</code>, die Fläche und Umfang des Rechtecks ausgibt. Testen Sie sie mit mindestens zwei Rechtecken, eines davon mit Kommazahlen.',
     s:'def rechteck(breite, hoehe):\n    print("Fläche:", breite * hoehe)\n    print("Umfang:", 2 * (breite + hoehe))\n\nrechteck(4, 3)\nrechteck(2.5, 1.2)'},
-   {t:'Note in Worten (Parameter + if-elif-else)',d:'Schreiben Sie eine Funktion <code>note_in_worten(note)</code>. Ab 5.5 gibt sie «sehr gut» aus, ab 4.5 «gut», ab 4 «genügend» und sonst «ungenügend». Lesen Sie danach eine Note mit <code>input()</code> ein und rufen Sie die Funktion damit auf.',
-    s:'def note_in_worten(note):\n    if note >= 5.5:\n        print("sehr gut")\n    elif note >= 4.5:\n        print("gut")\n    elif note >= 4:\n        print("genügend")\n    else:\n        print("ungenügend")\n\neingabe = float(input("Note: "))\nnote_in_worten(eingabe)'},
+   {t:'Note in Worten (Parameter + if-elif-else)',d:'Schreiben Sie eine Funktion <code>note_in_worten(note)</code>. Ab 5.5 gibt sie «sehr gut» aus, ab 4.5 «gut», ab 4 «genügend» und sonst «ungenügend». Rufen Sie die Funktion danach für die Noten 5.75, 4.5 und 3.5 auf.',
+    s:'def note_in_worten(note):\n    if note >= 5.5:\n        print("sehr gut")\n    elif note >= 4.5:\n        print("gut")\n    elif note >= 4:\n        print("genügend")\n    else:\n        print("ungenügend")\n\nnote_in_worten(5.75)\nnote_in_worten(4.5)\nnote_in_worten(3.5)'},
    {t:'Visitenkarte (Funktion ruft Funktion)',d:'Schreiben Sie eine Funktion <code>visitenkarte(name, klasse, hobby)</code>, die eine kleine Karte ausgibt: oben und unten eine Linie, dazwischen die drei Angaben. Verwenden Sie für die Linien Ihre Funktion <code>linie</code> aus Aufgabe F4. Erstellen Sie zwei Visitenkarten.',
     s:'def linie(zeichen, anzahl):\n    print(zeichen * anzahl)\n\ndef visitenkarte(name, klasse, hobby):\n    linie("=", 25)\n    print("Name:  ", name)\n    print("Klasse:", klasse)\n    print("Hobby: ", hobby)\n    linie("=", 25)\n\nvisitenkarte("Mia Keller", "3c", "Volleyball")\nvisitenkarte("Ben Frei", "3d", "Gitarre")'}
   ]
