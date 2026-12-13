@@ -194,9 +194,9 @@ const P=[
  {t:"Namen nummerieren",d:"Geben Sie die Namen nummeriert aus. Verwenden Sie dazu die Indizes der Liste.",o:"1 Ana\n2 Ben\n3 Cleo",
   L:[["namen = [\"Ana\", \"Ben\", \"Cleo\"]",0],["for i in range(len(namen)):",0],["print(i + 1, namen[i])",1]],X:["for i in range(1, len(namen)):","print(i + 1, namen)"],
   h:"range(len(namen)) liefert die Indizes 0, 1, 2. Mit namen[i] erhalten Sie das Element an der Stelle i, die Nummer ist i + 1."},
- {t:"Kleines Einmaleins",d:"Geben Sie eine Tabelle mit 3 Zeilen und 3 Spalten aus. Jede Zeile wird zuerst als Text zusammengesetzt und dann ausgegeben.",o:"1 2 3\n2 4 6\n3 6 9",
-  L:[["for zeile in range(1, 4):",0],["text = \"\"",1],["for spalte in range(1, 4):",1],["text = text + str(zeile * spalte) + \" \"",2],["print(text)",1]],X:["text = 0","for spalte in range(1, zeile):"],
-  h:"Für jede Zeile beginnt text wieder leer, also steht text = \"\" in der äusseren Schleife. print(text) kommt erst nach der inneren Schleife, aber noch in der äusseren."}
+ {t:"Kleines Einmaleins",d:"Geben Sie eine Tabelle mit 3 Zeilen und 3 Spalten aus. Jede Zeile wird zuerst als Liste zusammengesetzt und dann ausgegeben.",o:"[1, 2, 3]\n[2, 4, 6]\n[3, 6, 9]",
+  L:[["for zeile in range(1, 4):",0],["reihe = []",1],["for spalte in range(1, 4):",1],["reihe.append(zeile * spalte)",2],["print(reihe)",1]],X:["reihe = 0","for spalte in range(1, zeile):"],
+  h:"Für jede Zeile beginnt reihe wieder als leere Liste, also steht reihe = [] in der äusseren Schleife. print(reihe) kommt erst nach der inneren Schleife, aber noch in der äusseren."}
 ];
 const KEY="parsons-schleifen-v1";
 let store={cur:0,done:{},seen:{},v:"a"};
