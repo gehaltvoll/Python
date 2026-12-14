@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<!-- Entscheidungen:
+Einsatztyp: Lernmaterial Informatik, Zielgruppe Schüler:innen, Gerät gemischt, Sie-Form, Schweizer Rechtschreibung.
+Inhalt: Lernpfad aus 117 Aufgaben in 13 Etappen (Variablen/print, Text und Zahlen, if/else, if/elif/else, and/or, for i in range, while, def und Parameter, Funktionen mit Schleifen und if, Code verfolgen (Tracing-Tabellen), Typische Fehler finden (fehlerhafte Zeile anklicken), Abschluss, Prüfungsvorbereitung mit 23 gemischten Aufgaben) und Rückblick mit zweiter Selbsteinschätzung und Vergleich, aufgebaut auf dem TigerPython Grundkurs und den Aufgabenseiten im Repo.
+Kursregeln (wie im Repo, Dez. 2026): kein repeat, kein input (Werte fest zuweisen), kein return (Funktionen geben mit print aus), kein Casting mit int/float/str, keine Listen.
+Schleifen: Wiederholt wird mit for i in range(n); die Variable i wird im Block nie benutzt, gezählt wird mit einer eigenen Variable und x = x + 1.
+Ablauf: 1. Selbsteinschätzung pro Thema (Kann ich gut / Bin unsicher / Grosses Problem). 2. Pfad in Kursreihenfolge: gut = Kurzcheck mit 2 Aufgaben (Stufe 2 bis 3), unsicher = Stufen 2 und 3, Problem = Repetition offen und alle Aufgaben ab Stufe 1. Weitere Aufgaben pro Etappe einblendbar. Abschluss-Etappe immer dabei.
+Übungsformat: Ausgabe vorhersagen, Lücken füllen, Auswahl, Fehlerzeile anklicken, Tracing-Tabelle (automatisch geprüft), Programmieren (Lösung einblendbar, selbst abhaken). Alle Vorhersage-Ausgaben mit Python geprüft.
+Datenhaltung: Einschätzung und Fortschritt pro Browser (localStorage, nur Komfort).
+Design: dunkles Terminal-Design ohne Umschalter (Wunsch von Patrick, 13.12.2026), Farben wie die Repo-Seiten (Nord Polar Night: Grund #2E3440, Flächen #3B4252/#434C5E, Akzent #88C0D0, Hauptknopf #4C6A92), Open Sans für Fliesstext, Google Sans Code für Titel, Labels und Code, Seitentitel fett in Grün (#A3BE8C) und Open Sans. Umgesetzt als Palette-Override am Ende des CSS, dazu terminal.css aus dem Repo und oben die Leiste «← Zur Übersicht».
+-->
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Persönlicher Lernpfad für TigerPython: Selbsteinschätzung und passende Aufgaben zu Variablen, Text und Zahlen, if/elif/else, for i in range, while und def mit Parametern.">
+<title>TigerPython Lernpfad</title>
+<meta name="claude:search" content="Interaktiver Lernpfad für einen TigerPython-Grundkurs. Lernende schätzen sich zu acht Themen selbst ein und erhalten danach passende Übungsaufgaben in Etappen: Ausgabe vorhersagen, Lücken füllen, Auswahlfragen und Programmieraufgaben mit sofortiger Rückmeldung. Dunkles Terminal-Design in Nord-Farben mit Monospace-Titeln, Codeblöcken, Fortschrittsbalken und Zeitleiste der Etappen.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,400;0,600;1,400&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: Kapitelleiste links (sticky), rechts Theorie und Übungskarten; auf dem Handy wird die Leiste zur waagrechten Kapitelzeile */
+:root{
+  --nord0:#2E3440;--nord1:#3B4252;--nord2:#434C5E;--nord3:#4C566A;
+  --nord4:#D8DEE9;--nord5:#E5E9F0;--nord6:#ECEFF4;
+  --nord7:#8FBCBB;--nord8:#88C0D0;--nord9:#81A1C1;--nord10:#5E81AC;
+  --nord11:#BF616A;--nord12:#D08770;--nord13:#EBCB8B;--nord14:#A3BE8C;--nord15:#B48EAD;
+  --bg:var(--nord0);--surface:var(--nord1);--surface-2:var(--nord2);
+  --text:var(--nord6);--muted:var(--nord4);--accent:var(--nord8);
+  --ok:var(--nord14);--warn:var(--nord13);--bad:var(--nord11);--special:var(--nord15);
+  --font:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Google Sans Code",ui-monospace,"Cascadia Code",Consolas,"SF Mono",monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+button,input,textarea{font:inherit;color:inherit}
+a{color:var(--accent)}
+code,pre,kbd,textarea.mono,.mono{font-family:var(--mono)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 64px}
+
+/* Kopf */
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;padding-bottom:22px;border-bottom:1px solid var(--surface-2);margin-bottom:28px}
+.brand .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--nord7);text-transform:uppercase}
+.brand .eyebrow a.back{color:var(--nord7);text-decoration:none}.brand .eyebrow a.back:hover{text-decoration:underline}
+.brand h1{margin:2px 0 4px;font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.15;text-wrap:balance}
+.brand h1 span{font-family:var(--mono);font-weight:600;color:var(--accent)}
+.brand p{margin:0;color:var(--muted);max-width:62ch}
+.overall{min-width:240px;flex:0 1 300px}
+.overall .lbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px;align-items:start}
+nav.chapters{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}
+nav.chapters ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+nav.chapters a{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:8px;padding:9px 10px;border-radius:8px;text-decoration:none;color:var(--muted);border:1px solid transparent}
+nav.chapters a:hover{background:var(--surface);color:var(--text)}
+nav.chapters a[aria-current="page"]{background:var(--surface);color:var(--text);border-color:var(--surface-2)}
+nav.chapters .num{font-family:var(--mono);font-size:13px;color:var(--nord9)}
+nav.chapters a[aria-current="page"] .num{color:var(--accent)}
+nav.chapters .name{font-weight:600;font-size:15px;line-height:1.3}
+nav.chapters .cnt{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
+nav.chapters .mini{grid-column:2 / 4;height:3px;background:var(--surface-2);border-radius:2px;overflow:hidden}
+nav.chapters .mini i{display:block;height:100%;background:var(--ok)}
+.side-tools{margin-top:20px;padding-top:16px;border-top:1px solid var(--surface-2);display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--muted)}
+.toggle{display:flex;align-items:center;gap:8px;cursor:pointer}
+.toggle input{accent-color:var(--nord8);width:16px;height:16px}
+.linkbtn{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer;text-align:left;font-size:14px}
+.linkbtn:hover{color:var(--text)}
+.confirm{background:var(--surface);border:1px solid var(--bad);border-radius:8px;padding:10px 12px;font-size:14px}
+.confirm .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+
+/* Hauptbereich */
+main{min-width:0}
+.ch-head .eyebrow{font-family:var(--mono);font-size:13px;color:var(--nord7);letter-spacing:.06em;text-transform:uppercase}
+.ch-head h2{font-size:clamp(26px,3.4vw,34px);margin:4px 0 12px;line-height:1.2;text-wrap:balance}
+.theory{background:var(--surface);border:1px solid var(--surface-2);border-radius:12px;padding:22px clamp(16px,3vw,28px);margin-bottom:36px;display:flex;flex-direction:column;gap:14px}
+.theory p{margin:0;max-width:70ch}
+.theory h3{margin:0;font-size:15px;font-family:var(--mono);font-weight:600;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+.merke{border-left:3px solid var(--special);background:rgba(180,142,173,.10);padding:12px 16px;border-radius:0 8px 8px 0}
+.merke strong{color:var(--special)}
+p code,li code,.merke code,td code,.q code{font-size:.9em;background:var(--nord0);padding:1px 5px;border-radius:4px;border:1px solid var(--surface-2)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;font-size:15px;min-width:420px}
+th,td{text-align:left;padding:6px 14px 6px 0;border-bottom:1px solid var(--surface-2)}
+th{font-weight:600;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+td.m{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* Codeblöcke */
+.codebox{position:relative;background:var(--nord0);border:1px solid var(--surface-2);border-radius:10px;overflow:hidden;min-width:0}
+.codebox pre{margin:0;padding:14px 16px;overflow-x:auto;font-size:.9em;line-height:1.5;tab-size:4}
+.codebox .copy{position:absolute;top:8px;right:8px;background:var(--surface);border:1px solid var(--surface-2);border-radius:6px;font-family:var(--mono);font-size:12px;padding:3px 9px;color:var(--muted);cursor:pointer}
+.codebox .copy:hover{color:var(--text);border-color:var(--nord3)}
+.io{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
+.outbox{background:var(--nord0);border:1px dashed var(--nord3);border-radius:10px;padding:10px 16px;min-width:0}
+.outbox .t,.label{font-family:var(--mono);font-size:12px;color:var(--nord7);text-transform:uppercase;letter-spacing:.06em}
+.outbox pre{margin:4px 0 0;font-size:.9em;line-height:1.5;overflow-x:auto;color:var(--nord5)}
+.kw{color:var(--nord9);font-weight:600}.st{color:var(--nord14)}.nu{color:var(--nord15)}.fn{color:var(--nord8)}
+.cm{color:var(--nord4);opacity:.6;font-style:italic}
+
+/* Übungen */
+.ex-intro{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.ex-intro h3{margin:0;font-size:22px}
+.ex-intro span{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.exlist{display:flex;flex-direction:column;gap:16px}
+.ex{background:var(--surface);border:1px solid var(--surface-2);border-radius:12px;padding:16px clamp(14px,2.6vw,22px) 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ex.done{border-color:rgba(163,190,140,.45)}
+.ex-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ex-no{font-family:var(--mono);font-weight:600;font-size:14px;color:var(--text);background:var(--nord0);border:1px solid var(--surface-2);border-radius:6px;padding:2px 8px;font-variant-numeric:tabular-nums}
+.tag{font-family:var(--mono);font-size:12px;display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+.tag::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c)}
+.status{margin-left:auto;font-family:var(--mono);font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--surface-2);color:var(--muted)}
+.ex.done .status{background:var(--ok);border-color:var(--ok);color:var(--nord0);font-weight:600}
+.q{margin:0;max-width:70ch}
+.inputs{font-family:var(--mono);font-size:13px;color:var(--nord0);background:var(--nord13);border-radius:6px;padding:2px 9px;align-self:flex-start}
+textarea.answer{width:100%;min-height:3.2em;resize:vertical;background:var(--nord0);border:1px solid var(--nord3);border-radius:8px;padding:10px 14px;font-size:.9em;line-height:1.5;color:var(--nord6)}
+textarea.answer:focus{border-color:var(--accent);outline:none}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--nord3);background:var(--nord2);border-radius:8px;padding:7px 14px;font-size:15px;font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--nord9)}
+.btn.primary{background:var(--nord10);border-color:var(--nord10);color:var(--nord6)}
+.btn.primary:hover{background:var(--nord9);border-color:var(--nord9);color:var(--nord0)}
+.btn.ghost{background:transparent}
+.fb{font-size:15px;padding:9px 14px;border-radius:8px;border:1px solid}
+.fb.good{border-color:var(--ok);background:rgba(163,190,140,.12)}
+.fb.good b{color:var(--ok)}
+.fb.badfb{border-color:var(--bad);background:rgba(191,97,106,.14)}
+.fb.badfb b{color:#e3a2a8}
+.fb.info{border-color:var(--nord3);background:var(--nord0)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--nord0);border:1px solid var(--surface-2);border-radius:8px;padding:9px 12px;cursor:pointer;font-size:15px}
+.opt:hover{border-color:var(--nord9)}
+.opt .k{font-family:var(--mono);color:var(--nord9);font-weight:600}
+.opt.right{border-color:var(--ok);background:rgba(163,190,140,.12)}
+.opt.wrong{border-color:var(--bad);background:rgba(191,97,106,.12);opacity:.85}
+.opt code{font-family:var(--mono);font-size:.9em}
+input.gap{font-family:var(--mono);font-size:1em;background:var(--nord2);border:1px solid var(--nord9);border-radius:4px;padding:0 4px;color:var(--nord6);min-width:3ch;text-align:center}
+input.gap.ok{border-color:var(--ok);background:rgba(163,190,140,.18)}
+input.gap.no{border-color:var(--bad);background:rgba(191,97,106,.18)}
+.solution{display:flex;flex-direction:column;gap:8px}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}
+.chk input{accent-color:var(--nord14);width:18px;height:18px}
+.hint{font-size:15px;color:var(--muted)}
+.hint b{color:var(--nord13)}
+.next{margin-top:32px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.next a{display:inline-flex;flex-direction:column;padding:12px 18px;border:1px solid var(--surface-2);border-radius:10px;background:var(--surface);text-decoration:none;color:var(--text);min-width:0}
+.next a small{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.next a:hover{border-color:var(--nord9)}
+.empty{color:var(--muted);padding:20px;border:1px dashed var(--nord3);border-radius:12px}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:20px}
+  nav.chapters{position:static}
+  nav.chapters ol{flex-direction:row;overflow-x:auto;padding-bottom:6px}
+  nav.chapters li{flex:0 0 auto}
+  nav.chapters a{grid-template-columns:auto auto auto}
+  nav.chapters .mini{display:none}
+  .side-tools{flex-direction:row;flex-wrap:wrap;gap:12px 20px;margin-top:10px;padding-top:10px}
+  .io{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Lernpfad: Selbsteinschätzung */
+.intro{background:var(--surface);border:1px solid var(--surface-2);border-radius:12px;padding:20px clamp(16px,3vw,26px);margin-bottom:24px}
+.intro h2{margin:0 0 8px;font-size:clamp(22px,3vw,28px)}
+.intro p{margin:0 0 8px;max-width:70ch}
+.intro p:last-child{margin-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted);margin-top:10px}
+.rate-list{display:flex;flex-direction:column;gap:12px}
+.rate{background:var(--surface);border:1px solid var(--surface-2);border-radius:12px;padding:14px clamp(14px,2.6vw,20px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center}
+.rate .tname{font-weight:700;font-size:17px}
+.rate .tname code{font-family:var(--mono);color:var(--accent);font-weight:600}
+.rate .tdesc{color:var(--muted);font-size:15px}
+.seg{display:flex;border:1px solid var(--nord3);border-radius:10px;overflow:hidden}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:block;padding:8px 12px;font-size:14px;font-weight:600;color:var(--muted);border-left:1px solid var(--nord3);white-space:nowrap}
+.seg label:first-child span{border-left:0}
+.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:-2px}
+.seg input:checked+span{color:var(--nord0)}
+.seg input[value="gut"]:checked+span{background:var(--nord14)}
+.seg input[value="unsicher"]:checked+span{background:var(--nord13)}
+.seg input[value="problem"]:checked+span{background:var(--nord12)}
+.rate.unset{border-color:var(--nord3);border-style:dashed}
+.rate-actions{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.rate-actions .note{color:var(--muted);font-size:14px}
+
+/* Lernpfad: Übersicht */
+.badge{font-family:var(--mono);font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;color:var(--nord0);white-space:nowrap}
+.badge.gut{background:var(--nord14)}.badge.unsicher{background:var(--nord13)}.badge.problem{background:var(--nord12)}.badge.final{background:var(--nord15)}
+.path{list-style:none;margin:0;padding:0;position:relative}
+.path::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:var(--surface-2)}
+.path li{position:relative;padding-left:56px;margin-bottom:12px}
+.path .dot{position:absolute;left:4px;top:14px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-weight:600;font-size:14px;background:var(--nord1);border:2px solid var(--nord3);color:var(--muted)}
+.path li.complete .dot{background:var(--ok);border-color:var(--ok);color:var(--nord0)}
+.path li.started .dot{border-color:var(--accent);color:var(--accent)}
+.path a.stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--surface-2);border-radius:12px;padding:12px 16px}
+.path a.stage:hover{border-color:var(--nord9)}
+.path .st-title{font-weight:700}
+.path .st-sub{grid-column:1 / -1;font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.path .st-bar{flex:1 1 120px;max-width:200px;height:5px;background:var(--surface-2);border-radius:3px;overflow:hidden}
+.path .st-bar i{display:block;height:100%;background:var(--ok)}
+.focus{border-left:3px solid var(--nord12);background:rgba(208,135,112,.10);padding:12px 16px;border-radius:0 8px 8px 0;margin-bottom:22px;max-width:76ch}
+.focus strong{color:var(--nord12)}
+.top-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+details.theory-d{background:var(--surface);border:1px solid var(--surface-2);border-radius:12px;margin-bottom:30px}
+details.theory-d>summary{cursor:pointer;padding:14px clamp(16px,3vw,24px);font-family:var(--mono);font-size:14px;font-weight:600;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+details.theory-d .theory{border:0;margin:0;padding-top:4px;background:transparent}
+.more{margin-top:16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.more p{margin:0;color:var(--muted);font-size:15px;max-width:70ch}
+.ch-head .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.ch-head .row h2{margin:4px 0 0}
+.ch-head p.lead{margin:0 0 20px;color:var(--muted);max-width:70ch}
+nav.chapters .name small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+nav.chapters .lvl{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:6px;vertical-align:middle}
+@media (max-width:640px){.rate{grid-template-columns:minmax(0,1fr)}.seg label{flex:1 1 0}.seg span{padding:8px 6px;font-size:13px;white-space:normal;text-align:center;height:100%;display:flex;align-items:center;justify-content:center}}
+/* Fehler finden */
+.codebox.lines{padding:8px 0;display:flex;flex-direction:column}
+.ln{display:flex;gap:14px;align-items:baseline;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:3px 16px 3px 10px;cursor:pointer;font-family:var(--mono);font-size:.9em;line-height:1.5;white-space:pre;color:var(--text);min-height:1.5em}
+.ln:hover{background:var(--nord1);border-left-color:var(--nord9)}
+.ln .lno{color:var(--nord3);min-width:2ch;text-align:right;font-size:.85em}
+.ln code{white-space:pre;font-family:var(--mono)}
+.ln.right{background:rgba(163,190,140,.14);border-left-color:var(--ok)}
+.ln.wrong{background:rgba(191,97,106,.14);border-left-color:var(--bad)}
+/* Tracing */
+table.trace{min-width:0}
+table.trace td{padding:4px 10px 4px 0;font-size:14px;white-space:nowrap}
+table.trace th.m{font-family:var(--mono);text-transform:none;color:var(--accent);font-size:14px}
+input.gap.cell{width:7ch;min-width:0;padding:3px 4px;font-size:15px}
+/* Rückblick */
+.review{margin-top:24px}
+.review h3{font-size:22px;margin:0 0 6px}
+.review .sum,.review .note{color:var(--muted);margin:0 0 12px}
+table.cmp td{vertical-align:middle;padding:8px 14px 8px 0}
+.chg{font-weight:600;font-size:14px;white-space:nowrap}.chg.up{color:var(--ok)}.chg.down{color:#e3a2a8}.chg.same{color:var(--muted)}
+.review .focus{margin-top:18px}
+@media (max-width:640px){input.gap.cell{width:5ch}table.trace td{padding-right:6px}}
+
+/* ===== Terminal-Design wie die Repo-Seiten (Nord Polar Night, 13.12.2026) ===== */
+:root{
+  --nord0:#2E3440;--nord1:#3B4252;--nord2:#434C5E;--nord3:#4C566A;
+  --nord4:#D8DEE9;--nord5:#E5E9F0;--nord6:#ECEFF4;
+  --nord7:#88C0D0;--nord8:#88C0D0;--nord9:#9AB4D3;--nord10:#4C6A92;
+  --nord11:#BF616A;--nord12:#D08770;--nord13:#EBCB8B;--nord14:#A3BE8C;--nord15:#C8A8C2;
+}
+body{background:var(--nord0)}
+h2,h3,.rate .tname,.path .st-title,.badge,.btn,nav.chapters .name,.ex-no,.label{font-family:var(--mono)}
+.brand h1{font-family:var(--font);font-weight:800;color:var(--nord14)}
+.brand h1 span{font-family:var(--font);font-weight:800;color:var(--nord14)}
+.btn.primary{background:var(--nord10);border-color:var(--nord10);color:var(--nord6)}
+.btn.primary:hover{background:var(--nord9);border-color:var(--nord9);color:var(--nord0)}
+.ex,.intro,.rate,.theory,.codebox,.outbox,.path a.stage,details.theory-d,.btn,.opt,.fb,.seg,.next a,nav.chapters a,textarea.answer,.focus,.merke,.confirm,.empty,input.gap{border-radius:4px!important}
+.badge,.path .dot{border-radius:3px}
+</style>
+<link rel="stylesheet" href="terminal.css">
+</head>
+<body>
+<nav class="t-home" aria-label="Navigation"><a href="index.html">← Zur Übersicht</a></nav>
+<div class="wrap" id="app"></div>
+<script>
+const TOPICS = [
+{ id:"var", title:"Variablen und print", short:"Variablen", ask:"Werte in Variablen speichern, rechnen und mit print ausgeben",
+  theory:[
+    ["p","Eine Variable merkt sich einen Wert. Mit <code>=</code> weisen Sie einen Wert zu. Rechts vom <code>=</code> wird zuerst ausgerechnet, dann wird das Ergebnis links gespeichert. Mit <code>print()</code> geben Sie Werte aus, mehrere Werte trennen Sie mit Komma."],
+    ["code",'x = 4\nx = x + 1\nprint("x ist", x)',"x ist 5"],
+    ["merke","<code>x = x + 1</code> heisst: Nimm den alten Wert von <code>x</code>, zähle 1 dazu und speichere das Ergebnis wieder in <code>x</code>. So zählen Sie in allen Schleifen."]
+  ],
+  ex:[
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'a = 5\nb = 3\nprint(a + b)',out:"8"},
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'print("Summe:", 4 + 6)\nprint("4 + 6")',out:"Summe: 10\n4 + 6",why:"Was in Anführungszeichen steht, ist Text und wird nicht ausgerechnet."},
+    {s:1,t:"mc",q:"Welche Zeile erhöht den Wert von <code>x</code> um 1?",opts:["<code>x + 1</code>","<code>x = x + 1</code>","<code>x == x + 1</code>","<code>x + 1 = x</code>"],ok:1,why:"Rechts wird gerechnet, links steht die Variable, in der das Ergebnis gespeichert wird."},
+    {s:2,t:"vor",q:"Was gibt dieses Programm aus?",code:'x = 2\nx = x + 1\nx = x * 3\nprint(x)',out:"9",why:"Zuerst wird x zu 3, dann zu 3 * 3 = 9."},
+    {s:2,t:"vor",q:"Was gibt dieses Programm aus?",code:'name = "Lia"\nprint("Hallo", name)\nprint("name")',out:"Hallo Lia\nname",why:"Ohne Anführungszeichen wird der Inhalt der Variable ausgegeben, mit Anführungszeichen das Wort selbst."},
+    {s:2,t:"lue",q:"Das Programm soll den Preis für 3 Billette zu 12 Franken ausrechnen und <code>Total: 36</code> ausgeben. Füllen Sie die Lücken.",code:'preis = 12\nanzahl = 3\ntotal = preis __ anzahl\nprint("Total:", __)',gaps:[["*"],["total"]]},
+    {s:3,t:"vor",q:"Was gibt dieses Programm aus?",code:'a = 7\nb = a\na = a + 3\nprint(a, b)',out:"10 7",why:"b bekommt den Wert 7. Wenn a später verändert wird, bleibt b bei 7."},
+    {s:3,t:"code",q:"Speichern Sie die Breite 8 und die Höhe 5 eines Rechtecks in zwei Variablen. Geben Sie Fläche und Umfang aus, zum Beispiel <code>Fläche: 40</code> und <code>Umfang: 26</code>.",sol:'breite = 8\nhoehe = 5\nflaeche = breite * hoehe\numfang = 2 * breite + 2 * hoehe\nprint("Fläche:", flaeche)\nprint("Umfang:", umfang)'}
+  ]},
+{ id:"typen", title:"Text und Zahlen", short:"Text und Zahlen", ask:"Text, ganze Zahlen und Kommazahlen unterscheiden und richtig damit rechnen",
+  theory:[
+    ["p","Python unterscheidet Text und Zahlen. Text steht immer in Anführungszeichen, Zahlen nie. Kommazahlen schreiben Sie mit Punkt. Mit Zahlen wird gerechnet, bei Texten hängt <code>+</code> aneinander und <code>*</code> wiederholt."],
+    ["table",["Wert","Bedeutung"],[["7","ganze Zahl (int)"],["1.75","Kommazahl (float)"],["\"Lea\"","Text (str)"],["\"7\"","Text, auch wenn er nur aus einer Ziffer besteht"]]],
+    ["code",'zahl = 7\ntext = "7"\nprint(zahl * 2)\nprint(text * 2)',"14\n77"],
+    ["merke","Sobald eine Kommazahl beteiligt ist oder mit <code>/</code> geteilt wird, ist auch das Ergebnis eine Kommazahl: <code>8 / 2</code> ergibt <code>4.0</code>."]
+  ],
+  ex:[
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'name = "Mia"\nprint("Hallo", name)',out:"Hallo Mia"},
+    {s:1,t:"mc",q:'Welche Art Wert ist in <code>wert = "15"</code> gespeichert?',opts:["Eine ganze Zahl","Eine Kommazahl","Ein Text","Nichts, es gibt eine Fehlermeldung"],ok:2,why:"Der Wert steht in Anführungszeichen, also ist er Text, auch wenn er nur aus Ziffern besteht."},
+    {s:2,t:"vor",q:"Was gibt dieses Programm aus?",code:'zahl = 4\ntext = "4"\nprint(zahl * 3)\nprint(text * 3)',out:"12\n444",why:"Eine Zahl wird mal 3 gerechnet, ein Text wird dreimal aneinandergehängt."},
+    {s:2,t:"mc",q:"Was gibt dieses Programm aus?",code:'a = "5"\nb = "7"\nprint(a + b)',opts:["12","57","5 7","Eine Fehlermeldung"],ok:1,why:"\"5\" und \"7\" sind Texte. <code>+</code> hängt Texte aneinander."},
+    {s:2,t:"lue",q:"Speichern Sie das Alter 16 und geben Sie aus, wie alt man in 10 Jahren ist: <code>In 10 Jahren: 26</code>. Füllen Sie die Lücken.",code:'alter = __\nprint("In 10 Jahren:", alter __ 10)',gaps:[["16"],["+"]]},
+    {s:3,t:"vor",q:"Was gibt dieses Programm aus?",code:'preis = 20\nrabatt = preis / 4\nprint(preis - rabatt)',out:"15.0",why:"Eine Division mit / ergibt immer eine Kommazahl: 20 / 4 = 5.0, und 20 - 5.0 = 15.0."},
+    {s:3,t:"code",q:"Speichern Sie zwei Zahlen in den Variablen <code>a</code> und <code>b</code>. Geben Sie Summe, Differenz und Produkt aus, jeweils mit einer kurzen Beschriftung. Ändern Sie danach die Zahlen und starten Sie das Programm erneut.",sol:'a = 12\nb = 5\nprint("Summe:", a + b)\nprint("Differenz:", a - b)\nprint("Produkt:", a * b)'}
+  ]},
+{ id:"if", title:"Entscheiden mit if und else", short:"if / else", ask:"Mit if und else je nach Bedingung etwas anderes tun",
+  theory:[
+    ["p","Mit <code>if</code> prüft ein Programm eine Bedingung. Ist sie wahr, wird der eingerückte Block ausgeführt. Sonst wird der Block nach <code>else</code> ausgeführt. Nach Bedingung und <code>else</code> steht immer ein Doppelpunkt."],
+    ["code",'temperatur = 28\nif temperatur > 25:\n    print("Ab in die Badi!")\nelse:\n    print("Lieber ins Kino.")',"Ab in die Badi!"],
+    ["table",["Vergleich","Bedeutung"],[["==","ist gleich"],["!=","ist ungleich"],["<  >","kleiner, grösser"],["<=  >=","kleiner oder gleich, grösser oder gleich"]]],
+    ["merke","Ein einzelnes <code>=</code> speichert einen Wert, <code>==</code> vergleicht zwei Werte."]
+  ],
+  ex:[
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'x = 7\nif x > 5:\n    print("gross")\nelse:\n    print("klein")',out:"gross"},
+    {s:1,t:"mc",q:"Mit welchem Zeichen prüfen Sie, ob zwei Werte gleich sind?",opts:["<code>=</code>","<code>==</code>","<code>!=</code>","<code>=></code>"],ok:1},
+    {s:2,t:"vor",q:"Was gibt dieses Programm aus?",code:'alter = 12\nif alter >= 16:\n    print("Eintritt erlaubt")\nelse:\n    print("Zu jung")\nprint("Tschüss")',out:"Zu jung\nTschüss",why:"Die letzte Zeile ist nicht eingerückt. Sie gehört nicht zu else und wird immer ausgeführt."},
+    {s:2,t:"vor",q:"Was gibt dieses Programm aus?",code:'a = 4\nb = 9\nif a > b:\n    print(a)\nelse:\n    print(b)',out:"9",why:"Das Programm gibt die grössere der beiden Zahlen aus."},
+    {s:2,t:"mc",q:"Warum funktioniert dieses Programm nicht?",code:'x = 3\nif x > 5\n    print("gross")\nelse:\n    print("klein")',opts:["Nach der Bedingung fehlt der Doppelpunkt.","Nach else fehlt eine Bedingung.","print darf nicht eingerückt sein.","3 ist kleiner als 5."],ok:0},
+    {s:3,t:"vor",q:"Was gibt dieses Programm aus?",code:'x = 10\nif x % 2 == 0:\n    print(x, "ist gerade")\nelse:\n    print(x, "ist ungerade")',out:"10 ist gerade",why:"% gibt den Rest der Division. 10 geteilt durch 2 hat Rest 0."},
+    {s:3,t:"lue",q:"Das Programm soll <code>positiv</code> ausgeben, wenn die Zahl grösser als 0 ist, sonst <code>nicht positiv</code>. Füllen Sie die Lücken.",code:'zahl = -3\nif zahl __ 0__\n    print("positiv")\n__:\n    print("nicht positiv")',gaps:[[">"],[":"],["else"]]},
+    {s:3,t:"code",q:"Speichern Sie ein Passwort in einer Variable. Ist es <code>tiger123</code>, geben Sie <code>Zugang gewährt</code> aus, sonst <code>Falsches Passwort</code>. Testen Sie beide Fälle, indem Sie den Wert ändern.",sol:'passwort = "tiger123"\nif passwort == "tiger123":\n    print("Zugang gewährt")\nelse:\n    print("Falsches Passwort")'}
+  ]},
+{ id:"elif", title:"Mehrere Fälle mit if, elif und else", short:"if / elif / else", ask:"Mehr als zwei Fälle mit if, elif und else unterscheiden",
+  theory:[
+    ["p","Mit <code>elif</code> prüfen Sie weitere Bedingungen. Python geht von oben nach unten und führt nur den <b>ersten</b> Block aus, dessen Bedingung wahr ist. Alle weiteren werden übersprungen. <code>else</code> fängt alles auf, was übrig bleibt."],
+    ["code",'note = 4.5\nif note >= 5.5:\n    print("sehr gut")\nelif note >= 4:\n    print("genügend")\nelse:\n    print("ungenügend")',"genügend"],
+    ["merke","Die Reihenfolge ist wichtig: Die strengste Bedingung kommt zuerst. Ein neues <code>if</code> beginnt eine neue, unabhängige Entscheidung."]
+  ],
+  ex:[
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'note = 5\nif note >= 5.5:\n    print("sehr gut")\nelif note >= 4:\n    print("genügend")\nelse:\n    print("ungenügend")',out:"genügend"},
+    {s:1,t:"mc",q:"Wie viele Blöcke einer if-elif-else-Kette werden höchstens ausgeführt?",opts:["genau einer","zwei","alle, deren Bedingung wahr ist","immer alle"],ok:0,why:"Sobald eine Bedingung wahr ist, wird ihr Block ausgeführt und der Rest übersprungen."},
+    {s:2,t:"vor",q:"Was gibt dieses Programm aus?",code:'temp = 25\nif temp > 30:\n    print("heiss")\nelif temp > 20:\n    print("warm")\nelif temp > 10:\n    print("mild")\nelse:\n    print("kalt")',out:"warm",why:"25 > 20 ist die erste wahre Bedingung. 25 > 10 wäre auch wahr, wird aber nicht mehr geprüft."},
+    {s:2,t:"lue",q:"Ampel: Bei <code>rot</code> soll <code>Stopp</code>, bei <code>gelb</code> soll <code>Achtung</code> und sonst <code>Fahren</code> erscheinen. Füllen Sie die Lücken.",code:'farbe = "gelb"\nif farbe == "rot":\n    print("Stopp")\n__ farbe == "gelb":\n    print("Achtung")\n__:\n    print("Fahren")',gaps:[["elif"],["else"]]},
+    {s:2,t:"vor",q:"Achtung, Falle: Was gibt dieses Programm aus?",code:'x = 15\nif x > 10:\n    print("A")\nelif x > 5:\n    print("B")\nif x > 12:\n    print("C")',out:"A\nC",why:"Das zweite if beginnt eine neue Entscheidung und wird deshalb auch geprüft."},
+    {s:3,t:"vor",q:"Was gibt dieses Programm aus?",code:'punkte = 95\nif punkte >= 50:\n    print("bestanden")\nelif punkte >= 90:\n    print("Bestnote")\nelse:\n    print("nicht bestanden")',out:"bestanden",why:"95 >= 50 ist schon wahr, deshalb wird elif gar nicht mehr geprüft. Die Bedingung >= 90 müsste zuerst stehen."},
+    {s:3,t:"code",q:"Billettpreis: Speichern Sie das Alter in einer Variable. Unter 6 Jahren ist der Eintritt gratis, unter 16 Jahren kostet er 8 Franken, ab 65 Jahren 10 Franken und sonst 15 Franken. Geben Sie den Preis aus und testen Sie mehrere Alter.",hint:"Prüfen Sie die Fälle in einer sinnvollen Reihenfolge: zuerst unter 6, dann unter 16.",sol:'alter = 12\nif alter < 6:\n    print("Gratis")\nelif alter < 16:\n    print("8 Franken")\nelif alter >= 65:\n    print("10 Franken")\nelse:\n    print("15 Franken")'}
+  ]},
+{ id:"andor", title:"Bedingungen verknüpfen mit and und or", short:"and / or", ask:"Mehrere Bedingungen mit and, or und not verknüpfen",
+  theory:[
+    ["p","Mit <code>and</code> und <code>or</code> verknüpfen Sie zwei Bedingungen. Bei <code>and</code> müssen <b>beide</b> wahr sein, bei <code>or</code> genügt <b>eine</b>. <code>not</code> kehrt eine Bedingung um."],
+    ["code",'alter = 14\nif alter >= 12 and alter <= 16:\n    print("Jugendtarif")\nif alter < 6 or alter >= 65:\n    print("Rabatt")',"Jugendtarif"],
+    ["table",["Ausdruck","wahr, wenn …"],[["a and b","a und b beide wahr sind"],["a or b","mindestens eines wahr ist"],["not a","a falsch ist"]]],
+    ["merke","Schreiben Sie auf beiden Seiten eine vollständige Bedingung: <code>x > 3 and x < 10</code>, nicht <code>x > 3 and < 10</code>."]
+  ],
+  ex:[
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'alter = 15\nif alter >= 12 and alter <= 16:\n    print("Jugendtarif")\nelse:\n    print("Normaltarif")',out:"Jugendtarif"},
+    {s:1,t:"mc",q:"Wann ist <code>a and b</code> wahr?",opts:["Wenn a wahr ist.","Wenn mindestens eines wahr ist.","Wenn beide wahr sind.","Wenn beide falsch sind."],ok:2},
+    {s:2,t:"vor",q:"Was gibt dieses Programm aus?",code:'wetter = "Regen"\ntemp = 18\nif wetter == "Sonne" or temp > 25:\n    print("Badi")\nelse:\n    print("Museum")',out:"Museum",why:"Beide Bedingungen sind falsch, deshalb gilt auch die or-Verknüpfung als falsch."},
+    {s:2,t:"lue",q:"Bei <code>Samstag</code> oder <code>Sonntag</code> soll <code>Wochenende</code> erscheinen. Füllen Sie die Lücken.",code:'tag = "Samstag"\nif tag == "Samstag" __ tag __ "Sonntag":\n    print("Wochenende")',gaps:[["or"],["=="]]},
+    {s:2,t:"vor",q:"Was gibt dieses Programm aus?",code:'x = 1\nfor i in range(10):\n    if x % 2 == 0 and x > 5:\n        print(x)\n    x = x + 1',out:"6\n8\n10"},
+    {s:3,t:"vor",q:"Achtung, Falle: Was gibt dieses Programm aus?",code:'x = 5\nif x > 3 or x > 10:\n    print("A")\nif x > 3 and x > 10:\n    print("B")\nif not x > 10:\n    print("C")',out:"A\nC",why:"x > 10 ist falsch. Bei or genügt x > 3, bei and nicht. not macht aus falsch wahr."},
+    {s:3,t:"code",q:"Schreiben Sie eine Funktion <code>eintritt(alter)</code>. Unter 6 Jahren oder ab 80 Jahren ist der Eintritt <code>gratis</code>, sonst kostet er <code>12 Franken</code>. Rufen Sie die Funktion mit 4, 30 und 85 auf.",sol:'def eintritt(alter):\n    if alter < 6 or alter >= 80:\n        print("gratis")\n    else:\n        print("12 Franken")\n\neintritt(4)\neintritt(30)\neintritt(85)'}
+  ]},
+{ id:"for", title:"Wiederholen mit for i in range", short:"for i in range", ask:"Etwas eine feste Anzahl Mal wiederholen und dabei mit x = x + 1 zählen",
+  theory:[
+    ["p","<code>for i in range(3):</code> wiederholt den eingerückten Block genau 3-mal. Die Variable <code>i</code> brauchen wir nur zum Wiederholen, wir benutzen sie im Block nie. Wenn Sie zählen wollen, nehmen Sie eine eigene Variable und erhöhen sie mit <code>x = x + 1</code>."],
+    ["code",'for i in range(3):\n    print("Hip hip hurra!")',"Hip hip hurra!\nHip hip hurra!\nHip hip hurra!"],
+    ["code",'x = 1\nfor i in range(4):\n    print(x)\n    x = x + 1',"1\n2\n3\n4"],
+    ["merke","Der Startwert (<code>x = 1</code>) steht <b>vor</b> der Schleife, das Erhöhen (<code>x = x + 1</code>) eingerückt <b>in</b> der Schleife. Die Zahl in <code>range()</code> darf auch eine Variable sein."]
+  ],
+  ex:[
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'for i in range(3):\n    print("Hallo")',out:"Hallo\nHallo\nHallo"},
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'for i in range(2):\n    print("A")\nprint("B")',out:"A\nA\nB",why:"Nur die eingerückte Zeile wird wiederholt."},
+    {s:1,t:"mc",q:"Wie oft wird der Block ausgeführt?",code:'for i in range(5):\n    print("*")',opts:["4-mal","5-mal","6-mal","unendlich oft"],ok:1},
+    {s:2,t:"vor",q:"Was gibt dieses Programm aus?",code:'x = 1\nfor i in range(4):\n    print("*" * x)\n    x = x + 1',out:"*\n**\n***\n****"},
+    {s:2,t:"lue",q:"Das Programm soll von 5 bis 1 herunterzählen und dann <code>Start!</code> ausgeben. Füllen Sie die Lücken.",code:'x = 5\nfor i in range(__):\n    print(x)\n    x = x __ 1\nprint("Start!")',gaps:[["5"],["-"]]},
+    {s:2,t:"vor",q:"Was gibt dieses Programm aus?",code:'summe = 0\nx = 1\nfor i in range(5):\n    summe = summe + x\n    x = x + 1\nprint(summe)',out:"15",why:"1 + 2 + 3 + 4 + 5 = 15. print steht nach der Schleife und wird nur einmal ausgeführt."},
+    {s:3,t:"vor",q:"Achtung, Falle: Was gibt dieses Programm aus?",code:'for i in range(3):\n    x = 1\n    print(x)\n    x = x + 1',out:"1\n1\n1",why:"x = 1 steht in der Schleife und setzt x bei jedem Durchgang wieder auf 1. Der Startwert gehört vor die Schleife."},
+    {s:3,t:"vor",q:"Was gibt dieses Programm aus?",code:'x = 1\nfor i in range(6):\n    if x % 2 == 0:\n        print(x, "gerade")\n    x = x + 1',out:"2 gerade\n4 gerade\n6 gerade"},
+    {s:3,t:"code",q:"Einmaleins: Speichern Sie eine Zahl in <code>n</code> und geben Sie ihre Reihe von <code>1 x 7 = 7</code> bis <code>10 x 7 = 70</code> aus. Benutzen Sie <code>for i in range(10)</code> und zählen Sie mit <code>x = x + 1</code>.",sol:'n = 7\nx = 1\nfor i in range(10):\n    print(x, "x", n, "=", x * n)\n    x = x + 1'},
+    {s:3,t:"code",q:"Berechnen Sie die Summe aller Zahlen von 1 bis 100. (Kontrolle: 5050)",sol:'summe = 0\nx = 1\nfor i in range(100):\n    summe = summe + x\n    x = x + 1\nprint(summe)'}
+  ]},
+{ id:"while", title:"Wiederholen mit while", short:"while", ask:"Wiederholen, solange eine Bedingung gilt",
+  theory:[
+    ["p","<code>while</code> wiederholt einen Block, <b>solange</b> die Bedingung wahr ist. Vor jedem Durchgang wird die Bedingung neu geprüft. Im Block muss sich etwas ändern, sonst läuft die Schleife endlos."],
+    ["code",'x = 1\nwhile x <= 3:\n    print(x)\n    x = x + 1\nprint("fertig")',"1\n2\n3\nfertig"],
+    ["merke","Nehmen Sie <code>for i in range()</code>, wenn Sie wissen, wie oft wiederholt wird. Nehmen Sie <code>while</code>, wenn es von einer Bedingung abhängt, zum Beispiel davon, wann eine Summe einen Wert überschreitet."]
+  ],
+  ex:[
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'x = 1\nwhile x <= 3:\n    print(x)\n    x = x + 1',out:"1\n2\n3"},
+    {s:1,t:"mc",q:"Was passiert bei diesem Programm?",code:'x = 1\nwhile x < 5:\n    print(x)',opts:["Es gibt 1 bis 4 aus.","Es gibt endlos 1 aus.","Es gibt einen Fehler.","Es gibt nichts aus."],ok:1,why:"x wird nie verändert, die Bedingung bleibt immer wahr. Es fehlt x = x + 1."},
+    {s:2,t:"vor",q:"Was gibt dieses Programm aus?",code:'x = 10\nwhile x > 0:\n    print(x)\n    x = x - 3',out:"10\n7\n4\n1",why:"Nach 1 wird x zu -2. Dann ist x > 0 falsch und die Schleife endet."},
+    {s:2,t:"vor",q:"Was gibt dieses Programm aus?",code:'x = 1\nwhile x < 50:\n    x = x * 2\nprint(x)',out:"64",why:"x wird verdoppelt: 2, 4, 8, 16, 32, 64. Erst bei 64 ist x < 50 falsch."},
+    {s:2,t:"lue",q:"Das Kapital von 100 Franken wächst jedes Jahr um 10 Franken. Das Programm soll zählen, nach wie vielen Jahren es mindestens 150 Franken sind. Füllen Sie die Lücken.",code:'kapital = 100\njahre = 0\nwhile kapital __ 150:\n    kapital = kapital + 10\n    jahre = jahre __ 1\nprint(jahre, "Jahre")',gaps:[["<"],["+"]]},
+    {s:3,t:"vor",q:"Was gibt dieses Programm aus?",code:'summe = 0\nx = 1\nwhile summe < 10:\n    summe = summe + x\n    x = x + 1\nprint(x, summe)',out:"5 10",why:"summe wird 1, 3, 6, 10. Dabei wird x jedes Mal erhöht, bis 5."},
+    {s:3,t:"mc",q:"Wann ist <code>while</code> besser als <code>for i in range()</code>?",opts:["Wenn die Anzahl Durchgänge vorher feststeht.","Wenn die Anzahl Durchgänge von einer Bedingung abhängt.","Nie, beide sind immer gleich gut.","Nur wenn man zählen will."],ok:1},
+    {s:3,t:"code",q:"Ein Blatt Papier ist 0.1 mm dick. Bei jedem Falten verdoppelt sich die Dicke. Wie oft müssen Sie falten, bis das Blatt dicker als 1000 mm ist? Zählen Sie die Faltungen mit <code>x = x + 1</code> und geben Sie am Schluss die Anzahl aus. (Kontrolle: 14)",sol:'dicke = 0.1\nx = 0\nwhile dicke <= 1000:\n    dicke = dicke * 2\n    x = x + 1\nprint("Faltungen:", x)'}
+  ]},
+{ id:"def", title:"Funktionen mit def und Parametern", short:"def + Parameter", ask:"Eigene Funktionen mit def schreiben und Parameter übergeben",
+  theory:[
+    ["p","Mit <code>def</code> definieren Sie eine Funktion: einen Block mit Namen, den Sie beliebig oft aufrufen können. Die Definition allein tut noch nichts, erst der Aufruf führt den Block aus."],
+    ["code",'def hallo():\n    print("Hallo!")\n\nhallo()\nhallo()',"Hallo!\nHallo!"],
+    ["p","Ein <b>Parameter</b> ist eine Variable in den Klammern der Definition. Beim Aufruf geben Sie einen Wert mit, das <b>Argument</b>. Mehrere Parameter werden der Reihe nach befüllt."],
+    ["code",'def begruesse(name, anzahl):\n    for i in range(anzahl):\n        print("Hallo", name)\n\nbegruesse("Ava", 2)',"Hallo Ava\nHallo Ava"],
+    ["merke","Die Funktion muss oben definiert sein, bevor sie unten aufgerufen wird."]
+  ],
+  ex:[
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'def gruss(name):\n    print("Hallo", name)\n\ngruss("Ben")\ngruss("Ada")',out:"Hallo Ben\nHallo Ada"},
+    {s:1,t:"mc",q:"Was gibt dieses Programm aus?",code:'def test():\n    print("Test")',opts:["<code>Test</code>","<code>test</code>","Nichts","Eine Fehlermeldung"],ok:2,why:"Die Funktion wird nur definiert, aber nie aufgerufen. Dazu bräuchte es die Zeile test()."},
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'def linie(n):\n    print("-" * n)\n\nlinie(3)\nlinie(5)',out:"---\n-----"},
+    {s:2,t:"vor",q:"Was gibt dieses Programm aus?",code:'def info(name, alter):\n    print(name, "ist", alter)\n\ninfo("Noa", 15)\ninfo(16, "Eli")',out:"Noa ist 15\n16 ist Eli",why:"Die Argumente werden der Reihe nach den Parametern zugeordnet. Beim zweiten Aufruf ist die Reihenfolge vertauscht."},
+    {s:2,t:"lue",q:"Die Funktion soll das Quadrat einer Zahl ausgeben. Der Aufruf soll <code>49</code> ausgeben. Füllen Sie die Lücken.",code:'def quadrat(__):\n    print(zahl * zahl)\n\nquadrat(__)',gaps:[["zahl"],["7"]]},
+    {s:2,t:"vor",q:"Was gibt dieses Programm aus?",code:'def zeige(a, b):\n    print(a + b)\n\nx = 2\nzeige(x, 3)\nzeige(x * 2, 1)',out:"5\n5"},
+    {s:3,t:"vor",q:"Was gibt dieses Programm aus?",code:'def treppe(n):\n    x = 1\n    for i in range(n):\n        print("#" * x)\n        x = x + 1\n\ntreppe(3)\ntreppe(1)',out:"#\n##\n###\n#",why:"Bei jedem Aufruf startet x wieder bei 1."},
+    {s:3,t:"code",q:"Schreiben Sie eine Funktion <code>box(breite, hoehe)</code>, die ein Rechteck aus <code>#</code> zeichnet. <code>box(5, 3)</code> ergibt drei Zeilen mit je <code>#####</code>. Rufen Sie sie zweimal mit verschiedenen Werten auf.",sol:'def box(breite, hoehe):\n    for i in range(hoehe):\n        print("#" * breite)\n\nbox(5, 3)\nbox(2, 4)'},
+    {s:3,t:"code",q:"Schreiben Sie eine Funktion <code>countdown(start)</code>, die von <code>start</code> bis 1 herunterzählt und dann <code>Los!</code> ausgibt. Benutzen Sie <code>for i in range(start)</code>.",sol:'def countdown(start):\n    x = start\n    for i in range(start):\n        print(x)\n        x = x - 1\n    print("Los!")\n\ncountdown(5)'}
+  ]},
+{ id:"fkt", title:"Funktionen mit Schleifen und if", short:"Funktionen kombiniert", ask:"In einer Funktion Schleifen und Entscheidungen benutzen und mit print ausgeben",
+  theory:[
+    ["p","Im Block einer Funktion darf alles stehen, was Sie kennen: Rechnungen, <code>if</code>, <code>elif</code> und Schleifen. Die Funktion gibt ihr Ergebnis mit <code>print</code> aus. Über die Parameter steuern Sie, was genau passiert."],
+    ["code",'def summe_bis(n):\n    summe = 0\n    x = 1\n    for i in range(n):\n        summe = summe + x\n        x = x + 1\n    print("Summe bis", n, "ist", summe)\n\nsumme_bis(4)',"Summe bis 4 ist 10"],
+    ["merke","Variablen, die in der Funktion entstehen (hier <code>summe</code> und <code>x</code>), beginnen bei jedem Aufruf neu."]
+  ],
+  ex:[
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'def doppelt(zahl):\n    print(zahl * 2)\n\ndoppelt(4)\ndoppelt(10)',out:"8\n20"},
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'def pruefe(zahl):\n    if zahl > 10:\n        print(zahl, "ist gross")\n    else:\n        print(zahl, "ist klein")\n\npruefe(3)\npruefe(12)',out:"3 ist klein\n12 ist gross"},
+    {s:2,t:"vor",q:"Was gibt dieses Programm aus?",code:'def plus(a, b):\n    print(a + b)\n\nx = 2\nplus(x, 3)\nx = x + 1\nplus(x, 3)',out:"5\n6"},
+    {s:2,t:"vor",q:"Achtung, Falle: Was gibt dieses Programm aus?",code:'def test():\n    print("A")\n\nprint("B")\ntest()\nprint("C")',out:"B\nA\nC",why:"Die Definition oben tut noch nichts. Erst der Aufruf test() führt den Block aus, nach B und vor C."},
+    {s:2,t:"lue",q:"Die Funktion soll die grössere von zwei Zahlen ausgeben. Der Aufruf soll <code>8</code> ausgeben. Füllen Sie die Lücken.",code:'def maximum(a, b):\n    if a __ b:\n        print(a)\n    __:\n        print(b)\n\nmaximum(3, 8)',gaps:[[">"],["else"]]},
+    {s:2,t:"vor",q:"Was gibt dieses Programm aus?",code:'def zaehle(n):\n    x = 1\n    for i in range(n):\n        print(x)\n        x = x + 1\n\nzaehle(2)\nzaehle(3)',out:"1\n2\n1\n2\n3",why:"Bei jedem Aufruf startet x wieder bei 1."},
+    {s:3,t:"vor",q:"Was gibt dieses Programm aus?",code:'def summe_bis(n):\n    summe = 0\n    x = 1\n    for i in range(n):\n        summe = summe + x\n        x = x + 1\n    print(summe)\n\nsumme_bis(4)\nsumme_bis(2)',out:"10\n3"},
+    {s:3,t:"code",q:"Schreiben Sie eine Funktion <code>preis(alter)</code>, die den Ticketpreis ausgibt: unter 16 Jahren <code>10 Franken</code>, sonst <code>15 Franken</code>. Rufen Sie sie für drei Personen mit verschiedenem Alter auf.",sol:'def preis(alter):\n    if alter < 16:\n        print("10 Franken")\n    else:\n        print("15 Franken")\n\npreis(12)\npreis(16)\npreis(40)'}
+  ]},
+{ id:"trace", title:"Code Schritt für Schritt verfolgen", short:"Code verfolgen", final:true, badge:"Tracing",
+  theory:[
+    ["p","Beim Tracing verfolgen Sie ein Programm wie der Computer: Zeile für Zeile, mit einer Tabelle für die Variablen. Jede Zeile der Tabelle zeigt die Werte <b>am Ende</b> eines Schleifendurchgangs. Die erste Zeile zeigt die Werte vor der Schleife."],
+    ["code",'x = 1\nsumme = 0\nfor i in range(2):\n    summe = summe + x\n    x = x + 1',"(keine Ausgabe)"],
+    ["table",["Am Ende von","x","summe"],[["Start","1","0"],["Durchgang 1","2","1"],["Durchgang 2","3","3"]]],
+    ["merke","Schreiben Sie Texte ohne Anführungszeichen in die Tabelle. Rechnen Sie in jedem Durchgang mit den Werten aus der Zeile darüber."]
+  ],
+  ex:[
+    {s:1,t:"trace",q:"Füllen Sie die Tabelle aus.",code:'x = 1\nsumme = 0\nfor i in range(4):\n    summe = summe + x\n    x = x + 1',cols:["x","summe"],rows:[["1","0"],["2","1"],["3","3"],["4","6"],["5","10"]]},
+    {s:1,t:"trace",q:"Füllen Sie die Tabelle aus.",code:'x = 20\nanzahl = 0\nwhile x > 1:\n    x = x - 6\n    anzahl = anzahl + 1',cols:["x","anzahl"],rows:[["20","0"],["14","1"],["8","2"],["2","3"],["-4","4"]],why:"Bei x = 2 ist x > 1 noch wahr, deshalb gibt es einen vierten Durchgang."},
+    {s:1,t:"trace",q:"Füllen Sie die Tabelle aus.",code:'x = 1\ngerade = 0\nungerade = 0\nfor i in range(5):\n    if x % 2 == 0:\n        gerade = gerade + 1\n    else:\n        ungerade = ungerade + 1\n    x = x + 1',cols:["x","gerade","ungerade"],rows:[["1","0","0"],["2","0","1"],["3","1","1"],["4","1","2"],["5","2","2"],["6","2","3"]]},
+    {s:1,t:"trace",q:"Füllen Sie die Tabelle aus. Schreiben Sie Texte ohne Anführungszeichen.",code:'wort = ""\nx = 1\nfor i in range(3):\n    wort = wort + "ab"\n    x = x * 3',cols:["wort","x"],rows:[["","1"],["ab","3"],["abab","9"],["ababab","27"]],why:"Die erste Zeile bleibt bei wort leer, weil wort am Anfang ein leerer Text ist."},
+    {s:1,t:"trace",q:"Füllen Sie die Tabelle aus.",code:'summe = 0\nx = 1\nwhile summe < 12:\n    summe = summe + x\n    x = x + 2',cols:["summe","x"],rows:[["0","1"],["1","3"],["4","5"],["9","7"],["16","9"]]},
+    {s:1,t:"trace",q:"Füllen Sie die Tabelle aus. Achtung: Hier tauschen Variablen ihre Werte.",code:'a = 1\nb = 1\nfor i in range(4):\n    neu = a + b\n    a = b\n    b = neu',cols:["a","b"],rows:[["1","1"],["1","2"],["2","3"],["3","5"],["5","8"]],why:"Das sind die Fibonacci-Zahlen: Jede Zahl ist die Summe der beiden vorherigen."}
+  ]},
+{ id:"fehler", title:"Typische Fehler finden", short:"Fehler finden", final:true, badge:"Fehler",
+  theory:[
+    ["p","An der Prüfung und beim Programmieren passieren immer wieder dieselben Fehler. Klicken Sie in jeder Aufgabe auf die Zeile, die den Fehler enthält. Danach sehen Sie die korrigierte Zeile."],
+    ["table",["Fehler","Beispiel"],[["Doppelpunkt fehlt","if x > 3"],["= statt ==","if x = 4:"],["Einrückung fehlt","print unter for nicht eingerückt"],["Schreibweise","Print statt print, Summe statt summe"],["Anführungszeichen fehlt","name = \"Lia"]]],
+    ["merke","Python unterscheidet Gross- und Kleinschreibung: <code>summe</code> und <code>Summe</code> sind zwei verschiedene Namen."]
+  ],
+  ex:[
+    {s:1,t:"zeile",q:"Das Programm startet nicht. Klicken Sie auf die fehlerhafte Zeile.",code:'x = 5\nif x > 3\n    print("gross")',bad:1,fix:'if x > 3:',why:"Nach der Bedingung fehlt der Doppelpunkt.",err:"syntax"},
+    {s:1,t:"zeile",q:"Das Programm startet nicht. Klicken Sie auf die fehlerhafte Zeile.",code:'x = 4\nif x = 4:\n    print("vier")',bad:1,fix:'if x == 4:',why:"Zum Vergleichen braucht es ==. Ein einzelnes = speichert einen Wert.",err:"syntax"},
+    {s:1,t:"zeile",q:"Das Programm startet nicht. Klicken Sie auf die fehlerhafte Zeile.",code:'for i in range(3):\nprint("Hallo")',bad:1,fix:'    print("Hallo")',why:"Der Block unter for muss eingerückt sein.",err:"syntax"},
+    {s:1,t:"zeile",q:"Das Programm bricht mit einer Fehlermeldung ab. Klicken Sie auf die fehlerhafte Zeile.",code:'x = 1\nfor i in range(3):\n    Print(x)\n    x = x + 1',bad:2,fix:'    print(x)',why:"print wird klein geschrieben. Python kennt Print nicht.",err:"run"},
+    {s:1,t:"zeile",q:"Das Programm startet nicht. Klicken Sie auf die fehlerhafte Zeile.",code:'name = "Lia\nprint("Hallo", name)',bad:0,fix:'name = "Lia"',why:"Das schliessende Anführungszeichen fehlt.",err:"syntax"},
+    {s:1,t:"zeile",q:"Das Programm bricht mit einer Fehlermeldung ab. Klicken Sie auf die fehlerhafte Zeile.",code:'summe = 0\nx = 1\nfor i in range(3):\n    summe = summe + x\n    x = x + 1\nprint(Summe)',bad:5,fix:'print(summe)',why:"Die Variable heisst summe, nicht Summe. Gross- und Kleinschreibung zählen.",err:"run"},
+    {s:1,t:"zeile",q:"Das Programm startet nicht. Klicken Sie auf die fehlerhafte Zeile.",code:'x = 3\nif x > 5:\n    print("gross")\nelse x <= 5:\n    print("klein")',bad:3,fix:'else:',why:"Nach else steht nie eine Bedingung, nur ein Doppelpunkt. Für eine weitere Bedingung nimmt man elif.",err:"syntax"},
+    {s:1,t:"zeile",q:"Das Programm startet nicht. Klicken Sie auf die fehlerhafte Zeile.",code:'def hallo:\n    print("Hallo")\n\nhallo()',bad:0,fix:'def hallo():',why:"Auch eine Funktion ohne Parameter braucht leere Klammern.",err:"syntax"},
+    {s:1,t:"zeile",q:"Das Programm bricht mit einer Fehlermeldung ab. Klicken Sie auf die Zeile, die am falschen Ort steht.",code:'gruss("Ben")\n\ndef gruss(name):\n    print("Hallo", name)',bad:0,fix:'gruss("Ben")   # gehört unter die Definition',why:"Eine Funktion muss zuerst definiert werden. Der Aufruf gehört ans Ende.",err:"run"},
+    {s:1,t:"zeile",q:"Das Programm soll 1, 2, 3 ausgeben, läuft aber endlos. Klicken Sie auf die fehlerhafte Zeile.",code:'x = 1\nwhile x <= 3:\n    print(x)\nx = x + 1',bad:3,fix:'    x = x + 1',why:"x = x + 1 ist nicht eingerückt und gehört nicht zur Schleife. x bleibt 1, die Bedingung bleibt wahr.",err:"logic"},
+    {s:1,t:"zeile",q:"Das Programm soll 1, 2, 3, 4 ausgeben, gibt aber viermal 1 aus. Klicken Sie auf die fehlerhafte Zeile.",code:'for i in range(4):\n    x = 1\n    print(x)\n    x = x + 1',bad:1,fix:'x = 1   # vor die Schleife',why:"Der Startwert steht in der Schleife und setzt x jedes Mal auf 1 zurück.",err:"logic"},
+    {s:1,t:"zeile",q:"Das Programm soll <code>Total: 30</code> ausgeben, gibt aber <code>Total: 101010</code> aus. Klicken Sie auf die fehlerhafte Zeile.",code:'preis = "10"\nanzahl = 3\nprint("Total:", preis * anzahl)',bad:0,fix:'preis = 10',why:"10 steht in Anführungszeichen und ist deshalb Text. Text mal 3 hängt den Text dreimal aneinander.",err:"logic",out:"Total: 101010"}
+  ]},
+{ id:"mix", title:"Abschluss: alles kombiniert", short:"Abschluss", final:true,
+  theory:[
+    ["p","Zum Schluss verbinden Sie, was Sie geübt haben: Schleifen, Entscheidungen und Funktionen in einem Programm. Lesen Sie den Code langsam und notieren Sie bei Bedarf die Werte der Variablen in einer Tabelle."]
+  ],
+  ex:[
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'def bewerte(punkte):\n    if punkte >= 8:\n        print(punkte, "super")\n    elif punkte >= 5:\n        print(punkte, "ok")\n    else:\n        print(punkte, "üben")\n\nx = 3\nfor i in range(3):\n    bewerte(x)\n    x = x + 3',out:"3 üben\n6 ok\n9 super"},
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'anzahl = 0\nx = 1\nfor i in range(10):\n    if x % 3 == 0:\n        anzahl = anzahl + 1\n    x = x + 1\nprint(anzahl)',out:"3",why:"Gezählt werden die Zahlen 3, 6 und 9."},
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'x = 0\nwhile x < 3:\n    x = x + 1\n    if x == 2:\n        print("zwei")\n    else:\n        print(x)',out:"1\nzwei\n3"},
+    {s:1,t:"code",q:"Schreiben Sie eine Funktion <code>gerade_ungerade(zahl)</code>, die zum Beispiel <code>4 gerade</code> oder <code>5 ungerade</code> ausgibt. Rufen Sie sie in einer Schleife für die Zahlen 1 bis 10 auf. Zählen Sie mit <code>x = x + 1</code>.",sol:'def gerade_ungerade(zahl):\n    if zahl % 2 == 0:\n        print(zahl, "gerade")\n    else:\n        print(zahl, "ungerade")\n\nx = 1\nfor i in range(10):\n    gerade_ungerade(x)\n    x = x + 1'}
+  ]},
+{ id:"pruefung", title:"Prüfungsvorbereitung: alles gemischt", short:"Prüfung", final:true, badge:"Prüfung",
+  theory:[
+    ["p","Diese Aufgaben mischen alle Themen wie in einer Prüfung: Variablen, Text und Zahlen, if/elif/else, <code>for</code>- und <code>while</code>-Schleifen sowie Funktionen mit Parametern. Lösen Sie sie zuerst ohne Computer, wie an der Prüfung."],
+    ["merke","So gehen Sie beim Code-Lesen vor: Notieren Sie eine Tabelle mit einer Spalte pro Variable. Gehen Sie Zeile für Zeile durch und tragen Sie jede Änderung ein. Prüfen Sie bei jeder Schleife und jedem <code>if</code>, welche Zeilen eingerückt sind."]
+  ],
+  ex:[
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'preis = 4\nanzahl = 3\ntotal = preis * anzahl\nif total > 10:\n    print("Total:", total, "Franken")\nelse:\n    print("Günstig")',out:"Total: 12 Franken"},
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'text = "ab"\nx = 1\nfor i in range(3):\n    print(text * x)\n    x = x + 1',out:"ab\nabab\nababab"},
+    {s:1,t:"mc",q:"Wie oft wird <code>Hallo</code> ausgegeben?",code:'for i in range(3):\n    for j in range(2):\n        print("Hallo")\nprint("Hallo")',opts:["5-mal","6-mal","7-mal","9-mal"],ok:2,why:"Die inneren Zeilen laufen 3 mal 2 = 6-mal, dazu kommt das print nach der Schleife."},
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'def rahmen(wort):\n    print("*" * 5)\n    print(wort)\n    print("*" * 5)\n\nrahmen("Hey")',out:"*****\nHey\n*****"},
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'a = "3"\nb = 3\nprint(a * 2)\nprint(b * 2)',out:"33\n6"},
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'x = 20\nwhile x > 5:\n    x = x - 4\n    print(x)',out:"16\n12\n8\n4",why:"Bei x = 8 ist die Bedingung noch wahr. Erst wird x zu 4 und ausgegeben, dann endet die Schleife."},
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'x = 1\nfor i in range(5):\n    if x % 2 == 0:\n        print(x, "gerade")\n    elif x == 5:\n        print(x, "fünf")\n    else:\n        print(x)\n    x = x + 1',out:"1\n2 gerade\n3\n4 gerade\n5 fünf"},
+    {s:1,t:"vor",q:"Achtung, Falle: Was gibt dieses Programm aus?",code:'summe = 0\nx = 1\nfor i in range(4):\n    summe = summe + x\n    x = x + 1\n    print(summe)',out:"1\n3\n6\n10",why:"print ist eingerückt und steht in der Schleife. Deshalb wird die Zwischensumme bei jedem Durchgang ausgegeben."},
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'def note(punkte):\n    if punkte >= 20:\n        print(punkte, "6")\n    elif punkte >= 15:\n        print(punkte, "5")\n    elif punkte >= 10:\n        print(punkte, "4")\n    else:\n        print(punkte, "ungenügend")\n\nx = 8\nfor i in range(3):\n    note(x)\n    x = x + 6',out:"8 ungenügend\n14 4\n20 6"},
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'anzahl = 0\nx = 1\nwhile x <= 20:\n    if x % 4 == 0:\n        anzahl = anzahl + 1\n    x = x + 1\nprint("Vielfache von 4:", anzahl)',out:"Vielfache von 4: 5",why:"Gezählt werden 4, 8, 12, 16 und 20."},
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'zeile = ""\nfor i in range(4):\n    zeile = zeile + "#"\n    print(zeile)',out:"#\n##\n###\n####"},
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'def dreieck(hoehe, zeichen):\n    x = 1\n    for i in range(hoehe):\n        print(zeichen * x)\n        x = x + 1\n\ndreieck(2, "o")\ndreieck(3, "+")',out:"o\noo\n+\n++\n+++"},
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'kontostand = 50\njahre = 0\nwhile kontostand < 100:\n    kontostand = kontostand * 2\n    jahre = jahre + 1\nprint(jahre, kontostand)',out:"1 100",why:"Nach dem ersten Durchgang ist kontostand 100. Dann ist kontostand < 100 falsch."},
+    {s:1,t:"vor",q:"Was gibt dieses Programm aus?",code:'x = 1\nfor i in range(3):\n    y = 1\n    for j in range(3):\n        print(x * y)\n        y = y + 1\n    x = x + 1',out:"1\n2\n3\n2\n4\n6\n3\n6\n9",why:"Für jeden Wert von x läuft y von 1 bis 3. y wird in der äusseren Schleife wieder auf 1 gesetzt."},
+    {s:1,t:"mc",q:"Das Programm soll die Zahlen 1 bis 5 ausgeben, gibt aber nur fünfmal <code>1</code> aus. Was ist der Fehler?",code:'for i in range(5):\n    x = 1\n    print(x)\n    x = x + 1',opts:["range(5) muss range(6) heissen.","x = 1 muss vor der Schleife stehen.","x = x + 1 muss vor print stehen.","Es muss eine while-Schleife sein."],ok:1,why:"Steht der Startwert in der Schleife, wird x bei jedem Durchgang wieder auf 1 gesetzt."},
+    {s:1,t:"mc",q:"Welcher Aufruf passt zu dieser Funktion?",code:'def bestellung(name, anzahl):\n    print(name, "bestellt", anzahl, "Gipfeli")',opts:['<code>bestellung("Lea")</code>','<code>bestellung(3, "Lea")</code>','<code>bestellung("Lea", 3)</code>','<code>bestellung("Lea", "3", 1)</code>'],ok:2,why:"Die Funktion hat zwei Parameter, zuerst der Name, dann die Anzahl."},
+    {s:1,t:"lue",q:"Das Programm soll alle Zahlen von 1 bis 30 ausgeben, die durch 3 <b>und</b> durch 5 teilbar sind. Füllen Sie die Lücken.",code:'x = 1\nfor i in range(__):\n    if x % 3 == 0 __ x % 5 == 0:\n        print(x)\n    x = __',gaps:[["30"],["and"],["x+1","x + 1","1+x"]]},
+    {s:1,t:"lue",q:"Die Funktion soll so lange halbieren, bis die Zahl kleiner als 1 ist, und zählen, wie oft halbiert wurde. Füllen Sie die Lücken.",code:'def halbieren(zahl):\n    x = 0\n    while zahl __ 1:\n        zahl = zahl / 2\n        x = x + 1\n    print(x, "Mal halbiert")\n\n__(8)',gaps:[[">="],["halbieren"]]},
+    {s:1,t:"code",q:"Schreiben Sie eine Funktion <code>einmaleins(zahl, bis)</code>, die die Reihe der Zahl bis zum angegebenen Faktor ausgibt. <code>einmaleins(4, 3)</code> ergibt <code>1 x 4 = 4</code>, <code>2 x 4 = 8</code> und <code>3 x 4 = 12</code>.",sol:'def einmaleins(zahl, bis):\n    x = 1\n    for i in range(bis):\n        print(x, "x", zahl, "=", x * zahl)\n        x = x + 1\n\neinmaleins(4, 3)'},
+    {s:1,t:"code",q:"Speichern Sie eine Temperatur in einer Variable. Geben Sie aus: unter 0 <code>Frost</code>, unter 15 <code>kühl</code>, unter 25 <code>angenehm</code>, sonst <code>heiss</code>. Testen Sie danach alle vier Fälle, indem Sie den Wert ändern.",sol:'temp = 18\nif temp < 0:\n    print("Frost")\nelif temp < 15:\n    print("kühl")\nelif temp < 25:\n    print("angenehm")\nelse:\n    print("heiss")'},
+    {s:1,t:"code",q:"Schreiben Sie ein Programm, das die Summe der geraden Zahlen von 1 bis 50 berechnet und ausgibt. Benutzen Sie <code>for i in range(50)</code> und zählen Sie mit <code>x = x + 1</code>. (Kontrolle: 650)",sol:'summe = 0\nx = 1\nfor i in range(50):\n    if x % 2 == 0:\n        summe = summe + x\n    x = x + 1\nprint(summe)'},
+    {s:1,t:"code",q:"Ein Frosch springt jede Minute 3 Meter weit, rutscht aber danach jeweils 1 Meter zurück. Nach wie vielen Minuten hat er mindestens 20 Meter geschafft? Lösen Sie die Aufgabe mit einer <code>while</code>-Schleife und zählen Sie die Minuten mit <code>x = x + 1</code>. (Kontrolle: 10)",sol:'weg = 0\nx = 0\nwhile weg < 20:\n    weg = weg + 3 - 1\n    x = x + 1\nprint("Minuten:", x)'},
+    {s:1,t:"code",q:"Schreiben Sie eine Funktion <code>treppe(stufen, zeichen)</code>, die eine Treppe zeichnet. <code>treppe(3, \"#\")</code> ergibt die Zeilen <code>#</code>, <code>##</code> und <code>###</code>. Rufen Sie danach <code>treppe</code> in einer Schleife dreimal auf, mit 1, 2 und 3 Stufen.",sol:'def treppe(stufen, zeichen):\n    x = 1\n    for i in range(stufen):\n        print(zeichen * x)\n        x = x + 1\n\nn = 1\nfor i in range(3):\n    treppe(n, "#")\n    n = n + 1'}
+  ]}
+];
+
+const TYPES = {
+  vor:{name:"Ausgabe vorhersagen",c:"var(--nord8)"},
+  lue:{name:"Lücken füllen",c:"var(--nord13)"},
+  mc:{name:"Auswahl",c:"var(--nord15)"},
+  code:{name:"Programmieren",c:"var(--nord14)"},
+  zeile:{name:"Fehler finden",c:"var(--nord11)"},
+  trace:{name:"Tracing-Tabelle",c:"var(--nord12)"}
+};
+const LEVELS={
+  gut:{name:"Kann ich gut",badge:"Kurzcheck",c:"var(--nord14)"},
+  unsicher:{name:"Bin unsicher",badge:"Üben",c:"var(--nord13)"},
+  problem:{name:"Grosses Problem",badge:"Schwerpunkt",c:"var(--nord12)"}
+};
+
+/* ---------- Speicher ---------- */
+const KEY="tigerpython-lernpfad-v1";
+let S={rating:{},extra:{},done:{}};
+try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&typeof r==="object")S=Object.assign(S,r);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+let done=S.done;
+
+/* Aufgaben-Schlüssel vergeben */
+TOPICS.forEach(t=>t.ex.forEach((e,i)=>{e.n=t.id+"-"+(i+1);}));
+const RATED=TOPICS.filter(t=>!t.final);
+
+/* ---------- Lernpfad zusammenstellen ----------
+   Reihenfolge: immer die Kursreihenfolge (Grundlagen vor Schleifen vor Funktionen).
+   Kann ich gut  -> Kurzcheck: die 2 schwierigsten Aufgaben der Stufen 2 und 3 ohne Programmieraufgabe
+   Bin unsicher  -> Aufgaben der Stufen 2 und 3
+   Grosses Problem -> alle Aufgaben ab Stufe 1, Einführung offen
+   Weitere Aufgaben lassen sich pro Etappe einblenden. */
+function levelOf(t){return t.final?"final":(S.rating[t.id]||"unsicher");}
+function baseTasks(t){
+  const l=levelOf(t);
+  if(l==="gut")return t.ex.filter(e=>e.s>=2&&e.t!=="code").slice(-2);
+  if(l==="unsicher")return t.ex.filter(e=>e.s>=2);
+  return t.ex.slice();
+}
+function tasksOf(t){
+  const b=baseTasks(t);
+  const list=S.extra[t.id]?t.ex.slice():b;
+  list.forEach((e,i)=>{e.label=(i+1)+"/"+list.length;});
+  return list;
+}
+function stages(){return TOPICS.slice();}
+function stageDone(t){return tasksOf(t).filter(e=>done[e.n]).length;}
+
+/* ---------- Fortschritt ---------- */
+function totals(){let a=0,d=0;stages().forEach(t=>{const l=tasksOf(t);a+=l.length;d+=l.filter(e=>done[e.n]).length;});return [d,a];}
+function updateProgress(){
+  const [d,a]=totals();
+  const ov=document.getElementById("ovtxt");if(ov){ov.textContent=d+" / "+a;document.getElementById("ovbar").style.width=(a?d/a*100:0)+"%";}
+  stages().forEach(t=>{
+    const a2=document.querySelector('nav.chapters [data-ch="'+t.id+'"]');if(!a2)return;
+    const l=tasksOf(t).length,dd=stageDone(t);
+    a2.querySelector(".cnt").textContent=dd+"/"+l;
+    a2.querySelector(".mini i").style.width=(l?dd/l*100:0)+"%";
+  });
+  const cnt=document.getElementById("chcount");
+  const cur=TOPICS.find(t=>t.id===current);
+  if(cnt&&cur)cnt.textContent=stageDone(cur)+" von "+tasksOf(cur).length+" erledigt";
+}
+function setDone(e,card,val){
+  if(val)done[e.n]=1;else delete done[e.n];
+  save();
+  card.classList.toggle("done",!!val);
+  card.querySelector(".status").textContent=val?"✓ erledigt":"offen";
+  updateProgress();
+}
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const KW=new Set(["if","elif","else","def","return","and","or","not","True","False","None","while","for","in"]);
+function hl(src){
+  const re=/(#.*$)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)\b/gm;
+  let out="",last=0,m;
+  while((m=re.exec(src))){
+    out+=esc(src.slice(last,m.index));
+    if(m[1]) out+='<span class="cm">'+esc(m[1])+'</span>';
+    else if(m[2]) out+='<span class="st">'+esc(m[2])+'</span>';
+    else if(m[3]) out+='<span class="nu">'+m[3]+'</span>';
+    else{
+      const w=m[4];
+      if(KW.has(w)) out+='<span class="kw">'+w+'</span>';
+      else if(/^\s*\(/.test(src.slice(re.lastIndex))) out+='<span class="fn">'+w+'</span>';
+      else out+=w;
+    }
+    last=re.lastIndex;
+  }
+  return out+esc(src.slice(last));
+}
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function codeBox(src,copy=true){
+  const box=el("div","codebox");
+  const pre=el("pre");pre.innerHTML='<code>'+hl(src)+'</code>';box.appendChild(pre);
+  if(copy){
+    const b=el("button","copy","Kopieren");b.type="button";
+    b.addEventListener("click",()=>{
+      const ok=()=>{b.textContent="Kopiert";setTimeout(()=>b.textContent="Kopieren",1400);};
+      const fallback=()=>{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Markiert";setTimeout(()=>b.textContent="Kopieren",1400);};
+      try{navigator.clipboard.writeText(src).then(ok,fallback);}catch(e){fallback();}
+    });
+    box.appendChild(b);
+  }
+  return box;
+}
+function outBox(text,title="Ausgabe"){
+  const o=el("div","outbox");o.appendChild(el("div","t",title));
+  const p=el("pre");p.textContent=text;o.appendChild(p);return o;
+}
+function normOut(s){
+  const lines=s.replace(/\r/g,"").split("\n").map(l=>l.replace(/\s+$/,"").replace(/\s+/g," "));
+  while(lines.length&&lines[lines.length-1]==="")lines.pop();
+  while(lines.length&&lines[0]==="")lines.shift();
+  return lines.join("\n");
+}
+const normGap=s=>s.replace(/\s+/g,"").replace(/'/g,'"');
+function exCard(e){
+  const card=el("article","ex");card.id="a"+e.n;
+  if(done[e.n])card.classList.add("done");
+  const top=el("div","ex-top");
+  top.innerHTML='<span class="ex-no">'+e.label+'</span><span class="tag" style="--c:'+TYPES[e.t].c+'">'+TYPES[e.t].name+'</span><span class="status">'+(done[e.n]?"✓ erledigt":"offen")+'</span>';
+  card.appendChild(top);
+  card.appendChild(el("p","q",e.q));
+
+  if(e.t==="vor"){
+    if(e.inp)card.appendChild(el("span","inputs","Eingabe: "+esc(e.inp)));
+    card.appendChild(codeBox(e.code,false));
+    const lab=el("label","label","Ihre Vorhersage der Ausgabe");lab.htmlFor="t"+e.n;card.appendChild(lab);
+    const ta=el("textarea","answer mono");ta.id="t"+e.n;ta.rows=Math.max(2,e.out.split("\n").length);ta.spellcheck=false;ta.setAttribute("autocapitalize","off");
+    card.appendChild(ta);
+    const act=el("div","actions");
+    const bc=el("button","btn primary","Prüfen");bc.type="button";
+    const bs=el("button","btn ghost","Lösung zeigen");bs.type="button";
+    act.append(bc,bs);card.appendChild(act);
+    const fb=el("div");card.appendChild(fb);
+    const sol=el("div","solution");sol.hidden=true;card.appendChild(sol);
+    const showSol=()=>{sol.innerHTML="";sol.appendChild(outBox(e.out,"Richtige Ausgabe"));if(e.why)sol.appendChild(el("div","hint",e.why));sol.hidden=false;};
+    bc.addEventListener("click",()=>{
+      if(normOut(ta.value)===normOut(e.out)){
+        fb.className="fb good";fb.innerHTML="<b>✓ Richtig.</b> "+(e.why||"");setDone(e,card,true);sol.hidden=true;
+      }else{
+        fb.className="fb badfb";fb.innerHTML="<b>✗ Noch nicht.</b> Gehen Sie das Programm Zeile für Zeile durch. Achten Sie auch auf Leerzeichen und Zeilenumbrüche.";
+      }
+    });
+    bs.addEventListener("click",()=>{if(sol.hidden)showSol();else sol.hidden=true;});
+    if(done[e.n])ta.value=e.out;
+  }
+
+  if(e.t==="mc"){
+    if(e.code)card.appendChild(codeBox(e.code,false));
+    const opts=el("div","opts");const fb=el("div");
+    e.opts.forEach((o,i)=>{
+      const b=el("button","opt",'<span class="k">'+"ABCD"[i]+'</span><span>'+o+'</span>');b.type="button";
+      b.addEventListener("click",()=>{
+        if(i===e.ok){
+          opts.querySelectorAll(".opt").forEach(x=>x.classList.remove("wrong"));
+          b.classList.add("right");fb.className="fb good";fb.innerHTML="<b>✓ Richtig.</b> "+(e.why||"");setDone(e,card,true);
+        }else{
+          b.classList.add("wrong");fb.className="fb badfb";fb.innerHTML="<b>✗ Leider falsch.</b> Versuchen Sie es nochmals.";
+        }
+      });
+      opts.appendChild(b);
+    });
+    card.append(opts,fb);
+    if(done[e.n]){opts.children[e.ok].classList.add("right");}
+  }
+
+  if(e.t==="lue"){
+    const parts=e.code.split("__");
+    const box=el("div","codebox");const pre=el("pre");const code=el("code");
+    const inputs=[];
+    parts.forEach((p,i)=>{
+      const span=el("span");span.innerHTML=hl(p);code.appendChild(span);
+      if(i<parts.length-1){
+        const inp=el("input","gap");inp.type="text";inp.id="g"+e.n+"_"+i;inp.setAttribute("aria-label","Lücke "+(i+1));
+        inp.autocomplete="off";inp.spellcheck=false;inp.setAttribute("autocapitalize","off");
+        inp.size=Math.max(3,e.gaps[i][0].length+1);
+        if(done[e.n])inp.value=e.gaps[i][0];
+        code.appendChild(inp);inputs.push(inp);
+      }
+    });
+    pre.appendChild(code);box.appendChild(pre);card.appendChild(box);
+    const act=el("div","actions");
+    const bc=el("button","btn primary","Prüfen");bc.type="button";
+    const bs=el("button","btn ghost","Lösung zeigen");bs.type="button";
+    act.append(bc,bs);card.appendChild(act);
+    const fb=el("div");card.appendChild(fb);
+    const check=()=>{
+      let all=true;
+      inputs.forEach((inp,i)=>{
+        const ok=e.gaps[i].some(a=>normGap(a)===normGap(inp.value));
+        inp.classList.toggle("ok",ok);inp.classList.toggle("no",!ok);if(!ok)all=false;
+      });
+      if(all){fb.className="fb good";fb.innerHTML="<b>✓ Alle Lücken richtig.</b>";setDone(e,card,true);}
+      else{fb.className="fb badfb";fb.innerHTML="<b>✗ Noch nicht alles richtig.</b> Die rot markierten Lücken stimmen noch nicht.";}
+    };
+    bc.addEventListener("click",check);
+    inputs.forEach(inp=>inp.addEventListener("keydown",ev=>{if(ev.key==="Enter")check();}));
+    bs.addEventListener("click",()=>{fb.className="fb info";fb.innerHTML="Lösung: "+e.gaps.map((g,i)=>"Lücke "+(i+1)+": <code>"+esc(g[0])+"</code>").join(", ");});
+  }
+
+  if(e.t==="code"){
+    if(e.hint){
+      const hb=el("button","btn ghost","Tipp anzeigen");hb.type="button";
+      const h=el("div","hint","<b>Tipp:</b> "+e.hint);h.hidden=true;
+      hb.addEventListener("click",()=>{h.hidden=!h.hidden;hb.textContent=h.hidden?"Tipp anzeigen":"Tipp ausblenden";});
+      const act0=el("div","actions");act0.appendChild(hb);card.append(act0,h);
+    }
+    const act=el("div","actions");
+    const bs=el("button","btn","Lösung anzeigen");bs.type="button";
+    const ln=el("a","btn ghost","WebTigerPython öffnen ↗");ln.href="https://webtigerpython.ethz.ch/";ln.target="_blank";ln.rel="noopener";ln.style.textDecoration="none";ln.style.color="var(--text)";
+    act.append(bs,ln);card.appendChild(act);
+    const sol=el("div","solution");sol.hidden=true;
+    sol.appendChild(el("div","label","Mögliche Lösung"));
+    sol.appendChild(codeBox(e.sol));
+    card.appendChild(sol);
+    bs.addEventListener("click",()=>{sol.hidden=!sol.hidden;bs.textContent=sol.hidden?"Lösung anzeigen":"Lösung ausblenden";});
+    const lab=el("label","chk");
+    const cb=el("input");cb.type="checkbox";cb.id="c"+e.n;cb.checked=!!done[e.n];
+    lab.append(cb,document.createTextNode(" Ich habe die Aufgabe gelöst und mein Programm getestet."));
+    cb.addEventListener("change",()=>setDone(e,card,cb.checked));
+    card.appendChild(lab);
+  }
+  if(e.t==="zeile"){
+    const box=el("div","codebox lines");const fb=el("div");
+    const L=e.code.split("\n");
+    L.forEach((ln,i)=>{
+      const b=el("button","ln");b.type="button";
+      b.innerHTML='<span class="lno">'+(i+1)+'</span><code>'+(ln?hl(ln):" ")+'</code>';
+      b.setAttribute("aria-label","Zeile "+(i+1)+": "+ln);
+      b.addEventListener("click",()=>{
+        if(i===e.bad){
+          b.classList.add("right");
+          fb.className="fb good";fb.innerHTML="<b>✓ Richtig, Zeile "+(i+1)+".</b> "+e.why;
+          const c=el("div");c.style.marginTop="8px";c.appendChild(el("div","label","Korrigiert"));c.appendChild(codeBox(e.fix,false));fb.appendChild(c);
+          setDone(e,card,true);
+        }else{
+          b.classList.add("wrong");fb.className="fb badfb";fb.innerHTML="<b>✗ Zeile "+(i+1)+" ist korrekt.</b> Suchen Sie weiter.";
+        }
+      });
+      box.appendChild(b);
+    });
+    card.append(box);
+    const act=el("div","actions");const bs=el("button","btn ghost","Lösung zeigen");bs.type="button";act.appendChild(bs);
+    bs.addEventListener("click",()=>{box.children[e.bad].click();});
+    card.append(act,fb);
+    if(done[e.n])box.children[e.bad].classList.add("right");
+  }
+
+  if(e.t==="trace"){
+    card.appendChild(codeBox(e.code,false));
+    const w=el("div","tbl");const tb=el("table","trace");
+    const lbl=i=>i===0?"Start":"Durchgang "+i;
+    tb.innerHTML='<thead><tr><th>Am Ende von</th>'+e.cols.map(c=>'<th class="m">'+esc(c)+'</th>').join("")+'</tr></thead>';
+    const body=el("tbody");const inputs=[];
+    e.rows.forEach((r,i)=>{
+      const tr=el("tr");tr.appendChild(el("td",null,lbl(i)));
+      r.forEach((v,j)=>{
+        const td=el("td");
+        const inp=el("input","gap cell");inp.type="text";inp.autocomplete="off";inp.spellcheck=false;inp.setAttribute("autocapitalize","off");
+        inp.setAttribute("aria-label",e.cols[j]+", "+lbl(i));
+        if(done[e.n])inp.value=v;
+        td.appendChild(inp);tr.appendChild(td);inputs.push([inp,v]);
+      });
+      body.appendChild(tr);
+    });
+    tb.appendChild(body);w.appendChild(tb);card.appendChild(w);
+    const act=el("div","actions");
+    const bc=el("button","btn primary","Prüfen");bc.type="button";
+    const bs=el("button","btn ghost","Lösung zeigen");bs.type="button";
+    act.append(bc,bs);card.appendChild(act);
+    const fb=el("div");card.appendChild(fb);
+    const nv=s=>s.replace(/\s+/g,"").replace(/["']/g,"");
+    bc.addEventListener("click",()=>{
+      let wrong=0;
+      inputs.forEach(([inp,v])=>{const ok=nv(inp.value)===nv(v);inp.classList.toggle("ok",ok);inp.classList.toggle("no",!ok);if(!ok)wrong++;});
+      if(!wrong){fb.className="fb good";fb.innerHTML="<b>✓ Alles richtig.</b> "+(e.why||"");setDone(e,card,true);}
+      else{fb.className="fb badfb";fb.innerHTML="<b>✗ "+wrong+" Feld"+(wrong>1?"er":"")+" stimm"+(wrong>1?"en":"t")+" noch nicht.</b> Beginnen Sie beim ersten roten Feld und rechnen Sie mit den Werten aus der Zeile darüber.";}
+    });
+    bs.addEventListener("click",()=>{inputs.forEach(([inp,v])=>{inp.value=v;inp.classList.remove("no");});fb.className="fb info";fb.innerHTML="Lösung eingetragen. "+(e.why||"");});
+  }
+  return card;
+}
+
+/* ---------- Ansichten ---------- */
+let current=null;
+const app=document.getElementById("app");
+function header(showProgress){
+  const h=el("header","top");
+  h.innerHTML='<div class="brand"><div class="eyebrow">Informatik · TigerPython</div><h1>Ihr <span>Lernpfad</span></h1>'+
+    '<p>Schätzen Sie sich zuerst selbst ein. Danach erhalten Sie Aufgaben in einer sinnvollen Reihenfolge, mit mehr Übung dort, wo es noch hapert. Programmieraufgaben testen Sie in <a href="https://webtigerpython.ethz.ch/" target="_blank" rel="noopener">WebTigerPython</a>.</p></div>';
+  if(showProgress){
+    const o=el("div","overall");o.setAttribute("aria-live","polite");
+    o.innerHTML='<div class="lbl"><span>Fortschritt im Lernpfad</span><span id="ovtxt">0 / 0</span></div><div class="bar"><i id="ovbar"></i></div>';
+    h.appendChild(o);
+  }
+  return h;
+}
+
+function viewRate(){
+  current=null;
+  app.innerHTML="";app.appendChild(header(false));
+  const intro=el("section","intro");
+  intro.innerHTML='<h2>Schritt 1: Wo stehen Sie?</h2><p>Wählen Sie bei jedem Thema, wie sicher Sie sich fühlen. Seien Sie ehrlich: Je genauer Ihre Einschätzung, desto besser passt der Lernpfad.</p>'+
+    '<div class="legend"><span><span class="badge gut">Kann ich gut</span> 2 Kontrollaufgaben</span><span><span class="badge unsicher">Bin unsicher</span> mittlere und schwierige Aufgaben</span><span><span class="badge problem">Grosses Problem</span> Repetition und alle Aufgaben ab leicht</span></div>';
+  app.appendChild(intro);
+  const list=el("div","rate-list");
+  RATED.forEach(t=>{
+    const r=el("div","rate"+(S.rating[t.id]?"":" unset"));
+    const txt=el("div");
+    txt.innerHTML='<div class="tname" id="tn-'+t.id+'">'+t.title.replace(/\b(print|if|elif|else|and|or|for i in range|while|def)\b/g,"<code>$1</code>")+'</div><div class="tdesc">'+t.ask+'</div>';
+    const seg=el("div","seg");seg.setAttribute("role","radiogroup");seg.setAttribute("aria-labelledby","tn-"+t.id);
+    Object.keys(LEVELS).forEach(k=>{
+      const lab=el("label");
+      const inp=el("input");inp.type="radio";inp.name="r-"+t.id;inp.value=k;inp.checked=S.rating[t.id]===k;
+      inp.addEventListener("change",()=>{S.rating[t.id]=k;save();r.classList.remove("unset");upd();});
+      lab.append(inp,el("span",null,LEVELS[k].name));seg.appendChild(lab);
+    });
+    r.append(txt,seg);list.appendChild(r);
+  });
+  app.appendChild(list);
+  const act=el("div","rate-actions");
+  const go=el("button","btn primary","Lernpfad zusammenstellen →");go.type="button";
+  const note=el("span","note");
+  act.append(go,note);app.appendChild(act);
+  function upd(){
+    const open=RATED.filter(t=>!S.rating[t.id]).length;
+    note.textContent=open?("Noch "+open+(open>1?" Themen":" Thema")+" offen. Nicht eingeschätzte Themen gelten als «Bin unsicher»."):"Alle Themen eingeschätzt.";
+  }
+  upd();
+  go.addEventListener("click",()=>{RATED.forEach(t=>{if(!S.rating[t.id])S.rating[t.id]="unsicher";});S.made=1;save();location.hash="#pfad";});
+}
+
+function badgeFor(t){const l=levelOf(t);return '<span class="badge '+l+'">'+(l==="final"?(t.badge||"Abschluss"):LEVELS[l].badge)+'</span>';}
+
+function viewPath(){
+  current=null;
+  app.innerHTML="";app.appendChild(header(true));
+  const main=el("main");
+  const head=el("div","ch-head");head.innerHTML='<div class="eyebrow">Schritt 2</div><h2>Ihr persönlicher Lernpfad</h2>';
+  main.appendChild(head);
+  const probs=RATED.filter(t=>levelOf(t)==="problem");
+  const f=el("div","focus");
+  if(probs.length)f.innerHTML='<strong>Ihre Schwerpunkte:</strong> '+probs.map(t=>t.short).join(", ")+'. Dort erhalten Sie zuerst eine Repetition und alle Aufgaben, von leicht bis schwierig. Die Etappen bauen aufeinander auf, arbeiten Sie sie deshalb von oben nach unten durch.';
+  else f.innerHTML='<strong>Kein grosses Problem angegeben.</strong> Sie üben vor allem mittlere und schwierige Aufgaben. Die Etappen bauen aufeinander auf, arbeiten Sie sie von oben nach unten durch.';
+  main.appendChild(f);
+  const ta=el("div","top-actions");
+  const ch=el("a","btn","Einschätzung ändern");ch.href="#einschaetzen";ch.style.textDecoration="none";ch.style.color="var(--text)";
+  const next=stages().find(t=>stageDone(t)<tasksOf(t).length);
+  if(next){const s=el("a","btn primary",(totals()[0]?"Weiterarbeiten: ":"Starten: ")+next.short+" →");s.href="#e-"+next.id;s.style.textDecoration="none";ta.append(s);}
+  ta.append(ch);
+  main.appendChild(ta);
+  const ol=el("ol","path");
+  stages().forEach((t,i)=>{
+    const l=tasksOf(t),d=stageDone(t);
+    const li=el("li",d===l.length?"complete":(d?"started":""));
+    li.innerHTML='<span class="dot">'+(d===l.length?"✓":(i+1))+'</span><a class="stage" href="#e-'+t.id+'"><span class="st-title">'+t.title+'</span>'+badgeFor(t)+
+      '<span class="st-sub"><span>'+l.length+' Aufgabe'+(l.length>1?"n":"")+' · '+d+' erledigt</span><span class="st-bar"><i style="width:'+(d/l.length*100)+'%"></i></span></span></a>';
+    ol.appendChild(li);
+  });
+  const r2=RATED.filter(t=>S.rating2&&S.rating2[t.id]).length;
+  const liR=el("li",r2===RATED.length?"complete":"");
+  liR.innerHTML='<span class="dot">'+(r2===RATED.length?"✓":"★")+'</span><a class="stage" href="#rueckblick"><span class="st-title">Rückblick: Wie sicher sind Sie jetzt?</span><span class="badge final">Vergleich</span><span class="st-sub"><span>Zweite Selbsteinschätzung und Vergleich mit der ersten</span></span></a>';
+  ol.appendChild(liR);
+  main.appendChild(ol);
+  const rs=el("div","side-tools");rs.style.borderTop="0";rs.id="resetArea";main.appendChild(rs);
+  app.appendChild(main);
+  showResetBtn();
+  updateProgress();
+}
+
+function viewStage(id){
+  const idx=TOPICS.findIndex(t=>t.id===id);
+  if(idx<0){location.hash="#pfad";return;}
+  const t=TOPICS[idx];current=t.id;
+  app.innerHTML="";app.appendChild(header(true));
+  const lay=el("div","layout");
+  const nav=el("nav","chapters");nav.setAttribute("aria-label","Etappen");
+  const ol=el("ol");
+  const liP=el("li");liP.innerHTML='<a href="#pfad"><span class="num">←</span><span class="name">Übersicht</span><span class="cnt"></span></a>';ol.appendChild(liP);
+  stages().forEach((s,i)=>{
+    const li=el("li");const lv=levelOf(s);
+    const col=lv==="final"?"var(--nord15)":LEVELS[lv].c;
+    li.innerHTML='<a href="#e-'+s.id+'" data-ch="'+s.id+'"'+(s.id===t.id?' aria-current="page"':'')+'><span class="num">'+String(i+1).padStart(2,"0")+'</span><span class="name"><span class="lvl" style="background:'+col+'"></span>'+s.short+'</span><span class="cnt">0/0</span><span class="mini"><i></i></span></a>';
+    ol.appendChild(li);
+  });
+  nav.appendChild(ol);
+  const main=el("main");
+  const head=el("div","ch-head");
+  const l=tasksOf(t);
+  head.innerHTML='<div class="eyebrow">Etappe '+(idx+1)+' von '+TOPICS.length+'</div><div class="row"><h2>'+t.title+'</h2>'+badgeFor(t)+'</div>';
+  const lv=levelOf(t);
+  let lead={gut:"Sie schätzen dieses Thema als sicher ein. Prüfen Sie das mit zwei Kontrollaufgaben. Klappt eine nicht, blenden Sie unten weitere Aufgaben ein.",
+    unsicher:"Hier festigen Sie das Thema mit mittleren und schwierigen Aufgaben. Lesen Sie bei Bedarf zuerst die Repetition.",
+    problem:"Ein Schwerpunkt für Sie. Lesen Sie zuerst die Repetition und lösen Sie dann die Aufgaben der Reihe nach, sie werden schrittweise schwieriger.",
+    final:"Zum Schluss alles zusammen: Diese Aufgaben verbinden die Themen aus Ihrem Lernpfad."}[lv];
+  if(t.id==="pruefung")lead="Prüfungsvorbereitung: "+t.ex.length+" gemischte Aufgaben, die alle Themen verbinden. Lösen Sie sie wie an der Prüfung zuerst auf Papier und prüfen Sie erst dann.";
+  head.appendChild(el("p","lead",lead));
+  main.appendChild(head);
+  const det=el("details","theory-d");if(lv==="problem"||lv==="final")det.open=true;
+  det.appendChild(el("summary",null,t.id==="pruefung"?"Tipps für die Prüfung":"Repetition"));
+  const th=el("section","theory");
+  t.theory.forEach(b=>{
+    if(b[0]==="p")th.appendChild(el("p",null,b[1]));
+    if(b[0]==="merke")th.appendChild(el("div","merke","<strong>Merke:</strong> "+b[1]));
+    if(b[0]==="code"){
+      const io=el("div","io");
+      const left=el("div");left.style.cssText="min-width:0;display:flex;flex-direction:column;gap:6px";
+      if(b[3])left.appendChild(el("span","inputs","Eingabe: "+esc(b[3])));
+      left.appendChild(codeBox(b[1]));
+      io.append(left,outBox(b[2]));th.appendChild(io);
+    }
+    if(b[0]==="table"){
+      const w=el("div","tbl");
+      w.innerHTML='<table><thead><tr>'+b[1].map(h=>'<th>'+h+'</th>').join("")+'</tr></thead><tbody>'+
+        b[2].map(r=>'<tr><td class="m">'+esc(r[0])+'</td>'+r.slice(1).map(x=>'<td>'+x+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
+      th.appendChild(w);
+    }
+  });
+  det.appendChild(th);main.appendChild(det);
+  const intro=el("div","ex-intro");intro.innerHTML='<h3>Aufgaben</h3><span id="chcount"></span>';
+  main.appendChild(intro);
+  const list=el("div","exlist");
+  l.forEach(e=>list.appendChild(exCard(e)));
+  main.appendChild(list);
+  const hidden=t.ex.length-baseTasks(t).length;
+  if(hidden>0){
+    const m=el("div","more");
+    if(S.extra[t.id]){
+      m.appendChild(el("p",null,"Alle "+t.ex.length+" Aufgaben zu diesem Thema sind eingeblendet."));
+      const b=el("button","btn ghost","Zusatzaufgaben wieder ausblenden");b.type="button";
+      b.addEventListener("click",()=>{delete S.extra[t.id];save();viewStage(t.id);});m.appendChild(b);
+    }else{
+      m.appendChild(el("p",null,"Brauchen Sie mehr Übung? Es gibt "+hidden+" weitere Aufgabe"+(hidden>1?"n":"")+" zu diesem Thema, auch leichtere zum Einstieg."));
+      const b=el("button","btn","+ "+hidden+" weitere Aufgabe"+(hidden>1?"n":"")+" einblenden");b.type="button";
+      b.addEventListener("click",()=>{S.extra[t.id]=1;save();viewStage(t.id);});m.appendChild(b);
+    }
+    main.appendChild(m);
+  }
+  const nx=el("div","next");
+  if(idx>0){const a=el("a",null,'<small>← Zurück</small>'+TOPICS[idx-1].title);a.href="#e-"+TOPICS[idx-1].id;nx.appendChild(a);}
+  else{const a=el("a",null,'<small>← Zurück</small>Übersicht');a.href="#pfad";nx.appendChild(a);}
+  if(idx<TOPICS.length-1){const a=el("a",null,'<small>Nächste Etappe →</small>'+TOPICS[idx+1].title);a.href="#e-"+TOPICS[idx+1].id;a.style.textAlign="right";nx.appendChild(a);}
+  else{const a=el("a",null,'<small>Zum Schluss →</small>Rückblick: Wie sicher sind Sie jetzt?');a.href="#rueckblick";a.style.textAlign="right";nx.appendChild(a);}
+  main.appendChild(nx);
+  lay.append(nav,main);app.appendChild(lay);
+  updateProgress();
+}
+
+function showResetBtn(){
+  const ra=document.getElementById("resetArea");if(!ra)return;
+  ra.innerHTML='<button class="linkbtn" type="button">Lernpfad zurücksetzen und neu beginnen</button>';
+  ra.firstChild.addEventListener("click",()=>{
+    ra.innerHTML='<div class="confirm">Einschätzung und alle gelösten Aufgaben löschen?<div class="row"><button class="btn" id="rsYes" type="button">Zurücksetzen</button><button class="btn ghost" id="rsNo" type="button">Abbrechen</button></div></div>';
+    document.getElementById("rsYes").addEventListener("click",()=>{S={rating:{},rating2:{},extra:{},done:{}};done=S.done;save();location.hash="#einschaetzen";});
+    document.getElementById("rsNo").addEventListener("click",showResetBtn);
+  });
+}
+
+const RANK={problem:0,unsicher:1,gut:2};
+function viewReview(){
+  current=null;
+  if(!S.rating2)S.rating2={};
+  app.innerHTML="";app.appendChild(header(true));
+  const main=el("main");
+  const head=el("div","ch-head");head.innerHTML='<div class="eyebrow">Schritt 3</div><h2>Rückblick: Wie sicher sind Sie jetzt?</h2>';
+  head.appendChild(el("p","lead","Schätzen Sie sich ein zweites Mal ein, ohne auf Ihre erste Einschätzung zu schauen. Danach sehen Sie den Vergleich und wo sich weiteres Üben lohnt."));
+  main.appendChild(head);
+  const list=el("div","rate-list");
+  RATED.forEach(t=>{
+    const r=el("div","rate"+(S.rating2[t.id]?"":" unset"));
+    const txt=el("div");
+    txt.innerHTML='<div class="tname" id="tn2-'+t.id+'">'+t.title.replace(/\b(print|if|elif|else|and|or|for i in range|while|def)\b/g,"<code>$1</code>")+'</div><div class="tdesc">'+t.ask+'</div>';
+    const seg=el("div","seg");seg.setAttribute("role","radiogroup");seg.setAttribute("aria-labelledby","tn2-"+t.id);
+    Object.keys(LEVELS).forEach(k=>{
+      const lab=el("label");
+      const inp=el("input");inp.type="radio";inp.name="r2-"+t.id;inp.value=k;inp.checked=S.rating2[t.id]===k;
+      inp.addEventListener("change",()=>{S.rating2[t.id]=k;save();r.classList.remove("unset");comp();});
+      lab.append(inp,el("span",null,LEVELS[k].name));seg.appendChild(lab);
+    });
+    r.append(txt,seg);list.appendChild(r);
+  });
+  main.appendChild(list);
+  const res=el("section","review");res.setAttribute("aria-live","polite");main.appendChild(res);
+  function comp(){
+    const open=RATED.filter(t=>!S.rating2[t.id]).length;
+    if(open){res.innerHTML='<p class="note">Noch '+open+(open>1?' Themen':' Thema')+' offen. Der Vergleich erscheint, sobald alle Themen eingeschätzt sind.</p>';return;}
+    let up=0,down=0;
+    const rows=RATED.map(t=>{
+      const a=S.rating[t.id]||"unsicher",b=S.rating2[t.id];
+      const d=RANK[b]-RANK[a];if(d>0)up++;if(d<0)down++;
+      const tl=tasksOf(t),dn=tl.filter(e=>done[e.n]).length;
+      const ch=d>0?'<span class="chg up">▲ sicherer</span>':(d<0?'<span class="chg down">▼ unsicherer</span>':'<span class="chg same">= gleich</span>');
+      return '<tr><td><a href="#e-'+t.id+'">'+t.short+'</a></td><td><span class="badge '+a+'">'+LEVELS[a].name+'</span></td><td><span class="badge '+b+'">'+LEVELS[b].name+'</span></td><td>'+ch+'</td><td class="m">'+dn+' / '+tl.length+'</td></tr>';
+    }).join("");
+    const still=RATED.filter(t=>S.rating2[t.id]==="problem");
+    const shaky=RATED.filter(t=>S.rating2[t.id]==="unsicher");
+    let tip="";
+    if(still.length)tip='<div class="focus"><strong>Hier lohnt sich weiteres Üben:</strong> '+still.map(t=>'<a href="#e-'+t.id+'">'+t.short+'</a>').join(", ")+'. Öffnen Sie die Etappe und blenden Sie dort die weiteren Aufgaben ein. Fragen Sie bei Bedarf Ihre Lehrperson.</div>';
+    else if(shaky.length)tip='<div class="focus" style="border-color:var(--nord13);background:rgba(235,203,139,.08)"><strong style="color:var(--nord13)">Noch etwas unsicher:</strong> '+shaky.map(t=>'<a href="#e-'+t.id+'">'+t.short+'</a>').join(", ")+'. Lösen Sie dort die Aufgaben, die Sie noch nicht erledigt haben, und die Etappe «Prüfungsvorbereitung».</div>';
+    else tip='<div class="focus" style="border-color:var(--nord14);background:rgba(163,190,140,.10)"><strong style="color:var(--nord14)">Sie fühlen sich überall sicher.</strong> Prüfen Sie das mit der Etappe «Prüfungsvorbereitung», ohne Computer und auf Zeit.</div>';
+    res.innerHTML='<h3>Vergleich</h3><p class="sum">'+up+(up===1?' Thema':' Themen')+' sicherer'+(down?', '+down+(down===1?' Thema':' Themen')+' unsicherer':'')+', '+(RATED.length-up-down)+' gleich.</p>'+
+      '<div class="tbl"><table class="cmp"><thead><tr><th>Thema</th><th>Vorher</th><th>Jetzt</th><th>Veränderung</th><th>Gelöst</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+tip;
+  }
+  comp();
+  const act=el("div","rate-actions");const back=el("a","btn","← Zur Übersicht");back.href="#pfad";back.style.cssText="text-decoration:none;color:var(--text)";act.appendChild(back);main.appendChild(act);
+  app.appendChild(main);
+  updateProgress();
+}
+
+function route(){
+  const h=(location.hash||"").slice(1);
+  if(h==="einschaetzen"||!S.made)viewRate();
+  else if(h==="rueckblick")viewReview();
+  else if(h.startsWith("e-"))viewStage(h.slice(2));
+  else viewPath();
+}
+window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0);});
+route();
+</script>
+</body>
+</html>
