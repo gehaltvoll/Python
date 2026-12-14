@@ -3,7 +3,7 @@
    Hintergrund #2E3440 · Fläche #3B4252 · Fläche 2 #434C5E · Linie #4C566A
    Text #ECEFF4 · gedämpft #D8DEE9 · Akzent #88C0D0
    blau hell #9AB4D3 · Knopf #4C6A92 · grün #A3BE8C · amber #EBCB8B · rot #BF616A · violett #C8A8C2
-   Text: Open Sans · Titel, Labels und Code: Google Sans Code */
+   Text und Seitentitel (fett, grün): Open Sans · Zwischentitel, Labels und Code: Google Sans Code */
 :root{
   color-scheme:dark;
   --t-bg:#2E3440;--t-surface:#3B4252;--t-surface-2:#434C5E;--t-line:#4C566A;
@@ -18,6 +18,11 @@
   --nord9:#9AB4D3;--nord15:#C8A8C2;--nord10:#4C6A92;
 }
 html{background:var(--t-bg)}
-h1,h2,h3{font-family:var(--t-mono);letter-spacing:-.01em}
-h1:not(.hero)::before{content:"$ ";color:var(--t-ok);font-weight:400}
+h2,h3{font-family:var(--t-mono);letter-spacing:-.01em}
+/* :root mehrfach, damit Seitenregeln wie «.hero h1» nicht gewinnen */
+:root:root:root:root h1:not(.hero){font-family:var(--t-font);font-weight:700;color:var(--t-ok);letter-spacing:-.01em}
+/* Zurück zur Übersicht, auf jeder Seite ausser dem Index */
+.t-home.t-home.t-home{display:block;max-width:none;margin:0;gap:0;background:var(--t-bg);border-bottom:1px solid var(--t-line);padding:10px max(16px,env(safe-area-inset-left,0px));font-family:var(--t-mono);font-size:14px;line-height:1.4}
+.t-home a{color:var(--t-accent);text-decoration:none;font-weight:600}
+.t-home a:hover,.t-home a:focus-visible{text-decoration:underline}
 ::selection{background:rgba(136,192,208,.35);color:var(--t-text)}
