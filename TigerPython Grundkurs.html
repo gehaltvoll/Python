@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- Entscheidungen:
 Einsatztyp: Lernmaterial Informatik, Zielgruppe Schüler:innen, Gerät gemischt (Desktop und Handy), Sie-Form, Schweizer Rechtschreibung.
-Inhalt: 7 Kapitel (print, Variablen, Datentypen, if/else, elif, for-Schleife, def) mit je einer kurzen Einführung und 100 Übungen. Ohne f-Strings, ohne input(), ohne return, ohne int()/str()/float() und ohne type(). Schleifen immer mit for i in range(n), i wird im Block nicht verwendet, gezählt wird mit eigener Variable (x = x + 1).
+Inhalt: 7 Kapitel (print, Variablen, Datentypen, if/else, elif, for-Schleife mit verschachtelten Schleifen, def) mit je einer kurzen Einführung und 114 Übungen. Ohne f-Strings, ohne input(), ohne return, ohne int()/str()/float() und ohne type(). Schleifen immer mit for i in range(n), i wird im Block nicht verwendet, gezählt wird mit eigener Variable (x = x + 1).
 Übungsformat: gemischt. Ausgabe vorhersagen (automatisch geprüft), Lücken füllen (automatisch geprüft), Auswahl (automatisch geprüft), Programmieraufgaben (Lösung einblendbar, selbst als erledigt markieren).
 Datenhaltung: Fortschritt pro Browser (localStorage, nur Komfort).
 Design: nur dunkles Nord-Design ohne Umschalter (Wunsch von Patrick), Open Sans + Google Sans Code, Syntaxhervorhebung in Nord-Farben, Kopierknopf.
@@ -11,7 +11,7 @@ Navigation: Kapitel über Hash (#print, #variablen, #typen, #if, #elif, #schleif
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Interaktiver Einführungskurs in TigerPython mit 100 Übungen zu print, Variablen, Datentypen, if/else, elif, for-Schleifen und def.">
+<meta name="description" content="Interaktiver Einführungskurs in TigerPython mit 114 Übungen zu print, Variablen, Datentypen, if/else, elif, for-Schleifen und def.">
 <title>TigerPython Grundkurs</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,400;0,600;1,400&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <style>
@@ -172,7 +172,7 @@ input.gap.no{border-color:var(--bad);background:rgba(191,97,106,.18)}
     <div class="brand">
       <div class="eyebrow">Informatik · Einführung</div>
       <h1>Programmieren mit <span>TigerPython</span></h1>
-      <p>Sieben Kapitel, 100 Übungen. Lesen Sie zuerst die kurze Einführung, lösen Sie dann die Übungen. Programmieraufgaben testen Sie in <a href="https://webtigerpython.ethz.ch/" target="_blank" rel="noopener">WebTigerPython</a>.</p>
+      <p>Sieben Kapitel, 114 Übungen. Lesen Sie zuerst die kurze Einführung, lösen Sie dann die Übungen. Programmieraufgaben testen Sie in <a href="https://webtigerpython.ethz.ch/" target="_blank" rel="noopener">WebTigerPython</a>.</p>
     </div>
     <div class="overall" aria-live="polite">
       <div class="lbl"><span>Gesamtfortschritt</span><span id="ovtxt">0 / 100</span></div>
@@ -326,6 +326,10 @@ const CH = [
     ["code",'x = 1\nfor i in range(3):\n    print(x, "Mal")\n    x = x + 1',"1 Mal\n2 Mal\n3 Mal"],
     ["p","Um Werte zusammenzuzählen, starten Sie mit einer Summenvariable bei 0 und addieren in jedem Durchgang dazu."],
     ["code",'summe = 0\nzahl = 1\nfor i in range(4):\n    summe = summe + zahl\n    zahl = zahl + 1\nprint("Summe:", summe)',"Summe: 10"],
+    ["p","Schleifen lassen sich verschachteln: Im Block einer Schleife steht eine zweite Schleife. Die innere Schleife erhält einen eigenen Namen, hier <code>j</code>. Bei jedem Durchgang der äusseren Schleife läuft die innere vollständig durch."],
+    ["code",'for i in range(2):\n    print("Runde")\n    for j in range(3):\n        print("Schritt")',"Runde\nSchritt\nSchritt\nSchritt\nRunde\nSchritt\nSchritt\nSchritt"],
+    ["p","So entstehen Figuren aus Zeichen: Die innere Schleife baut eine Zeile Zeichen für Zeichen auf, die äussere wiederholt das für jede Zeile. Eine leere Zeile schreiben Sie als <code>\"\"</code>."],
+    ["code",'for i in range(2):\n    zeile = \"\"\n    for j in range(4):\n        zeile = zeile + \"#\"\n    print(zeile)',"####\n####"],
     ["merke","Nach <code>range(n)</code> steht ein Doppelpunkt, der Block ist eingerückt. Schleifen lassen sich verschachteln: Der innere Block läuft bei jedem Durchgang des äusseren vollständig durch. Für die innere Schleife nehmen Sie einen anderen Namen, zum Beispiel <code>for j in range(4):</code>."]
   ],
   ex:[
@@ -341,10 +345,24 @@ const CH = [
     {t:"lue",q:"Das Programm soll von 5 bis 1 herunterzählen und dann <code>Start!</code> ausgeben. Füllen Sie die Lücken.",code:'z = 5\nfor i in range(__):\n    print(z)\n    z = z __ 1\nprint("Start!")',gaps:[["5"],["-"]]},
     {t:"vor",q:"Was gibt dieses Programm aus?",code:'z = 1\nfor i in range(4):\n    if z % 2 == 0:\n        print(z, "gerade")\n    else:\n        print(z, "ungerade")\n    z = z + 1',out:"1 ungerade\n2 gerade\n3 ungerade\n4 gerade"},
     {t:"vor",q:"Was gibt dieses Programm aus?",code:'p = 1\nfor i in range(5):\n    p = p * 2\nprint(p)',out:"32",why:"1 wird fünfmal verdoppelt: 2, 4, 8, 16, 32."},
+    {t:"vor",neu:1,q:"Was gibt dieses Programm aus?",code:'for i in range(2):\n    print("Start")\n    for j in range(3):\n        print("*")',out:"Start\n*\n*\n*\nStart\n*\n*\n*",why:"Bei jedem der 2 äusseren Durchgänge erscheint zuerst <code>Start</code>, dann läuft die innere Schleife 3-mal."},
+    {t:"vor",neu:1,q:"Was gibt dieses Programm aus?",code:'for i in range(3):\n    for j in range(2):\n        print("A")\n    print("B")',out:"A\nA\nB\nA\nA\nB\nA\nA\nB",why:"<code>print(\"B\")</code> ist nur einmal eingerückt. Es gehört zur äusseren Schleife und läuft nach jedem vollständigen Durchlauf der inneren."},
+    {t:"vor",neu:1,q:"Was gibt dieses Programm aus?",code:'x = 0\nfor i in range(4):\n    for j in range(5):\n        x = x + 1\nprint(x)',out:"20",why:"<code>x = x + 1</code> steht in der inneren Schleife. Sie läuft 4 · 5 = 20-mal."},
+    {t:"mc",neu:1,q:"Welchen Wert hat <code>x</code> am Schluss?",code:'x = 0\nfor i in range(5):\n    for j in range(3):\n        print("-")\n    x = x + 1',opts:["3","5","8","15"],ok:1,why:"<code>x = x + 1</code> ist nur einmal eingerückt. Die Zeile gehört zur äusseren Schleife und läuft deshalb 5-mal, nicht 15-mal."},
+    {t:"vor",neu:1,q:"Was gibt dieses Programm aus?",code:'x = 0\nfor i in range(3):\n    x = x + 1\n    for j in range(4):\n        x = x + 1\nprint(x)',out:"15",why:"Pro äusserem Durchgang steigt <code>x</code> einmal in der äusseren und 4-mal in der inneren Schleife, also um 5. Nach 3 Durchgängen: 3 · 5 = 15."},
+    {t:"vor",neu:1,q:"Was gibt dieses Programm aus?",code:'z = 1\nfor i in range(3):\n    for j in range(z):\n        print(z)\n    z = z + 1',out:"1\n2\n2\n3\n3\n3",why:"Die innere Schleife läuft <code>z</code>-mal. Weil <code>z</code> nach jedem äusseren Durchgang wächst, wird die Gruppe jedes Mal länger."},
+    {t:"vor",neu:1,q:"Was gibt dieses Programm aus?",code:'for i in range(3):\n    zeile = ""\n    for j in range(4):\n        zeile = zeile + "#"\n    print(zeile)',out:"####\n####\n####",why:"Die innere Schleife hängt 4-mal <code>#</code> an. Erst danach gibt die äussere Schleife die fertige Zeile aus, insgesamt 3 Zeilen."},
+    {t:"mc",neu:1,q:"Das Programm soll zweimal <code>1 2 3</code> untereinander ausgeben. Es gibt aber <code>1</code> bis <code>6</code> aus. Was ist der Fehler?",code:'x = 1\nfor i in range(2):\n    for j in range(3):\n        print(x)\n        x = x + 1',opts:["Die innere Schleife muss <code>range(2)</code> haben.","<code>x = 1</code> muss in der äusseren Schleife stehen, direkt vor der inneren Schleife.","<code>x = x + 1</code> muss vor <code>print(x)</code> stehen.","Die innere Schleife muss auch <code>i</code> heissen."],ok:1,why:"Der Zähler muss bei jedem äusseren Durchgang wieder bei 1 beginnen. Steht <code>x = 1</code> vor der äusseren Schleife, zählt er einfach weiter."},
+    {t:"lue",neu:1,q:"Das Programm soll ein Rechteck aus 3 Zeilen mit je 5 Sternen <code>*****</code> ausgeben. Füllen Sie die Lücken.",code:'for i in range(__):\n    zeile = ""\n    for j in range(__):\n        zeile = zeile + "*"\n    print(zeile)',gaps:[["3"],["5"]]},
+    {t:"vor",neu:1,q:"Was gibt dieses Programm aus?",code:'breite = 1\nfor i in range(4):\n    zeile = ""\n    for j in range(breite):\n        zeile = zeile + "o"\n    print(zeile)\n    breite = breite + 1',out:"o\noo\nooo\noooo",why:"Die innere Schleife läuft <code>breite</code>-mal. Nach jeder Zeile wächst <code>breite</code> um 1."},
     {t:"code",q:"Einmaleins: Speichern Sie eine Zahl in <code>n</code> und geben Sie die Reihe von 1 bis 10 aus, zum Beispiel <code>1 x 7 = 7</code> bis <code>10 x 7 = 70</code>.",hint:"Zählen Sie mit einer eigenen Variablen <code>x</code>, die Sie in jedem Durchgang um 1 erhöhen.",sol:'n = 7\nx = 1\nfor i in range(10):\n    print(x, "x", n, "=", x * n)\n    x = x + 1'},
     {t:"code",q:"Berechnen Sie mit einer <code>for</code>-Schleife die Summe aller Zahlen von 1 bis 100 und geben Sie sie aus. (Ergebnis zur Kontrolle: 5050)",sol:'summe = 0\nzahl = 1\nfor i in range(100):\n    summe = summe + zahl\n    zahl = zahl + 1\nprint("Summe:", summe)'},
     {t:"code",q:"Zählen Sie die ungeraden Zahlen 1, 3, 5, 7 und 9 mit einer Schleife zusammen. Geben Sie am Schluss die Summe und den Durchschnitt aus. (Zur Kontrolle: Summe 25, Durchschnitt 5.0)",hint:"Die nächste ungerade Zahl erhalten Sie mit <code>zahl = zahl + 2</code>.",sol:'summe = 0\nzahl = 1\nfor i in range(5):\n    summe = summe + zahl\n    zahl = zahl + 2\nprint("Summe:", summe)\nprint("Durchschnitt:", summe / 5)'},
-    {t:"code",q:"Speichern Sie eine Höhe in <code>hoehe</code> und zeichnen Sie ein Dreieck aus <code>#</code> mit so vielen Zeilen. Bei Höhe 3: <code>#</code>, <code>##</code>, <code>###</code>.",sol:'hoehe = 4\nbreite = 1\nfor i in range(hoehe):\n    print("#" * breite)\n    breite = breite + 1'}
+    {t:"code",q:"Speichern Sie eine Höhe in <code>hoehe</code> und zeichnen Sie ein Dreieck aus <code>#</code> mit so vielen Zeilen. Bei Höhe 3: <code>#</code>, <code>##</code>, <code>###</code>.",sol:'hoehe = 4\nbreite = 1\nfor i in range(hoehe):\n    print("#" * breite)\n    breite = breite + 1'},
+    {t:"code",neu:1,q:"Rechteck mit zwei Schleifen: Speichern Sie <code>hoehe = 3</code> und <code>breite = 6</code>. Bauen Sie jede Zeile mit einer inneren Schleife Zeichen für Zeichen aus <code>*</code> auf und geben Sie sie aus. Ändern Sie danach die Werte und testen Sie erneut.",hint:"Beginnen Sie jede Zeile mit <code>zeile = \"\"</code> und hängen Sie in der inneren Schleife mit <code>zeile = zeile + \"*\"</code> an.",sol:'hoehe = 3\nbreite = 6\nfor i in range(hoehe):\n    zeile = ""\n    for j in range(breite):\n        zeile = zeile + "*"\n    print(zeile)'},
+    {t:"code",neu:1,q:"Dreieck mit zwei Schleifen: Zeichnen Sie wie in der vorletzten Aufgabe ein Dreieck aus <code>#</code> mit 5 Zeilen, aber ohne <code>\"#\" * breite</code>. Die innere Schleife baut jede Zeile auf.",hint:"Die innere Schleife läuft <code>breite</code>-mal. Erhöhen Sie <code>breite</code> nach jeder Zeile mit <code>breite = breite + 1</code>.",sol:'breite = 1\nfor i in range(5):\n    zeile = ""\n    for j in range(breite):\n        zeile = zeile + "#"\n    print(zeile)\n    breite = breite + 1'},
+    {t:"code",neu:1,q:"Einmaleins-Tabelle: Geben Sie die Reihen von 1 bis 3 aus, jeweils von <code>1 x 1 = 1</code> bis <code>10 x 1 = 10</code>, danach die 2er- und die 3er-Reihe. Geben Sie vor jeder Reihe eine Überschrift wie <code>Reihe 2</code> aus.",hint:"Die äussere Schleife zählt die Reihe <code>n</code> hoch, die innere den Faktor <code>x</code>. Setzen Sie <code>x = 1</code> in der äusseren Schleife, damit jede Reihe wieder bei 1 beginnt.",sol:'n = 1\nfor i in range(3):\n    print("Reihe", n)\n    x = 1\n    for j in range(10):\n        print(x, "x", n, "=", x * n)\n        x = x + 1\n    n = n + 1'},
+    {t:"code",neu:1,q:"Gitter: Zeichnen Sie ein Gitter mit 3 Zeilen und 4 Spalten wie in der gewünschten Ausgabe. Bauen Sie jede Textzeile mit einer inneren Schleife auf, die <code>\"+--\"</code> oder <code>\"|  \"</code> 4-mal anhängt, und setzen Sie am Ende noch <code>\"+\"</code> oder <code>\"|\"</code> dazu.",ziel:"+--+--+--+--+\n|  |  |  |  |\n+--+--+--+--+\n|  |  |  |  |\n+--+--+--+--+\n|  |  |  |  |\n+--+--+--+--+",hint:"Die äussere Schleife läuft 3-mal und gibt jedes Mal eine Linie <code>+--+…</code> und eine Zeile <code>|  |…</code> aus. Die unterste Linie geben Sie nach der äusseren Schleife noch einmal aus.",sol:'for i in range(3):\n    zeile = ""\n    for j in range(4):\n        zeile = zeile + "+--"\n    print(zeile + "+")\n    zeile = ""\n    for j in range(4):\n        zeile = zeile + "|  "\n    print(zeile + "|")\nzeile = ""\nfor j in range(4):\n    zeile = zeile + "+--"\nprint(zeile + "+")'}
   ]},
 { id:"def", title:"Eigene Funktionen mit def", short:"def",
   theory:[
@@ -392,6 +410,14 @@ const KEY="tigerpython-kurs-v1";
 let done={};
 try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){done={};}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}}
+/* Dez. 2026: Übungen zu verschachtelten Schleifen eingefügt (neu:1). Gespeicherte Nummern einmalig auf die neue Zählung umstellen. */
+try{
+  if(localStorage.getItem(KEY+"-v2")!=="1"){
+    const alt=[];CH.forEach(c=>c.ex.forEach(e=>{if(!e.neu)alt.push(e.n);}));
+    const neu={};Object.keys(done).forEach(k=>{if(done[k]&&alt[k-1])neu[alt[k-1]]=1;});
+    done=neu;save();localStorage.setItem(KEY+"-v2","1");
+  }
+}catch(e){}
 let onlyOpen=false;
 try{onlyOpen=localStorage.getItem(KEY+"-open")==="1";}catch(e){}
 
@@ -562,6 +588,7 @@ function exCard(e){
   }
 
   if(e.t==="code"){
+    if(e.ziel)card.appendChild(outBox(e.ziel,"Gewünschte Ausgabe"));
     if(e.hint){
       const hb=el("button","btn ghost","Tipp anzeigen");hb.type="button";
       const h=el("div","hint","<b>Tipp:</b> "+e.hint);h.hidden=true;
@@ -641,7 +668,7 @@ const resetArea=document.getElementById("resetArea");
 function showResetBtn(){
   resetArea.innerHTML='<button class="linkbtn" id="resetBtn" type="button">Fortschritt zurücksetzen</button>';
   document.getElementById("resetBtn").addEventListener("click",()=>{
-    resetArea.innerHTML='<div class="confirm">Alle 100 Übungen wieder auf «offen» setzen?<div class="row"><button class="btn" id="rsYes" type="button">Zurücksetzen</button><button class="btn ghost" id="rsNo" type="button">Abbrechen</button></div></div>';
+    resetArea.innerHTML='<div class="confirm">Alle 114 Übungen wieder auf «offen» setzen?<div class="row"><button class="btn" id="rsYes" type="button">Zurücksetzen</button><button class="btn ghost" id="rsNo" type="button">Abbrechen</button></div></div>';
     document.getElementById("rsYes").addEventListener("click",()=>{done={};save();render();showResetBtn();});
     document.getElementById("rsNo").addEventListener("click",showResetBtn);
   });
